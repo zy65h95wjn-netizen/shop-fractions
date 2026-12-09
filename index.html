@@ -277,7 +277,7 @@ body{
 <script>
 (function(){
 "use strict";
-const VERSION = "v14";
+const VERSION = "v15";
 
 /* iPhone home-screen apps lay the page out shorter than the screen (by about the status bar height),
    which leaves dead space at the bottom. Measure the shortfall and stretch the page to cover it. */
@@ -991,21 +991,21 @@ function renderSize(){
   $("sz-avgb").textContent = c.B.avg !== undefined ? "avg " + f3(c.B.avg) : "";
   if (!szRes) {
     szOut.innerHTML = c.err ? '<div class="szmsg err">' + c.err + "</div>"
-      : '<div class="szmsg info">' + c.need + ". Big end is found for you and becomes step 0. Steps are every 4″.</div>";
+      : '<div class="szmsg info">' + c.need + ". The big end is found for you, becomes Bottom and step 0. Steps are every 4″.</div>";
     return;
   }
   const r = szRes, last = r.rows[r.rows.length - 1];
   let h = '<div class="szsum">' +
-    "<div><span>Big end · " + r.bigName + "</span><b>" + f3(r.big) + "</b></div>" +
-    "<div><span>Small end · " + r.smallName + "</span><b>" + f3(r.small) + "</b></div>" +
+    "<div><span>Bottom · " + r.bigName + "</span><b>" + f3(r.big) + "</b></div>" +
+    "<div><span>Top · " + r.smallName + "</span><b>" + f3(r.small) + "</b></div>" +
     "<div><span>Total taper</span><b>" + f3(r.taper) + "</b></div>" +
     "<div><span>Drop per step</span><b>" + (Math.round(r.drop * 10000) / 10000).toFixed(4) + "</b></div></div>";
-  if (r.over) h += '<div class="szmsg warn">Step ' + last.s + " hangs " + f3(r.over) + "″ past the end · uses the small-end average</div>";
+  if (r.over) h += '<div class="szmsg warn">Step ' + last.s + " hangs " + f3(r.over) + "″ past the end · uses the Top average</div>";
   else if (r.left > 0) h += '<div class="szmsg info">' + r.rows.length + (r.rows.length === 1 ? " step" : " steps") + " · last step " + f3(r.left).replace(/\.?0+$/, "") + "″ short of the end</div>";
   else h += '<div class="szmsg info">' + r.rows.length + " steps · last step lands on the end</div>";
   h += '<div class="szread" id="sz-read"></div>';
-  h += '<div class="szends"><span>Big end ' + r.bigName + "</span><span>Small end " + r.smallName + "</span></div>";
-  h += '<svg class="szbar" id="sz-bar" viewBox="0 0 320 62" role="img" aria-label="Crucible, big end on the left, ' + r.rows.length + ' steps. Tap or slide to pick a step">' + drawSzBar(r) + "</svg>";
+  h += '<div class="szends"><span>Bottom · ' + r.bigName + "</span><span>Top · " + r.smallName + "</span></div>";
+  h += '<svg class="szbar" id="sz-bar" viewBox="0 0 320 62" role="img" aria-label="Crucible, Bottom on the left, ' + r.rows.length + ' steps. Tap or slide to pick a step">' + drawSzBar(r) + "</svg>";
   h += '<div class="szlist" id="sz-list"><div class="szh"><span>Step</span><span>Position</span><span>Target</span></div>' +
     r.rows.map(function(row, i){
       return '<div class="szr' + (row.foot ? " foot" : "") + (row.ov ? " ov" : "") + (i === Z.sel ? " on" : "") + '" data-i="' + i + '" role="button">' +
