@@ -256,13 +256,13 @@ body{
         <button type="button" class="sznew" data-sz-new="1">New</button>
       </div>
       <div id="sz-pts">
-        <div class="szlab">End A readings <span class="avg" id="sz-avga"></span></div>
-        <div class="szin"><input data-f="a0" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End A reading 1"><input data-f="a1" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End A reading 2"><input data-f="a2" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End A reading 3"><input data-f="a3" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End A reading 4"></div>
-        <div class="szlab">End B readings <span class="avg" id="sz-avgb"></span></div>
-        <div class="szin"><input data-f="b0" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End B reading 1"><input data-f="b1" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End B reading 2"><input data-f="b2" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End B reading 3"><input data-f="b3" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End B reading 4"></div>
+        <div class="szlab">Bottom readings <span class="avg" id="sz-avga"></span></div>
+        <div class="szin"><input data-f="a0" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="Bottom reading 1"><input data-f="a1" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="Bottom reading 2"><input data-f="a2" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="Bottom reading 3"><input data-f="a3" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="Bottom reading 4"></div>
+        <div class="szlab">Top readings <span class="avg" id="sz-avgb"></span></div>
+        <div class="szin"><input data-f="b0" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="Top reading 1"><input data-f="b1" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="Top reading 2"><input data-f="b2" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="Top reading 3"><input data-f="b3" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="Top reading 4"></div>
       </div>
       <div id="sz-avg" hidden>
-        <div class="szin two"><div><div class="szlab">End A average</div><input data-f="aa" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End A average"></div><div><div class="szlab">End B average</div><input data-f="ba" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End B average"></div></div>
+        <div class="szin two"><div><div class="szlab">Bottom average</div><input data-f="aa" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="Bottom average"></div><div><div class="szlab">Top average</div><input data-f="ba" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="Top average"></div></div>
       </div>
       <div class="szlab">Length (inches)</div>
       <input data-f="len" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Crucible length in inches">
@@ -277,7 +277,7 @@ body{
 <script>
 (function(){
 "use strict";
-const VERSION = "v15";
+const VERSION = "v16";
 
 /* iPhone home-screen apps lay the page out shorter than the screen (by about the status bar height),
    which leaves dead space at the bottom. Measure the shortfall and stretch the page to cover it. */
@@ -935,13 +935,13 @@ function szCalc(){
   if (L !== null && Number.isNaN(L)) { out.err = "Check the length, numbers only"; return out; }
   if (L !== null && L > SZ_MAX) { out.err = "Max length is " + SZ_MAX + " in"; return out; }
   if (A.need || B.need || L === null) {
-    out.need = A.need ? (Z.m === "avg" ? "Enter the End A average" : "Enter all 4 End A readings")
-      : B.need ? (Z.m === "avg" ? "Enter the End B average" : "Enter all 4 End B readings") : "Enter the length";
+    out.need = A.need ? (Z.m === "avg" ? "Enter the Bottom average" : "Enter all 4 Bottom readings")
+      : B.need ? (Z.m === "avg" ? "Enter the Top average" : "Enter all 4 Top readings") : "Enter the length";
     return out;
   }
   const aBig = A.avg >= B.avg;
   out.res = sizing(aBig ? A.avg : B.avg, aBig ? B.avg : A.avg, L);
-  out.res.bigName = aBig ? "A" : "B"; out.res.smallName = aBig ? "B" : "A";
+  out.res.flipped = !aBig;
   return out;
 }
 const szEl = $("sz"), szOut = $("sz-out");
@@ -991,20 +991,21 @@ function renderSize(){
   $("sz-avgb").textContent = c.B.avg !== undefined ? "avg " + f3(c.B.avg) : "";
   if (!szRes) {
     szOut.innerHTML = c.err ? '<div class="szmsg err">' + c.err + "</div>"
-      : '<div class="szmsg info">' + c.need + ". The big end is found for you, becomes Bottom and step 0. Steps are every 4″.</div>";
+      : '<div class="szmsg info">' + c.need + ". Bottom is step 0. Steps are every 4″.</div>";
     return;
   }
   const r = szRes, last = r.rows[r.rows.length - 1];
   let h = '<div class="szsum">' +
-    "<div><span>Bottom · " + r.bigName + "</span><b>" + f3(r.big) + "</b></div>" +
-    "<div><span>Top · " + r.smallName + "</span><b>" + f3(r.small) + "</b></div>" +
+    "<div><span>Bottom</span><b>" + f3(r.big) + "</b></div>" +
+    "<div><span>Top</span><b>" + f3(r.small) + "</b></div>" +
     "<div><span>Total taper</span><b>" + f3(r.taper) + "</b></div>" +
     "<div><span>Drop per step</span><b>" + (Math.round(r.drop * 10000) / 10000).toFixed(4) + "</b></div></div>";
   if (r.over) h += '<div class="szmsg warn">Step ' + last.s + " hangs " + f3(r.over) + "″ past the end · uses the Top average</div>";
   else if (r.left > 0) h += '<div class="szmsg info">' + r.rows.length + (r.rows.length === 1 ? " step" : " steps") + " · last step " + f3(r.left).replace(/\.?0+$/, "") + "″ short of the end</div>";
   else h += '<div class="szmsg info">' + r.rows.length + " steps · last step lands on the end</div>";
   h += '<div class="szread" id="sz-read"></div>';
-  h += '<div class="szends"><span>Bottom · ' + r.bigName + "</span><span>Top · " + r.smallName + "</span></div>";
+  if (r.flipped) h += '<div class="szmsg warn">Top came out bigger than Bottom, so they were flipped. Bottom (step 0) is the bigger end.</div>';
+  h += '<div class="szends"><span>Bottom</span><span>Top</span></div>';
   h += '<svg class="szbar" id="sz-bar" viewBox="0 0 320 62" role="img" aria-label="Crucible, Bottom on the left, ' + r.rows.length + ' steps. Tap or slide to pick a step">' + drawSzBar(r) + "</svg>";
   h += '<div class="szlist" id="sz-list"><div class="szh"><span>Step</span><span>Position</span><span>Target</span></div>' +
     r.rows.map(function(row, i){
