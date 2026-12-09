@@ -179,7 +179,14 @@ body{
 .szmsg.err{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-line)}
 .szmsg.info{color:var(--muted);font-weight:400;padding:4px 4px}
 .szends{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:0 4px;margin-bottom:-4px;flex:none}
-.szbar{display:block;width:100%;height:auto;cursor:pointer;flex:none}
+.szbar{display:block;width:100%;height:auto;cursor:pointer;flex:none;touch-action:none}
+.szread{display:flex;align-items:center;gap:12px;background:var(--readout);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:60px;flex:none;font-variant-numeric:tabular-nums}
+.szread .hint{color:var(--muted);font-size:14px}
+.szread .no2{background:var(--tape);color:var(--tape-ink);font-size:24px;font-weight:700;min-width:48px;height:42px;line-height:42px;padding:0 6px;border-radius:9px;text-align:center;flex:none}
+.szread .wh{flex:1;min-width:0;overflow:hidden;font-size:17px;white-space:nowrap}
+.szread .ft{font-size:13px;font-weight:700;color:var(--tape);margin-left:7px}
+.szread .val{font-size:34px;flex:none;font-weight:600;color:var(--op);line-height:1}
+.szread.ov .val{color:#ffb35c}
 .szbar text{font-family:var(--ui);font-size:10px;font-weight:700;fill:var(--tape)}
 .szlist{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
 .szh,.szr{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;padding:0 12px}
@@ -270,7 +277,7 @@ body{
 <script>
 (function(){
 "use strict";
-const VERSION = "v13";
+const VERSION = "v14";
 
 /* iPhone home-screen apps lay the page out shorter than the screen (by about the status bar height),
    which leaves dead space at the bottom. Measure the shortfall and stretch the page to cover it. */
@@ -968,7 +975,7 @@ function drawSzBar(r){
     s += '<rect x="' + (x - 1.6).toFixed(2) + '" y="' + (y0 - 2) + '" width="3.2" height="' + (h0 + 4) + '" style="fill:var(--op)"/>' +
       '<path d="M' + (x - 5).toFixed(2) + " 2L" + (x + 5).toFixed(2) + " 2L" + x.toFixed(2) + " " + (y0 - 3) + 'Z" style="fill:var(--op)"/>';
   }
-  return '<svg class="szbar" id="sz-bar" viewBox="0 0 320 ' + (y0 + h0 + 22) + '" role="img" aria-label="Crucible, big end on the left, ' + r.rows.length + ' steps">' + s + "</svg>";
+  return s;
 }
 function renderSize(){
   const c = szCalc();
@@ -996,8 +1003,9 @@ function renderSize(){
   if (r.over) h += '<div class="szmsg warn">Step ' + last.s + " hangs " + f3(r.over) + "″ past the end · uses the small-end average</div>";
   else if (r.left > 0) h += '<div class="szmsg info">' + r.rows.length + (r.rows.length === 1 ? " step" : " steps") + " · last step " + f3(r.left).replace(/\.?0+$/, "") + "″ short of the end</div>";
   else h += '<div class="szmsg info">' + r.rows.length + " steps · last step lands on the end</div>";
+  h += '<div class="szread" id="sz-read"></div>';
   h += '<div class="szends"><span>Big end ' + r.bigName + "</span><span>Small end " + r.smallName + "</span></div>";
-  h += drawSzBar(r);
+  h += '<svg class="szbar" id="sz-bar" viewBox="0 0 320 62" role="img" aria-label="Crucible, big end on the left, ' + r.rows.length + ' steps. Tap or slide to pick a step">' + drawSzBar(r) + "</svg>";
   h += '<div class="szlist" id="sz-list"><div class="szh"><span>Step</span><span>Position</span><span>Target</span></div>' +
     r.rows.map(function(row, i){
       return '<div class="szr' + (row.foot ? " foot" : "") + (row.ov ? " ov" : "") + (i === Z.sel ? " on" : "") + '" data-i="' + i + '" role="button">' +
@@ -1005,15 +1013,47 @@ function renderSize(){
         (row.ov ? '<span class="ft" style="color:#ffb35c">past end</span>' : "") + '</span><span class="tg">' + f3(row.t) + "</span></div>";
     }).join("") + "</div>";
   szOut.innerHTML = h;
+  szPaintSel();
 }
-function szSelect(i){
-  Z.sel = Z.sel === i ? null : i; szSave(); renderSize();
-  const row = Z.sel !== null && szOut.querySelector('.szr[data-i="' + Z.sel + '"]');
-  if (row) {
-    const a = szEl.getBoundingClientRect(), b = row.getBoundingClientRect();
-    if (b.top < a.top + 40 || b.bottom > a.bottom) szEl.scrollTop += (b.top + b.height / 2) - (a.top + a.height / 2);
+/* update the readout, bar marker and highlighted row in place (no rebuild, so a drag keeps going) */
+function szPaintSel(){
+  if (!szRes) return;
+  const rd = $("sz-read"), bar = $("sz-bar"), row = Z.sel !== null ? szRes.rows[Z.sel] : null;
+  if (rd) {
+    rd.classList.toggle("ov", !!(row && row.ov));
+    rd.innerHTML = !row ? '<span class="hint">Tap or slide along the crucible to see a step</span>'
+      : '<span class="no2">' + row.s + '</span><span class="wh">' + row.p + "″" +
+        (row.foot ? '<span class="ft">' + (row.p / 12) + " ft</span>" : "") + (row.ov ? '<span class="ft" style="color:#ffb35c">past end</span>' : "") +
+        '</span><span class="val">' + f3(row.t) + "</span>";
   }
+  if (bar) bar.innerHTML = drawSzBar(szRes);
+  szOut.querySelectorAll(".szr").forEach(el => el.classList.toggle("on", Number(el.dataset.i) === Z.sel));
 }
+function szSelect(i){ if (Z.sel === i) return; Z.sel = i; szPaintSel(); }
+function szPickAt(bar, clientX){
+  const rc = bar.getBoundingClientRect(), x = (clientX - rc.left) / rc.width * 320;
+  const span = Math.max(szRes.len, szRes.rows[szRes.rows.length - 1].p), X = p => 6 + p / span * 308;
+  let best = 0;
+  szRes.rows.forEach(function(r, i){ if (Math.abs(X(r.p) - x) < Math.abs(X(szRes.rows[best].p) - x)) best = i; });
+  szSelect(best);
+}
+let szDrag = null;
+szEl.addEventListener("pointerdown", function(ev){
+  const bar = ev.target.closest && ev.target.closest("#sz-bar");
+  if (!bar || !szRes) return;
+  ev.preventDefault();
+  szDrag = ev.pointerId;
+  try { bar.setPointerCapture(ev.pointerId); } catch (e) {}
+  szPickAt(bar, ev.clientX);
+});
+szEl.addEventListener("pointermove", function(ev){
+  if (szDrag !== ev.pointerId || !szRes) return;
+  const bar = $("sz-bar");
+  if (bar) szPickAt(bar, ev.clientX);
+});
+function szDragEnd(ev){ if (szDrag === ev.pointerId) { szDrag = null; szSave(); } }
+szEl.addEventListener("pointerup", szDragEnd);
+szEl.addEventListener("pointercancel", szDragEnd);
 szSyncInputs();
 szEl.addEventListener("input", function(ev){
   const f = ev.target.dataset && ev.target.dataset.f;
@@ -1029,15 +1069,7 @@ szEl.addEventListener("keydown", function(ev){
 });
 szEl.addEventListener("click", function(ev){
   const row = ev.target.closest(".szr[data-i]");
-  if (row) { szSelect(Number(row.dataset.i)); return; }
-  const bar = ev.target.closest("#sz-bar");
-  if (bar && szRes) {
-    const rc = bar.getBoundingClientRect(), x = (ev.clientX - rc.left) / rc.width * 320;
-    const span = Math.max(szRes.len, szRes.rows[szRes.rows.length - 1].p);
-    let best = 0;
-    szRes.rows.forEach(function(r, i){ if (Math.abs(6 + r.p / span * 308 - x) < Math.abs(6 + szRes.rows[best].p / span * 308 - x)) best = i; });
-    Z.sel = null; szSelect(best);
-  }
+  if (row) { szSelect(Number(row.dataset.i)); szSave(); }
 });
 
 function render(){
