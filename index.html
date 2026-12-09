@@ -41,7 +41,7 @@ body{
 .app{width:100%;max-width:440px;height:100%;min-height:600px;display:flex;flex-direction:column;gap:8px}
 
 /* mode tabs */
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;flex:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;flex:none}
 .tab{font-family:var(--ui);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted);background:none;border:0;border-radius:7px;height:30px;padding:0;cursor:pointer;touch-action:manipulation}
 .tab[aria-selected="true"]{background:var(--key-hi);color:var(--fg);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 .tab:focus-visible{outline:2px solid var(--op);outline-offset:1px}
@@ -152,6 +152,48 @@ body{
 .sgrid.basic{grid-template-columns:repeat(3,1fr)}
 .sgrid.basic .k{font-size:22px}
 .sgrid.basic .k.n{font-size:30px}
+
+/* sizing (mandrel expander) */
+.sz{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding-bottom:10px}
+#sz-out{display:flex;flex-direction:column;gap:8px}
+.szcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px;flex:none}
+.sztop{display:flex;gap:6px;align-items:center;margin-bottom:2px}
+.sztog{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:3px}
+.sztog button,.sznew{font-family:var(--ui);font-size:13px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:7px;height:30px;padding:0 10px;cursor:pointer;touch-action:manipulation}
+.sztog button[aria-pressed="true"]{background:var(--key-hi);color:var(--fg)}
+.sznew{color:var(--danger);background:var(--danger-bg);border:1px solid var(--danger-line);height:38px}
+.szlab{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:8px 2px 4px}
+.szlab .avg{color:var(--fg);font-size:14px;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+.szin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.szin.two{grid-template-columns:1fr 1fr}
+.sz input{width:100%;min-width:0;height:42px;font-family:var(--ui);font-size:17px;font-weight:600;color:var(--fg);background:var(--key);border:1px solid var(--line);border-radius:9px;text-align:center;padding:0 2px;font-variant-numeric:tabular-nums;-webkit-user-select:text;user-select:text;outline:none;-webkit-appearance:none;appearance:none}
+.sz input:focus{border-color:var(--op)}
+.sz input.bad{border-color:var(--danger);color:var(--danger)}
+.szsum{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:none}
+.szsum div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 10px 6px}
+.szsum span{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.szsum b{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.szsum i{font-style:normal;font-size:12px;color:var(--muted);margin-left:6px}
+.szmsg{border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600;flex:none}
+.szmsg.warn{background:#33230d;color:#ffb35c;border:1px solid #5c3c12}
+.szmsg.err{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-line)}
+.szmsg.info{color:var(--muted);font-weight:400;padding:4px 4px}
+.szends{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:0 4px;margin-bottom:-4px;flex:none}
+.szbar{display:block;width:100%;height:auto;cursor:pointer;flex:none}
+.szbar text{font-family:var(--ui);font-size:10px;font-weight:700;fill:var(--tape)}
+.szlist{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
+.szh,.szr{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;padding:0 12px}
+.szh{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);height:28px}
+.szr{height:42px;border-top:1px solid var(--line);cursor:pointer;font-variant-numeric:tabular-nums}
+.szr .st{font-size:17px;font-weight:700;color:var(--muted)}
+.szr .ps{font-size:17px;white-space:nowrap}
+.szr .ft{font-size:12px;font-weight:700;color:var(--tape);margin-left:7px;letter-spacing:.03em}
+.szr .tg{font-size:22px;font-weight:600;text-align:right}
+.szr.foot{border-top:2px solid var(--tape)}
+.szr.ov{background:#33230d;color:#ffb35c}
+.szr.ov .st{color:#ffb35c}
+.szr.on{background:var(--sign-bg);box-shadow:inset 4px 0 0 var(--op)}
+.szr.on .st,.szr.on .tg{color:var(--op)}
 @media (max-height:660px){
   .main{font-size:42px;line-height:46px;height:46px}
   .k{font-size:23px}.pad .k{font-size:20px}.ops{height:48px}
@@ -163,8 +205,9 @@ body{
 <div class="app" id="app">
   <nav class="tabs" aria-label="Mode">
     <button class="tab" id="tab-calc" type="button" data-mode="calc" aria-selected="true">Calculator</button>
-    <button class="tab" id="tab-xray" type="button" data-mode="xray" aria-selected="false">X-ray layout</button>
+    <button class="tab" id="tab-xray" type="button" data-mode="xray" aria-selected="false">X-ray</button>
     <button class="tab" id="tab-sci" type="button" data-mode="sci" aria-selected="false">Scientific</button>
+    <button class="tab" id="tab-size" type="button" data-mode="size" aria-selected="false">Sizing</button>
     <span class="ver" id="ver"></span>
   </nav>
   <section class="readout" id="readout" aria-label="Readout">
@@ -199,6 +242,26 @@ body{
     <h2 class="plab blue">Stamp · inches from the end · tap to jump</h2>
     <ol class="rows" id="xr-rows"></ol>
   </section>
+  <section class="sz" id="sz" hidden aria-label="Sizing">
+    <div class="szcard">
+      <div class="sztop">
+        <div class="sztog" role="group" aria-label="Input type"><button type="button" data-szm="avg" aria-pressed="false">Averages</button><button type="button" data-szm="pts" aria-pressed="true">8-point</button></div>
+        <button type="button" class="sznew" data-sz-new="1">New</button>
+      </div>
+      <div id="sz-pts">
+        <div class="szlab">End A readings <span class="avg" id="sz-avga"></span></div>
+        <div class="szin"><input data-f="a0" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End A reading 1"><input data-f="a1" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End A reading 2"><input data-f="a2" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End A reading 3"><input data-f="a3" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End A reading 4"></div>
+        <div class="szlab">End B readings <span class="avg" id="sz-avgb"></span></div>
+        <div class="szin"><input data-f="b0" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End B reading 1"><input data-f="b1" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End B reading 2"><input data-f="b2" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End B reading 3"><input data-f="b3" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End B reading 4"></div>
+      </div>
+      <div id="sz-avg" hidden>
+        <div class="szin two"><div><div class="szlab">End A average</div><input data-f="aa" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End A average"></div><div><div class="szlab">End B average</div><input data-f="ba" inputmode="decimal" enterkeyhint="next" autocomplete="off" aria-label="End B average"></div></div>
+      </div>
+      <div class="szlab">Length (inches)</div>
+      <input data-f="len" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Crucible length in inches">
+    </div>
+    <div id="sz-out"></div>
+  </section>
   <div class="ops" id="ops"></div>
   <div class="ops xr" id="xr-ops" hidden></div>
   <div class="ops xr sm" id="xr-ops2" hidden></div>
@@ -207,7 +270,7 @@ body{
 <script>
 (function(){
 "use strict";
-const VERSION = "v12";
+const VERSION = "v13";
 
 /* iPhone home-screen apps lay the page out shorter than the screen (by about the status bar height),
    which leaves dead space at the bottom. Measure the shortfall and stretch the page to cover it. */
@@ -315,7 +378,7 @@ const blank = () => ({ w: "", n: "", d: "", neg: false });
 const has = e => !!(e.w || e.n || e.d);
 let entry = blank(), tokens = [], exact = null, picked = null, lastExpr = "", msg = "";
 let mode = "calc", xEntry = blank(), xRes = null, xSel = 0, tubeXs = [], xHint = "";
-try { const m = localStorage.getItem("sf-mode"); if (m === "xray" || m === "sci") mode = m; } catch (e) {}
+try { const m = localStorage.getItem("sf-mode"); if (m === "xray" || m === "sci" || m === "size") mode = m; } catch (e) {}
 const cur = () => picked ? roundTo(exact, picked) : exact;
 
 /* ---------- scientific ----------
@@ -812,17 +875,185 @@ function renderSci(){
     if (x < mainEl.scrollLeft + 12) mainEl.scrollLeft = Math.max(0, x - 24);
   }
 }
+/* ---------- sizing (mandrel expander) ----------
+   4 readings (or the average) on each end + the length. Step 0 is the big end; steps are a fixed 4 in apart.
+   Targets follow a straight line from the big-end average to the small-end average over the length.
+   Leftover past the last full step: over 2 in gets one more step (hangs past the end, uses the small-end
+   average, and is flagged); 2 in or less stops at the last full step. Math is in thousandths of an inch. */
+const SZ_STEP = 4000, SZ_ADD = 2000, SZ_MAX = 300;
+const SZF = ["a0", "a1", "a2", "a3", "b0", "b1", "b2", "b3", "aa", "ba", "len"];
+const Z = { m: "pts", v: {}, sel: null };
+try {
+  const z = JSON.parse(localStorage.getItem("sf-size") || "null");
+  if (z) { if (z.m === "avg") Z.m = "avg"; if (z.v) SZF.forEach(k => { if (typeof z.v[k] === "string") Z.v[k] = z.v[k]; }); if (Number.isInteger(z.sel)) Z.sel = z.sel; }
+} catch (e) {}
+function szSave(){ try { localStorage.setItem("sf-size", JSON.stringify(Z)); } catch (e) {} }
+function szNum(s){ // null = empty, NaN = not a usable reading
+  s = String(s == null ? "" : s).trim();
+  if (!s) return null;
+  if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) return NaN;
+  const v = parseFloat(s);
+  return v > 0 ? v : NaN;
+}
+const f3 = v => (Math.round(v * 1000 + (v >= 0 ? 1e-7 : -1e-7)) / 1000).toFixed(3);
+function szAvg(end){ // { avg } | { need } | { bad }
+  if (Z.m === "avg") {
+    const v = szNum(Z.v[end + "a"]);
+    return v === null ? { need: true } : Number.isNaN(v) ? { bad: true } : { avg: v };
+  }
+  const r = [0, 1, 2, 3].map(i => szNum(Z.v[end + i]));
+  if (r.some(Number.isNaN)) return { bad: true };
+  if (r.some(v => v === null)) return { need: true, have: r.filter(v => v !== null).length };
+  return { avg: (r[0] + r[1] + r[2] + r[3]) / 4 };
+}
+function sizing(bigEnd, smallEnd, len){ // pure math, inches in
+  const Lm = Math.round(len * 1000), n = Math.floor(Lm / SZ_STEP), left = Lm - n * SZ_STEP;
+  const taper = bigEnd - smallEnd, rows = [];
+  for (let i = 0; i <= n; i++) {
+    const p = i * SZ_STEP;
+    rows.push({ s: i, p: p / 1000, t: bigEnd - taper * p / Lm, foot: i > 0 && i % 3 === 0, ov: false });
+  }
+  let over = 0;
+  if (left > SZ_ADD) {
+    const p = (n + 1) * SZ_STEP; over = (p - Lm) / 1000;
+    rows.push({ s: n + 1, p: p / 1000, t: smallEnd, foot: (n + 1) % 3 === 0, ov: true });
+  }
+  return { big: bigEnd, small: smallEnd, taper: taper, len: Lm / 1000, left: left / 1000, over: over,
+    drop: Lm ? taper * SZ_STEP / Lm : 0, rows: rows };
+}
+function szCalc(){
+  const A = szAvg("a"), B = szAvg("b"), L = szNum(Z.v.len);
+  const out = { A: A, B: B };
+  if (A.bad || B.bad) { out.err = Z.m === "avg" ? "Check the averages, numbers only" : "Check the readings, numbers only"; return out; }
+  if (L !== null && Number.isNaN(L)) { out.err = "Check the length, numbers only"; return out; }
+  if (L !== null && L > SZ_MAX) { out.err = "Max length is " + SZ_MAX + " in"; return out; }
+  if (A.need || B.need || L === null) {
+    out.need = A.need ? (Z.m === "avg" ? "Enter the End A average" : "Enter all 4 End A readings")
+      : B.need ? (Z.m === "avg" ? "Enter the End B average" : "Enter all 4 End B readings") : "Enter the length";
+    return out;
+  }
+  const aBig = A.avg >= B.avg;
+  out.res = sizing(aBig ? A.avg : B.avg, aBig ? B.avg : A.avg, L);
+  out.res.bigName = aBig ? "A" : "B"; out.res.smallName = aBig ? "B" : "A";
+  return out;
+}
+const szEl = $("sz"), szOut = $("sz-out");
+let szRes = null;
+function szSyncInputs(){
+  szEl.querySelectorAll("input[data-f]").forEach(function(inp){ if (inp.value !== (Z.v[inp.dataset.f] || "")) inp.value = Z.v[inp.dataset.f] || ""; });
+}
+function drawSzBar(r){
+  const xL = 6, xR = 314, y0 = 14, h0 = 26, h1 = 18;
+  const span = Math.max(r.len, r.rows[r.rows.length - 1].p);
+  const X = p => xL + p / span * (xR - xL), xe = X(r.len);
+  const dh = (h0 - h1) / 2, yMid = y0 + h0 / 2;
+  let s = '<defs><linearGradient id="szcu" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" style="stop-color:var(--cu-edge)"/><stop offset=".18" style="stop-color:var(--cu)"/>' +
+    '<stop offset=".36" style="stop-color:var(--cu-lite)"/><stop offset=".62" style="stop-color:var(--cu)"/>' +
+    '<stop offset="1" style="stop-color:var(--cu-dark)"/></linearGradient></defs>';
+  if (r.over) s += '<rect x="' + xe.toFixed(2) + '" y="' + (y0 + dh) + '" width="' + (xR - xe).toFixed(2) + '" height="' + h1 + '" fill="none" stroke="#ffb35c" stroke-width="1.2" stroke-dasharray="3 2"/>';
+  s += '<path d="M' + xL + " " + y0 + "L" + xe.toFixed(2) + " " + (y0 + dh) + "L" + xe.toFixed(2) + " " + (y0 + h0 - dh) + "L" + xL + " " + (y0 + h0) + 'Z" fill="url(#szcu)"/>';
+  const feet = Math.floor(span / 12), every = feet <= 10 ? 1 : 2;
+  r.rows.forEach(function(row, i){
+    const x = X(row.p).toFixed(2);
+    if (i !== Z.sel) s += '<rect x="' + (x - 0.5) + '" y="' + (y0 + 3) + '" width="1" height="' + (h0 - 6) + '" style="fill:var(--bore)" opacity=".55"/>';
+  });
+  for (let f = 1; f <= feet; f++) {
+    const x = X(f * 12);
+    s += '<rect x="' + (x - 0.8).toFixed(2) + '" y="' + (y0 + h0 + 1) + '" width="1.6" height="7" style="fill:var(--tape)"/>';
+    if (f % every === 0) s += '<text x="' + x.toFixed(2) + '" y="' + (y0 + h0 + 18) + '" text-anchor="middle">' + f + "′</text>";
+  }
+  if (Z.sel !== null && r.rows[Z.sel]) {
+    const x = X(r.rows[Z.sel].p);
+    s += '<rect x="' + (x - 1.6).toFixed(2) + '" y="' + (y0 - 2) + '" width="3.2" height="' + (h0 + 4) + '" style="fill:var(--op)"/>' +
+      '<path d="M' + (x - 5).toFixed(2) + " 2L" + (x + 5).toFixed(2) + " 2L" + x.toFixed(2) + " " + (y0 - 3) + 'Z" style="fill:var(--op)"/>';
+  }
+  return '<svg class="szbar" id="sz-bar" viewBox="0 0 320 ' + (y0 + h0 + 22) + '" role="img" aria-label="Crucible, big end on the left, ' + r.rows.length + ' steps">' + s + "</svg>";
+}
+function renderSize(){
+  const c = szCalc();
+  szRes = c.res || null;
+  if (!szRes || (Z.sel !== null && Z.sel >= szRes.rows.length)) Z.sel = null;
+  $("sz-pts").hidden = Z.m !== "pts"; $("sz-avg").hidden = Z.m !== "avg";
+  szEl.querySelectorAll("[data-szm]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.szm === Z.m)));
+  szEl.querySelectorAll("input[data-f]").forEach(function(inp){
+    const f = inp.dataset.f;
+    inp.classList.toggle("bad", Number.isNaN(szNum(Z.v[f])) || (f === "len" && szNum(Z.v[f]) > SZ_MAX));
+  });
+  $("sz-avga").textContent = c.A.avg !== undefined ? "avg " + f3(c.A.avg) : "";
+  $("sz-avgb").textContent = c.B.avg !== undefined ? "avg " + f3(c.B.avg) : "";
+  if (!szRes) {
+    szOut.innerHTML = c.err ? '<div class="szmsg err">' + c.err + "</div>"
+      : '<div class="szmsg info">' + c.need + ". Big end is found for you and becomes step 0. Steps are every 4″.</div>";
+    return;
+  }
+  const r = szRes, last = r.rows[r.rows.length - 1];
+  let h = '<div class="szsum">' +
+    "<div><span>Big end · " + r.bigName + "</span><b>" + f3(r.big) + "</b></div>" +
+    "<div><span>Small end · " + r.smallName + "</span><b>" + f3(r.small) + "</b></div>" +
+    "<div><span>Total taper</span><b>" + f3(r.taper) + "</b></div>" +
+    "<div><span>Drop per step</span><b>" + (Math.round(r.drop * 10000) / 10000).toFixed(4) + "</b></div></div>";
+  if (r.over) h += '<div class="szmsg warn">Step ' + last.s + " hangs " + f3(r.over) + "″ past the end · uses the small-end average</div>";
+  else if (r.left > 0) h += '<div class="szmsg info">' + r.rows.length + (r.rows.length === 1 ? " step" : " steps") + " · last step " + f3(r.left).replace(/\.?0+$/, "") + "″ short of the end</div>";
+  else h += '<div class="szmsg info">' + r.rows.length + " steps · last step lands on the end</div>";
+  h += '<div class="szends"><span>Big end ' + r.bigName + "</span><span>Small end " + r.smallName + "</span></div>";
+  h += drawSzBar(r);
+  h += '<div class="szlist" id="sz-list"><div class="szh"><span>Step</span><span>Position</span><span>Target</span></div>' +
+    r.rows.map(function(row, i){
+      return '<div class="szr' + (row.foot ? " foot" : "") + (row.ov ? " ov" : "") + (i === Z.sel ? " on" : "") + '" data-i="' + i + '" role="button">' +
+        '<span class="st">' + row.s + '</span><span class="ps">' + row.p + "″" + (row.foot ? '<span class="ft">' + (row.p / 12) + " ft</span>" : "") +
+        (row.ov ? '<span class="ft" style="color:#ffb35c">past end</span>' : "") + '</span><span class="tg">' + f3(row.t) + "</span></div>";
+    }).join("") + "</div>";
+  szOut.innerHTML = h;
+}
+function szSelect(i){
+  Z.sel = Z.sel === i ? null : i; szSave(); renderSize();
+  const row = Z.sel !== null && szOut.querySelector('.szr[data-i="' + Z.sel + '"]');
+  if (row) {
+    const a = szEl.getBoundingClientRect(), b = row.getBoundingClientRect();
+    if (b.top < a.top + 40 || b.bottom > a.bottom) szEl.scrollTop += (b.top + b.height / 2) - (a.top + a.height / 2);
+  }
+}
+szSyncInputs();
+szEl.addEventListener("input", function(ev){
+  const f = ev.target.dataset && ev.target.dataset.f;
+  if (!f) return;
+  Z.v[f] = ev.target.value; Z.sel = null; szSave(); renderSize(); setWake(mode === "size" && !!szRes);
+});
+szEl.addEventListener("keydown", function(ev){
+  if (ev.key !== "Enter" || !ev.target.dataset || !ev.target.dataset.f) return;
+  ev.preventDefault();
+  const list = Array.from(szEl.querySelectorAll("input[data-f]")).filter(i => !i.closest("[hidden]"));
+  const k = list.indexOf(ev.target);
+  if (k >= 0 && k < list.length - 1) list[k + 1].focus(); else ev.target.blur();
+});
+szEl.addEventListener("click", function(ev){
+  const row = ev.target.closest(".szr[data-i]");
+  if (row) { szSelect(Number(row.dataset.i)); return; }
+  const bar = ev.target.closest("#sz-bar");
+  if (bar && szRes) {
+    const rc = bar.getBoundingClientRect(), x = (ev.clientX - rc.left) / rc.width * 320;
+    const span = Math.max(szRes.len, szRes.rows[szRes.rows.length - 1].p);
+    let best = 0;
+    szRes.rows.forEach(function(r, i){ if (Math.abs(6 + r.p / span * 308 - x) < Math.abs(6 + szRes.rows[best].p / span * 308 - x)) best = i; });
+    Z.sel = null; szSelect(best);
+  }
+});
+
 function render(){
-  const x = mode === "xray", sc = mode === "sci";
+  const x = mode === "xray", sc = mode === "sci", z = mode === "size";
   $("tab-calc").setAttribute("aria-selected", String(mode === "calc"));
   $("tab-xray").setAttribute("aria-selected", String(x));
   $("tab-sci").setAttribute("aria-selected", String(sc));
-  roundEl.hidden = x || sc; opsEl.hidden = x; xopsEl.hidden = !x; xops2El.hidden = !(x && !!xRes);
+  $("tab-size").setAttribute("aria-selected", String(z));
+  $("readout").hidden = z; szEl.hidden = !z;
+  roundEl.hidden = x || sc || z; opsEl.hidden = x || z; xopsEl.hidden = !x; xops2El.hidden = !(x && !!xRes);
   tapeEl.classList.toggle("tube", x);
   if (!x) { mainEl.classList.remove("walk"); exprEl.classList.remove("warn"); }
-  setWake(x && !!xRes);
-  padsEl.hidden = sc || (x && !!xRes); listEl.hidden = !(x && !!xRes); sciEl.hidden = !sc; tapeEl.toggleAttribute("hidden", sc); padTogEl.hidden = !sc; $("readout").classList.toggle("sci-mode", sc);
+  padsEl.hidden = sc || z || (x && !!xRes); listEl.hidden = !(x && !!xRes); sciEl.hidden = !sc; tapeEl.toggleAttribute("hidden", sc || z); padTogEl.hidden = !sc; $("readout").classList.toggle("sci-mode", sc);
   $("k-sign").disabled = x;
+  if (z) { renderSize(); setWake(!!szRes); return; }
+  setWake(x && !!xRes);
   if (x) { renderXray(); return; }
   if (sc) { renderSci(); return; }
   exprEl.textContent = msg || (exact ? lastExpr : tokens.map(t => t.t || t).join(" "));
@@ -922,7 +1153,7 @@ tapeEl.addEventListener("click", function(ev){
   xSel = best; msg = ""; render();
 });
 document.addEventListener("visibilitychange", function(){
-  if (document.visibilityState === "visible") setWake(mode === "xray" && !!xRes);
+  if (document.visibilityState === "visible") setWake((mode === "xray" && !!xRes) || (mode === "size" && !!szRes));
 });
 
 mainEl.addEventListener("click", function(ev){
@@ -952,6 +1183,8 @@ $("app").addEventListener("click", function(ev){
     else if (b.dataset.act === "xr-back") { if (xRes && xSel > 0) xSel--; }
     else if (b.dataset.act === "xr-next") { if (xRes && xSel < xRes.shots) xSel++; }
     else if (b.dataset.act === "xr-new") { xRes = null; xEntry = blank(); }
+    else if (b.dataset.szm) { Z.m = b.dataset.szm === "avg" ? "avg" : "pts"; Z.sel = null; szSave(); }
+    else if (b.dataset.szNew) { Z.v = {}; Z.sel = null; szSave(); szSyncInputs(); szEl.scrollTop = 0; }
     else if (b.dataset.sciPad) { S.basic = b.dataset.sciPad === "basic"; S.sh = false; try { localStorage.setItem("sf-sci-pad", S.basic ? "basic" : "sci"); } catch (e) {} }
     else if (b.dataset.sci) sciKey(b.dataset.sci);
     else if (b.dataset.pad) digit(b.dataset.pad, b.dataset.key);
@@ -965,7 +1198,7 @@ $("app").addEventListener("click", function(ev){
   }
   render();
 });
-window.shopFractions = { layout: layout, F: F, version: VERSION, sci: S, sEval: sEval };
+window.shopFractions = { layout: layout, F: F, version: VERSION, sci: S, sEval: sEval, sizing: sizing };
 render();
 })();
 </script>
