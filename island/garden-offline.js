@@ -1,6 +1,6 @@
 /* Optional offline launch. Keep this worker inside /island/. It handles only
    named public app assets. Never intercept stats, API calls or third-party art. */
-const CACHE='moonlit-drop-island-shell-hunt-1';
+const CACHE='moonlit-drop-island-shell-hunt-2';
 const base=self.registration.scope;
 const pages=[
   'index.html','garden.css','garden.js','jar.js','chimes.js','sky.js','backup.js',
@@ -10,7 +10,7 @@ const pages=[
   'img/observatory.webp','img/atelier.webp','img/nocturne.webp',
   'img/rosewindow.webp','img/reliquary.webp','fonts/moon-sans.woff2',
   'fonts/moon-serif.woff2','fonts/moon-script.woff2','starlight.css','hunt.css','hunt.js',
-  'data/sprites.json','data/events.json'
+  'data/sprites.json','data/events.json','data/event-feed.json'
 ];
 const files=new Set(pages.map(path=>new URL(path,base).href));
 const canonical=base+'index.html';

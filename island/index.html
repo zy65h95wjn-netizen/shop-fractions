@@ -910,6 +910,55 @@ function isInShop(id){ return !!(shopReady() && S.shop && S.shop.entries.some(fu
 function entryWished(e){ return e.items.some(function(i){ return inWish(i.id); }); }
 
 /* ================= events ================= */
+// This schedule can change hourly. The reviewed eventsData.returns also defines
+// collectible IDs, so it must never be replaced by an incoming event feed.
+const scheduleURL='https://raw.githubusercontent.com/zy65h95wjn-netizen/shop-fractions/moonlit-events/event-feed.json';
+const feedHour=3600000;
+function validSchedule(f){
+  const stamp=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT.*Z$/.test(x)&&Number.isFinite(Date.parse(x));
+  const list=(xs,ok)=>Array.isArray(xs)&&xs.length<=200&&xs.every(x=>x&&typeof x.name==='string'&&
+    x.name.trim()&&x.name.length<=120&&(x.note==null||typeof x.note==='string')&&ok(x));
+  const span=x=>stamp(x.start)&&stamp(x.end)&&Date.parse(x.start)<Date.parse(x.end);
+  const date=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x));
+  return f?.version===1&&stamp(f.checkedAt)&&Date.parse(f.checkedAt)<=Date.now()+300000&&
+    ['calendar','news','sprites'].every(k=>f.checks?.[k]===null||stamp(f.checks?.[k]))&&
+    list(f.slots,span)&&list(f.drops,x=>x.kind==='return'?span(x):['sprite','variant'].includes(x.kind)&&stamp(x.start))&&
+    list(f.notices,x=>x.date===null||date(x.date));
+}
+let feed=null,feedRequest,feedReadAt=0,usingSaved=true;
+function refreshEvents(){
+  if(feedRequest)return feedRequest;
+  feedReadAt=Date.now();
+  const version='?v='+feedReadAt;
+  const read=url=>getJSON(url+version,{cache:'no-store',timeout:8000}).then(f=>validSchedule(f)?f:null).catch(()=>null);
+  feedRequest=Promise.all([demo?null:read(scheduleURL),feed?null:read('data/event-feed.json')]).then(([online,local])=>{
+    const newest=[online,local,feed].filter(Boolean).sort((a,b)=>Date.parse(b.checkedAt)-Date.parse(a.checkedAt))[0];
+    usingSaved=!online||online!==newest;
+    if(newest&&newest!==feed){
+      feed=newest;
+      if(!demo)save('eventFeed',feed);
+    }
+    updateSchedule(true);
+  }).finally(()=>{feedRequest=null;});
+  return feedRequest;
+}
+function scheduleStatus(){
+  if(demo)return 'Private preview · Saved schedule';
+  if(!feed)return 'Saved schedule · Update unavailable';
+  if(usingSaved)return 'Saved schedule';
+  if(Date.now()-Date.parse(feed.checkedAt)>3*feedHour)return 'Updates delayed';
+  if(Object.values(feed.checks).some(t=>t!==feed.checkedAt))return 'Some sources unavailable';
+  return '';
+}
+function pendingEvents(){
+  const today=localDay();
+  return (feed?.notices||[]).filter(n=>n.date?n.date>=today:
+    (n.expires?n.expires>=today:Date.now()-Date.parse(feed.checkedAt)<7*86400000));
+}
+function spriteDates(){
+  const now=Date.now();
+  return (feed?.drops||[]).filter(d=>Date.parse(d.end||d.start)>now);
+}
 function powerHourState(){
   var now = Date.now();
   var list = scheduleList();
@@ -922,15 +971,17 @@ function powerHourState(){
 }
 function countdown(x){
   var t = new Date(); t.setHours(0,0,0,0);
-  var n = Math.round((x.d - t)/86400000), ends = /ends$/i.test(x.name), hot = ends && /fortnitemares/i.test(x.name);
+  var n = Math.round((localDate(localDay(x.d)) - t)/86400000), ends = /ends$/i.test(x.name), hot = ends && /fortnitemares/i.test(x.name);
   var txt = ends ? (n<=0 ? 'Last day!' : n===1 ? '1 day left' : n+' days left') : (n<=0 ? 'Today' : n===1 ? 'Tomorrow' : 'In '+n+' days');
   return '<span class="cd'+(hot?' hot':'')+'">'+txt+'</span>';
 }
 function upcomingEvents(){
-  var ev = S.eventsData; if(!ev) return [];
+  var ev = S.eventsData||{};
   var today = new Date(); today.setHours(0,0,0,0);
-  return (ev.events||[]).filter(function(x){ return !/halloween|fortnitemares/i.test(x.name+' '+(x.note||'')); }).map(function(x){ return {name:x.name, note:x.note, d:localDate(x.date), kind:x.kind}; })
-    .filter(function(x){ return x.d >= today; }).sort(function(a,b){ return a.d-b.d; }).slice(0,4);
+  const drops=spriteDates();
+  const dates=drops.filter(x=>Date.parse(x.start)>Date.now()).map(x=>({...x,d:new Date(x.start)}));
+  const reviewed=(ev.events||[]).filter(x=>x.kind!=='sprites'||!drops.some(d=>d.kind==='return'&&localDay(new Date(d.start))===x.date));
+  return dates.concat(reviewed.map(x=>({...x,d:localDate(x.date)}))).filter(x=>x.d>=today).sort((a,b)=>a.d-b.d);
 }
 function nextShopReset(){ var d=new Date(); d.setUTCHours(24,0,0,0); return d.getTime(); }
 
@@ -1118,13 +1169,29 @@ function rotationMarkup(){
 }
 function otherEvents(){
   const rotation=rotationMarkup();
-  const events=upcomingEvents().filter(x=>!(rotation&&x.kind==='sprites'&&localDay(x.d)===S.eventsData.returns.date));
-  const calendar=events.length?'<div class="list"><h2 class="rule">Coming up</h2>'+events.map(x=>
-    '<div class="ev"><div class="date"><b>'+x.d.getDate()+'</b><span>'+esc(x.d.toLocaleDateString([],{month:'short'}))+'</span></div>'+
-    '<div class="what"><b>'+esc(x.name)+'</b><span>'+esc(x.note||'')+'</span>'+countdown(x)+'</div></div>').join('')+'</div>':'';
+  const returns=spriteDates().filter(x=>x.kind==='return');
+  const inPortraits=x=>rotation&&localDay(new Date(x.start))===S.eventsData.returns.date;
+  const until=x=>'until '+whenLabel(Date.parse(x.end))+' at '+eventTime(Date.parse(x.end));
+  const portraitWindow=returns.find(inPortraits);
+  const range=portraitWindow?'<p class="availability">'+esc((Date.parse(portraitWindow.start)>Date.now()?
+    'From '+eventTime(Date.parse(portraitWindow.start))+' ':'Available ')+until(portraitWindow))+'</p>':'';
+  const activeGroups=returns.filter(x=>Date.parse(x.start)<=Date.now()&&!inPortraits(x));
+  const activeList=activeGroups.length?'<div class="list"><h2 class="rule">Available now</h2>'+activeGroups.map(x=>
+    '<p>'+esc(x.note)+' <span class="availability">· '+esc(until(x))+'</span></p>').join('')+'</div>':'';
+  const notices=pendingEvents();
+  const pending=notices.length?'<div class="list"><h2 class="rule">Event updates</h2>'+notices.map(x=>
+    '<div class="what"><b>'+esc(x.name)+'</b><p>'+esc((x.date?whenLabel(localDate(x.date))+' · ':'')+x.note)+'</p></div>').join('')+'</div>':'';
+  const events=upcomingEvents().filter(x=>!(rotation&&['sprites','return'].includes(x.kind)&&localDay(x.d)===S.eventsData.returns.date));
+  const rows=events.map(x=>{
+    const detail=[x.note,x.start&&eventTime(x.d),x.end&&until(x)].filter(Boolean).join(' · ');
+    return '<div class="ev"><div class="date"><b>'+x.d.getDate()+'</b><span>'+esc(x.d.toLocaleDateString([],{month:'short'}))+'</span></div>'+
+      '<div class="what"><b>'+esc(x.name)+'</b><span>'+esc(detail)+'</span>'+countdown(x)+'</div></div>';
+  });
+  const calendar=rows.length?'<div class="list"><h2 class="rule">Coming up</h2>'+rows.slice(0,3).join('')+
+    (rows.length>3?'<details><summary>More dates ('+(rows.length-3)+')</summary><div class="list">'+rows.slice(3).join('')+'</div></details>':'')+'</div>':'';
   const news=S.news?.items?.length?'<div class="list"><h2 class="rule">'+(S.err.news?'Saved news':'In the game now')+'</h2><div class="news">'+S.news.items.map((n,i)=>
     '<button class="newscard" data-news="'+i+'">'+imgTag(n.img,'')+'<div><b>'+esc(n.title)+'</b><span>'+esc(n.body)+'</span></div></button>').join('')+'</div></div>':'';
-  return rotation+calendar+news;
+  return pending+rotation+range+calendar+activeList+news;
 }
 
 function levelButton(){
@@ -1144,7 +1211,7 @@ function whenLabel(ms){
   return localDay(d)===localDay()?'Today':d.toLocaleDateString([],{month:'short',day:'numeric'});
 }
 function scheduleList(){
-  return (S.eventsData?.powerHours||[]).map(p=>({name:p.name,note:p.note,s:Date.parse(p.start),e:Date.parse(p.end)}))
+  return (feed?.slots||S.eventsData?.powerHours||[]).map(p=>({name:p.name,note:p.note,s:Date.parse(p.start),e:Date.parse(p.end)}))
     .filter(p=>isFinite(p.s)&&p.e>p.s).sort((a,b)=>a.s-b.s);
 }
 function eventRange(p){
@@ -1154,31 +1221,33 @@ function eventRange(p){
 function eventRibbon(){
   const {p,mode}=powerHourState(),live=mode==='live';
   const next=upcomingEvents()[0],until=p&&(live?p.e:p.s),ms=until-Date.now();
-  const label=p?.name||next?.name||'Events';
-  const line=p?eventRange(p):next?whenLabel(next.d):S.eventsData?'No upcoming times listed':'Schedule unavailable';
+  const notice=pendingEvents()[0];
+  const label=p?.name||next?.name||notice?.name||'Events';
+  const line=p?eventRange(p):next?whenLabel(next.d):notice?notice.note:S.eventsData?'No upcoming times listed':'Schedule unavailable';
   const timer=p?'<span class="hour-count"><small>'+(live?'Live · ends in':'Starts in')+'</small>'+
     '<strong data-long="1" data-until="'+until+'">'+(ms<86400000?hms(ms):dur(ms))+'</strong></span>':'';
   return '<button id="eventRibbon" class="hour-ribbon '+mode+'" aria-haspopup="dialog">'+infinityMark()+
     '<span class="hour-title"><b>'+esc(label)+'</b><small>'+esc(line)+'</small></span>'+timer+symbols.next+'</button>';
 }
 function eventDetails(){
-  const now=Date.now(),all=scheduleList().filter(p=>p.e>now||localDay(new Date(p.e))===localDay());
-  const next=all.find(p=>p.e>now);
-  const title=next?.name||all[0]?.name||'Events';
+  const now=Date.now(),all=scheduleList().filter(p=>p.e>now);
+  const next=all[0];
+  const title=next?.name||'Events';
   const slots=all.map(p=>{
-    const ended=p.e<=now,live=!ended&&p.s<=now;
-    return '<div class="slot '+(ended?'past':live?'now':'')+'"><span>'+
-      (p.name===title?'':esc(p.name)+'<br>')+esc(eventRange(p))+'</span><b>'+
-      (ended?'Ended':live?'Live':p===next?'Up next':'Later')+'</b></div>';
+    const live=p.s<=now,until=live?p.e:p.s,ms=until-now;
+    const label=live?'Live · ends in':p===next?'Starts in':'Later';
+    const timer=(live||p===next)?'<br><span data-long="1" data-until="'+until+'">'+(ms<86400000?hms(ms):dur(ms))+'</span>':'';
+    return '<div class="slot '+(live?'now':'')+'"><span>'+
+      (p.name===title?'':esc(p.name)+'<br>')+esc(eventRange(p))+'</span><b>'+label+timer+'</b></div>';
   }).join('');
-  const more=otherEvents(),stamp=S.eventsData?.updated;
+  const more=otherEvents(),status=scheduleStatus(),stamp=feed&&Date.parse(feed.checkedAt);
   return '<div class="event-detail" id="eventDetail">'+headline(esc(title))+
     (slots?'<div class="slot-list">'+slots+'</div>':'')+
     (next?.note?'<p>'+esc(next.note)+'</p>':'')+
-    (!next&&!upcomingEvents().length?'<p>No upcoming event times are listed.</p>':'')+more+
-    '<div class="schedule-foot"><span>'+(demo?'Private preview · Saved schedule':'Event schedule')+
-      (stamp?' · '+esc(localDate(stamp).toLocaleDateString([],{month:'short',day:'numeric'})):'')+
-      '<br>Times shown in your local time zone.</span>'+
+    (!next&&!upcomingEvents().length&&!pendingEvents().length?'<p>No upcoming event times are listed.</p>':'')+more+
+    '<div class="schedule-foot"><span>'+(status?esc(status)+'<br>':'')+
+      (stamp?'Last checked '+esc(new Date(stamp).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+'<br>':'')+
+      'Times shown in your local time zone.</span>'+
       (!demo?'<button id="refreshAll" class="iconbtn" aria-label="Refresh events and Sprites">'+ICON.refresh+'</button>':'')+'</div></div>';
 }
 function bindEvents(){
@@ -1193,28 +1262,36 @@ function bindEvents(){
   const refresh=$('#refreshAll');
   if(refresh)refresh.onclick=async()=>{
     refresh.disabled=true;
-    await Promise.all([loadLocalData(),fetchNews(true)]);
+    await Promise.all([loadLocalData(),fetchNews(true),refreshEvents()]);
     if(S.tab==='today')render();
     updateSchedule(true);
-    toast(S.err.news?'News unavailable · showing saved schedule':'Schedule checked');
+    toast(scheduleStatus()||(S.err.news?'Schedule checked · saved news':'Schedule checked'));
   };
 }
 function openEvents(){
   openSheet('<div class="grab"></div>'+eventDetails());
   bindEvents();
 }
-let scheduleDay=localDay();
+let scheduleDay=localDay(),nextBoundary=Infinity;
 function updateSchedule(force){
   const today=localDay();
+  if(Date.now()>=nextBoundary)force=true;
   if(scheduleDay!==today){
     scheduleDay=today;useCatalog(rawCatalog);
     if(S.tab==='today')render();
     force=true;
   }
   if(!force)return;
+  nextBoundary=Math.min(Infinity,...(feed?.drops||[]).flatMap(d=>[Date.parse(d.start),Date.parse(d.end)]).filter(t=>t>Date.now()),
+    ...scheduleList().flatMap(x=>[x.s,x.e]).filter(t=>t>Date.now()));
   const ribbon=$('#eventRibbon');
   if(ribbon){ribbon.outerHTML=eventRibbon();$('#eventRibbon').onclick=openEvents;}
-  if($('#eventDetail')){$('#eventDetail').outerHTML=eventDetails();bindEvents();}
+  if($('#eventDetail')){
+    const expanded=$('#eventDetail details')?.open,top=$('#sheet').scrollTop;
+    $('#eventDetail').outerHTML=eventDetails();
+    if(expanded&&$('#eventDetail details'))$('#eventDetail details').open=true;
+    bindEvents();$('#sheet').scrollTop=top;
+  }
 }
 function huntPanel(){
   const rows=MoonlitHunt.missing(S.spritesData,S.got,spriteFamilyKey,localDay());
@@ -2267,12 +2344,14 @@ function openSetup(first){
 
 /* ================= clock ================= */
 setInterval(function(){
+  let expired=false;
   $$('[data-until]').forEach(function(el){
     var ms = +el.dataset.until - Date.now();
-    if(ms <= 0){ updateSchedule(true);return; }
+    if(ms <= 0){expired=true;return;}
     el.textContent = (el.dataset.long && ms >= 86400000) ? dur(ms) : hms(ms);
   });
-  if(S.tab==='today')updateSchedule(false);
+  if(S.tab==='today'||expired)updateSchedule(expired);
+  if(!demo&&!document.hidden&&Date.now()-feedReadAt>=feedHour)refreshEvents();
   var r = $('#shopReset'); if(r) r.textContent = dur(nextShopReset()-Date.now());
   $$('[data-reset]').forEach(function(x){ x.textContent = dur(nextShopReset()-Date.now()); });
   if(!document.hidden && !S.loading.shop && !shopFresh() && Date.now()-(fetchShop.attempt||0)>=60000){
@@ -2285,6 +2364,7 @@ setInterval(function(){
 document.addEventListener('visibilitychange', function(){
   if(heroScene) heroScene.sync();
   if(document.visibilityState !== 'visible')return;
+  if(!demo&&Date.now()-feedReadAt>60000)refreshEvents();
   delete S.err.shop;
   if(S.tab==='today')updateSchedule(true);
   fetchShop(); fetchNews();
@@ -2348,9 +2428,11 @@ document.addEventListener('visibilitychange', function(){
 })();
 $$('.tab').forEach(function(t){ t.onclick = function(){ go(t.dataset.tab); }; });
 S.eventsData=load('eventsData',null);
+if(!demo){const cached=load('eventFeed',null);if(validSchedule(cached))feed=cached;}
 try{if(!demo)useCatalog(validSpriteCatalog(load('spritesData',null)));}catch{}
 render();
 loadLocalData().then(function(){ rerender(['today','sprites']); });
+refreshEvents();
 fetchShop(); fetchNews(); fetchStats(S.statWin);
 if(!demo && (!S.settings || !S.settings.name)) openSetup(true);
 

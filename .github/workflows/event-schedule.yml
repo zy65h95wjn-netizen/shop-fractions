@@ -1,0 +1,56 @@
+name: Refresh Moonlit events
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/event-schedule.yml
+      - scripts/sync_events.mjs
+      - scripts/test_sync_events.mjs
+      - island/data/events.json
+      - island/data/event-feed.json
+
+permissions:
+  contents: write
+concurrency:
+  group: moonlit-events
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Test event timing and source failures
+        run: node --test scripts/test_sync_events.mjs
+      - name: Update the public event feed only
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=refs/heads/moonlit-events
+          target=island/data/event-feed.json
+          parents=()
+          # Bootstrap from the reviewed release. On later runs keep source
+          # history across outages, even when the main branch is unchanged.
+          remote=$(git ls-remote --heads origin "$ref")
+          if [[ -n "$remote" ]]; then
+            git fetch --depth=1 --no-tags origin "$ref"
+            head=$(git rev-parse FETCH_HEAD)
+            test "$(git ls-tree --name-only "$head")" = event-feed.json
+            git show "$head:event-feed.json" > "$target"
+            parents=(-p "$head")
+          fi
+          node scripts/sync_events.mjs
+          # A single-file branch keeps hourly checks out of Pages and main.
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w "$target")
+          tree=$(printf '100644 blob %s\tevent-feed.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m 'Check public Fortnite events')
+          git push origin "$commit:$ref"

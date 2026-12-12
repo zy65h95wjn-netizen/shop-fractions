@@ -109,11 +109,17 @@ body:has(#v-today) .tab svg{width:26px;height:26px}
 .slot-list{border-radius:16px;background:var(--surface);padding:0 15px;border:1px solid var(--rim)}
 .slot{display:flex;gap:5px;align-items:center;justify-content:space-between;min-height:53px;font:500 14px/1.5 var(--body)}
 .slot+.slot{border-top:1px solid var(--line2)}
-.slot b{color:var(--gold);font-size:12px;white-space:nowrap}
+.slot b{color:var(--gold);font-size:12px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.slot b span{font-size:14px}
 .slot.now{color:var(--gold)}
 .slot.past{color:var(--muted)}
 .event-detail p{font-size:15px;line-height:1.55;color:var(--soft);margin:0}
 .schedule-foot{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;line-height:1.6}
+.event-detail>.list,.event-detail .slot span{min-width:0;overflow-wrap:anywhere}
+.event-detail .availability{font:500 13px/1.45 var(--body);color:var(--gold)}
+.event-detail>.availability{margin-top:-10px}
+.event-detail summary{cursor:pointer;color:var(--gold);font:600 14px/1.4 var(--body);padding:12px 0}
+.event-detail details[open] summary{margin-bottom:5px}
 body:has(#hunt) .sp-card .orb{height:clamp(92px,17dvh,170px);width:clamp(92px,17dvh,170px);margin:0 0 4px}
 body:has(#hunt) .sp-card .how{margin:5px 0 0;padding:10px 14px}
 body:has(#hunt) .sp-card .how p{font-size:15px;line-height:1.38}
