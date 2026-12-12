@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-12T17:11:07Z",
+  "checks": {
+    "news": "2026-12-12T17:11:07Z",
+    "calendar": "2026-12-12T17:11:07Z",
+    "sprites": "2026-12-12T17:11:07Z"
+  },
+  "slots": [
+    {
+      "name": "Infinite Hours",
+      "start": "2026-12-12T19:00:00Z",
+      "end": "2026-12-12T21:00:00Z",
+      "note": "Eliminate Infinites for double track progress in Battle Royale and First Person Battle Royale."
+    },
+    {
+      "name": "Infinite Hours",
+      "start": "2026-12-13T02:00:00Z",
+      "end": "2026-12-13T04:00:00Z",
+      "note": "Eliminate Infinites for double track progress in Battle Royale and First Person Battle Royale."
+    }
+  ],
+  "notices": [],
+  "drops": [
+    {
+      "kind": "return",
+      "name": "Returning Sprites",
+      "start": "2026-12-05T20:00:00Z",
+      "end": "2027-01-08T07:00:00Z",
+      "note": "Ghost, Water, Peeky Peely"
+    },
+    {
+      "kind": "return",
+      "name": "Returning Sprites",
+      "start": "2026-12-12T19:00:00Z",
+      "end": "2027-01-08T07:00:00Z",
+      "note": "Seven, Aura, Air, Zero Point"
+    },
+    {
+      "kind": "sprite",
+      "name": "4 mystery Sprites",
+      "start": "2026-12-17T07:00:00Z"
+    },
+    {
+      "kind": "variant",
+      "name": "New Sprite variant",
+      "start": "2026-12-24T15:00:00Z"
+    },
+    {
+      "kind": "sprite",
+      "name": "3 mystery Sprites",
+      "start": "2027-01-08T07:00:00Z"
+    },
+    {
+      "kind": "variant",
+      "name": "New Sprite variant",
+      "start": "2027-01-14T15:00:00Z"
+    },
+    {
+      "kind": "sprite",
+      "name": "2 mystery Sprites",
+      "start": "2027-01-21T07:00:00Z"
+    },
+    {
+      "kind": "variant",
+      "name": "New Sprite variant",
+      "start": "2027-02-11T15:00:00Z"
+    },
+    {
+      "kind": "sprite",
+      "name": "Mystery Sprite",
+      "start": "2027-02-18T07:00:00Z"
+    }
+  ],
+  "news": [
+    {
+      "id": "7303b84f5acfa44d8e24",
+      "name": "Infinite Hours",
+      "anchor": "2026-12-12",
+      "date": null,
+      "until": "2026-12-12",
+      "weekday": 6,
+      "status": "announced",
+      "times": [
+        [
+          "14:00",
+          "16:00"
+        ],
+        [
+          "21:00",
+          "23:00"
+        ]
+      ]
+    }
+  ],
+  "calendar": [
+    {
+      "name": "Infinite Hours",
+      "start": "2026-12-12T19:00:00Z",
+      "end": "2026-12-12T21:00:00Z",
+      "status": "CONFIRMED"
+    },
+    {
+      "name": "Infinite Hours",
+      "start": "2026-12-13T02:00:00Z",
+      "end": "2026-12-13T04:00:00Z",
+      "status": "CONFIRMED"
+    }
+  ]
+}
