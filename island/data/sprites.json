@@ -65,7 +65,8 @@
   {
    "id": "fn-s6-infinite",
    "name": "Infinite",
-   "sourceSeason": 6
+   "sourceSeason": 6,
+   "bonus": "Earn Sprite Dust periodically while inside an Infinite point of interest."
   },
   {
    "id": "fn-s6-gold",
@@ -101,6 +102,12 @@
    "id": "fn-s6-cube",
    "name": "Cube",
    "sourceSeason": 6
+  },
+  {
+   "id": "fn-s6-outoftime",
+   "name": "Out of Time",
+   "sourceSeason": 6,
+   "bonus": "Earn Sprite Dust periodically while inside an Infinite point of interest."
   }
  ],
  "sprites": [
@@ -3482,15 +3489,24 @@
   {
    "id": "fn-s6-noxoutoftime_basic",
    "name": "Nox (Out of Time) Sprite",
-   "group": "fn-s6-basic",
+   "group": "fn-s6-outoftime",
    "rarity": "legendary",
    "added": "2026-12-06",
    "sourceId": "noxoutoftime_basic",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/noxoutoftime_basic.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Check your Spritedeck for the special Nox form from the December 5 Out of Time event.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Shortens cooldowns and recharge times.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ],
+   "family": "nox"
   },
   {
    "id": "fn-s6-nox_basic",
@@ -3501,9 +3517,17 @@
    "sourceId": "nox_basic",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/nox_basic.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Shortens cooldowns and recharge times.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-nox_infinite",
@@ -3514,9 +3538,17 @@
    "sourceId": "nox_infinite",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/nox_infinite.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in matches with an active Infinite Run, when Infinite variants can appear. Check Season → Sprites for the current rotation.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Shortens cooldowns and recharge times.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-fin_basic",
@@ -3527,9 +3559,18 @@
    "sourceId": "fin_basic",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/fin_basic.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "At max level, Fin lets you carry two Infinite-rarity items while you are an Infinite.",
+   "levels": "Eliminate other Infinites to level Fin up. At max level, it auto-extracts and awards an Infinite-tier weapon.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-fin_infinite",
@@ -3540,9 +3581,18 @@
    "sourceId": "fin_infinite",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/fin_infinite.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in matches with an active Infinite Run, when Infinite variants can appear. Check Season → Sprites for the current rotation.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "At max level, Fin lets you carry two Infinite-rarity items while you are an Infinite.",
+   "levels": "Eliminate other Infinites to level Fin up. At max level, it auto-extracts and awards an Infinite-tier weapon.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-dirk_basic",
@@ -3553,9 +3603,17 @@
    "sourceId": "dirk_basic",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/dirk_basic.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Crouch for a few seconds to cloak briefly.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-dirk_infinite",
@@ -3566,9 +3624,17 @@
    "sourceId": "dirk_infinite",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/dirk_infinite.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in matches with an active Infinite Run, when Infinite variants can appear. Check Season → Sprites for the current rotation.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Crouch for a few seconds to cloak briefly.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-cammo_basic",
@@ -3579,9 +3645,18 @@
    "sourceId": "cammo_basic",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/cammo_basic.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Grants ammo each time Cammo levels up.",
+   "levels": "At max level, eliminations also grant ammo.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-cammo_infinite",
@@ -3592,9 +3667,18 @@
    "sourceId": "cammo_infinite",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/cammo_infinite.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in matches with an active Infinite Run, when Infinite variants can appear. Check Season → Sprites for the current rotation.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Grants ammo each time Cammo levels up.",
+   "levels": "At max level, eliminations also grant ammo.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-burdie_basic",
@@ -3605,9 +3689,17 @@
    "sourceId": "burdie_basic",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/burdie_basic.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Shares some of your consumable healing with nearby squadmates.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-burdie_infinite",
@@ -3618,9 +3710,17 @@
    "sourceId": "burdie_infinite",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/burdie_infinite.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in matches with an active Infinite Run, when Infinite variants can appear. Check Season → Sprites for the current rotation.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Shares some of your consumable healing with nearby squadmates.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-durrry_basic",
@@ -3631,9 +3731,17 @@
    "sourceId": "durrry_basic",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/durrry_basic.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Looted containers can yield food, and food restores more health.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-durrry_infinite",
@@ -3644,9 +3752,17 @@
    "sourceId": "durrry_infinite",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/durrry_infinite.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in matches with an active Infinite Run, when Infinite variants can appear. Check Season → Sprites for the current rotation.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Looted containers can yield food, and food restores more health.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-maddival_basic",
@@ -3657,9 +3773,17 @@
    "sourceId": "maddival_basic",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/maddival_basic.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Creates a Shield Bubble Jr. when your shield breaks.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-maddival_infinite",
@@ -3670,9 +3794,17 @@
    "sourceId": "maddival_infinite",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/maddival_infinite.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in matches with an active Infinite Run, when Infinite variants can appear. Check Season → Sprites for the current rotation.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Creates a Shield Bubble Jr. when your shield breaks.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-fixem_basic",
@@ -3683,9 +3815,17 @@
    "sourceId": "fixem_basic",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/fixem_basic.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Vehicles you ride get more health and burn fuel more slowly.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-fixem_infinite",
@@ -3696,9 +3836,17 @@
    "sourceId": "fixem_infinite",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/fixem_infinite.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in matches with an active Infinite Run, when Infinite variants can appear. Check Season → Sprites for the current rotation.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Vehicles you ride get more health and burn fuel more slowly.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-specks_basic",
@@ -3709,9 +3857,17 @@
    "sourceId": "specks_basic",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/specks_basic.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Other Sprites in your inventory share some of the Sprite XP you earn.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-specks_infinite",
@@ -3722,9 +3878,17 @@
    "sourceId": "specks_infinite",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/specks_infinite.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in matches with an active Infinite Run, when Infinite variants can appear. Check Season → Sprites for the current rotation.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Other Sprites in your inventory share some of the Sprite XP you earn.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-stitchup_basic",
@@ -3735,9 +3899,17 @@
    "sourceId": "stitchup_basic",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/stitchup_basic.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Healing consumables restore more.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   },
   {
    "id": "fn-s6-water_basic",
@@ -3748,9 +3920,18 @@
    "sourceId": "water_basic",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/water_basic.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Restores shields for you and nearby squadmates while you are in water.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ],
+   "returning": true
   },
   {
    "id": "fn-s6-water_gold",
@@ -3762,8 +3943,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/water_gold.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-water_candy",
@@ -3775,8 +3956,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/water_candy.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-water_galaxy",
@@ -3788,8 +3969,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/water_galaxy.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-water_gem",
@@ -3801,8 +3982,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/water_gem.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-water_holofoil",
@@ -3814,8 +3995,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/water_holofoil.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-water_quack",
@@ -3827,8 +4008,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/water_quack.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-ghost_basic",
@@ -3839,9 +4020,18 @@
    "sourceId": "ghost_basic",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/ghost_basic.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Cloaks you briefly after you reload a weapon.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ],
+   "returning": true
   },
   {
    "id": "fn-s6-ghost_gold",
@@ -3853,8 +4043,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/ghost_gold.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-ghost_candy",
@@ -3866,8 +4056,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/ghost_candy.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-ghost_galaxy",
@@ -3879,8 +4069,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/ghost_galaxy.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-ghost_holofoil",
@@ -3892,21 +4082,30 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/ghost_holofoil.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-peely_basic",
-   "name": "Peely Sprite",
+   "name": "Peeky Peely Sprite",
    "group": "fn-s6-basic",
    "rarity": "legendary",
    "added": "2026-12-06",
    "sourceId": "peely_basic",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/peely_basic.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Marks nearby rare Sprite variants and enemies carrying them, while also revealing your position.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ],
+   "returning": true
   },
   {
    "id": "fn-s6-peely_gold",
@@ -3918,8 +4117,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/peely_gold.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-peely_candy",
@@ -3931,8 +4130,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/peely_candy.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-peely_galaxy",
@@ -3944,8 +4143,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/peely_galaxy.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-peely_holofoil",
@@ -3957,8 +4156,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/peely_holofoil.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-fire_basic",
@@ -3970,8 +4169,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/fire_basic.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-fire_gold",
@@ -3983,8 +4182,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/fire_gold.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-fire_candy",
@@ -3996,8 +4195,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/fire_candy.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-fire_galaxy",
@@ -4009,8 +4208,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/fire_galaxy.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-fire_holofoil",
@@ -4022,8 +4221,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/fire_holofoil.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-fire_cube",
@@ -4035,8 +4234,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/fire_cube.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-fire_quack",
@@ -4048,8 +4247,8 @@
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/fire_quack.png",
    "how": "Finding instructions are awaiting verification.",
-   "archived": false,
-   "available": true
+   "archived": true,
+   "available": false
   },
   {
    "id": "fn-s6-stitchup_infinite",
@@ -4060,13 +4259,23 @@
    "sourceId": "stitchup_infinite",
    "sourceSeason": 6,
    "img": "https://www.fnsprites.info/spriteimg/stitchup_infinite.png",
-   "how": "Finding instructions are awaiting verification.",
+   "how": "Look in matches with an active Infinite Run, when Infinite variants can appear. Check Season → Sprites for the current rotation.",
    "archived": false,
-   "available": true
+   "available": true,
+   "does": "Healing consumables restore more.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   }
  ],
  "currentSeason": 6,
  "lastChecked": "2026-12-12T09:45:12+00:00",
+ "reviewVersion": 2,
+ "rosterReviewed": "2026-12-11",
  "source": "https://www.fnsprites.info/",
  "schemaVersion": 2
 }

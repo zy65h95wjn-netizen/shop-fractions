@@ -10,6 +10,7 @@ window.MoonlitBackup = (() => {
     if(!d.wishlist.every(w=>record(w) && id(w.id) && text(w.name) && image(w.img) && (w.type==null || text(w.type)))) return false;
     if(![d.name,d.epic].every(v=>v==null || text(v))) return false;
     if(d.skin!=null && !(record(d.skin) && id(d.skin.id) && text(d.skin.name) && image(d.skin.img))) return false;
+    if(d.jarOrder!=null&&(!Array.isArray(d.jarOrder)||!d.jarOrder.every(id)))return false;
     return true;
   }
   return {validate};

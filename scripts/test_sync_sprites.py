@@ -48,15 +48,16 @@ class DetailTests(unittest.TestCase):
             if sprite.get('archived'):
                 continue
             season = self.details['seasons'].get(str(sprite['sourceSeason']), {})
-            family = sprite['sourceId'].rsplit('_', 1)[0]
+            family = sprite.get('family', sprite['sourceId'].rsplit('_', 1)[0])
+            group = groups[sprite['group']]
+            variant = season.get('variants', {}).get(group['name'], {})
             facts = season.get('families', {}).get(family)
             if facts is not None:
                 self.assertEqual(sprite['does'], facts['does'])
-                self.assertIn(season['finding'], sprite['how'])
-                self.assertEqual(sprite['infoReviewed'], facts.get('reviewed', self.details['reviewed']))
-            group = groups[sprite['group']]
-            variant = season.get('variants', {}).get(group['name'])
-            if variant is not None:
+                self.assertIn(variant.get('finding', season['finding']), sprite['how'])
+                reviewed = season.get('reviewed', self.details['reviewed'])
+                self.assertEqual(sprite['infoReviewed'], facts.get('reviewed', reviewed))
+            if variant:
                 self.assertEqual(group['bonus'], variant['bonus'])
 
     def test_unknown_family_does_not_block_this_or_next_refresh(self):
@@ -98,5 +99,72 @@ class DetailTests(unittest.TestCase):
         from sync_sprites import apply_details
         self.details['seasons']['5']['families']['halfpeeld']['does']=''
         with self.assertRaises(ValueError): apply_details(self.catalog,self.details)
+
+    def test_infinite_refresh_keeps_unverified_legacy_forms_in_the_archive(self):
+        returning = {'water_basic', 'peely_basic', 'water_gold', 'fire_basic'}
+        old = dict(self.catalog, sprites=[
+            dict(s, archived=False, available=True) if s.get('sourceSeason') == 6 else s
+            for s in self.catalog['sprites']
+            if s.get('sourceSeason') != 6 or s['sourceId'] in returning
+        ])
+        rows = [{'id': f'new{i}_basic', 'name': f'New {i}', 'theme': 'Basic',
+                 'rarity': 'Rare', 'unreleased': False} for i in range(10)]
+        rows += [
+            dict(rows[0], id='water_basic', name='Water'),
+            dict(rows[0], id='peely_basic', name='Peely'),
+            dict(rows[0], id='fire_basic', name='Fire'),
+        ]
+        release = {'releasedIds': [], 'unreleasedIds': []}
+        out = merge(old, rows, release, '2026-12-06T19:00:00+00:00',
+                    6, 'Infinite Season 1', self.details)
+        sprites = {s['id']: s for s in out['sprites']}
+        self.assertEqual(sprites['fn-s6-peely_basic']['name'], 'Peeky Peely Sprite')
+        self.assertTrue(sprites['fn-s6-water_basic']['returning'])
+        self.assertTrue(sprites['fn-s6-water_basic']['available'])
+        for sprite_id in ['fn-s6-water_gold', 'fn-s6-fire_basic']:
+            self.assertTrue(sprites[sprite_id]['archived'])
+            self.assertFalse(sprites[sprite_id]['available'])
+        self.assertTrue({s['id'] for s in old['sprites']}.issubset(sprites))
+        self.assertIn('fn-s6-new9_basic', sprites)
+
+    def test_infinite_nox_forms_keep_ids_and_share_reviewed_family_facts(self):
+        cards = [s for s in self.catalog['sprites'] if s.get('sourceSeason') == 6]
+        old = dict(self.catalog, sprites=cards)
+        groups = {g['id']: g['name'] for g in self.catalog['groups']}
+        rows = [{'id': s['sourceId'], 'name': s['name'].removesuffix(' Sprite'),
+                 'theme': 'Basic' if s['sourceId'] == 'noxoutoftime_basic' else groups[s['group']],
+                 'rarity': s['rarity'], 'unreleased': False} for s in cards]
+        release = {'releasedIds': [], 'unreleasedIds': []}
+        out = merge(old, rows, release, '2026-12-06T19:00:00+00:00',
+                    6, 'Infinite Season 1', self.details)
+        sprites = {s['sourceId']: s for s in out['sprites']}
+        base, infinite, event = (sprites[key] for key in
+                                 ('nox_basic', 'nox_infinite', 'noxoutoftime_basic'))
+        self.assertIn('cooldown', base['does'])
+        self.assertEqual(infinite['does'], base['does'])
+        self.assertEqual(event['does'], base['does'])
+        self.assertEqual(event['id'], 'fn-s6-noxoutoftime_basic')
+        self.assertEqual(event['family'], 'nox')
+        self.assertIn('Out of Time', event['how'])
+        groups = {g['id']: g for g in out['groups']}
+        self.assertEqual(groups[event['group']]['name'], 'Out of Time')
+        self.assertIn('Sprite Dust', groups[infinite['group']]['bonus'])
+
+    def test_scheduled_family_requires_a_feed_release(self):
+        base = {'id':'air_basic', 'name':'Air', 'theme':'Basic', 'rarity':'Rare',
+                'unreleased':True, 'comingLater':True}
+        rows = [dict(base,id=f'sample{i}_basic',name=f'Sample {i}',
+                     unreleased=False,comingLater=False) for i in range(12)] + [base]
+        old = {'updated':'2026-12-06','groups':[],'sprites':[]}
+        later = {'releasedIds': [], 'unreleasedIds': []}
+        future = merge(old,rows,later,'2026-12-12T06:00:00+00:00',
+                       6,'Infinite Season 1',self.details)
+        self.assertFalse(any(s['sourceId']=='air_basic' for s in future['sprites']))
+        active = merge(future,rows,dict(later,releasedIds=['air_basic']),
+                       '2026-12-12T12:00:00+00:00',6,'Infinite Season 1',self.details)
+        self.assertEqual(active['reviewVersion'],2)
+        air = next(s for s in active['sprites'] if s['sourceId']=='air_basic')
+        self.assertTrue(air['returning'])
+        self.assertIn('Sprint',air['does'])
 
 if __name__=='__main__':unittest.main()

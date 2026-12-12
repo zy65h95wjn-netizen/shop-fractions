@@ -31,6 +31,62 @@
         "zee": {"reviewed": "2026-11-18", "does": "Gives you Zero Point dash charges that recharge over time.", "levels": "Higher levels add charges and shorten the recharge time."},
         "transpondersnail": {"does": "Item pickups yield extra resources. Teammates carrying this Sprite also receive a share.", "levels": "The resource bonus grows as it levels up."}
       }
+    },
+    "6": {
+      "reviewed": "2026-12-06",
+      "sources": [
+        "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+        "https://fortnite.gg/sprites",
+        "https://spritewiki.com/",
+        "https://spritechecklist.org/new-sprites/"
+      ],
+      "finding": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
+      "variants": {
+        "Unvaulted": {"bonus":"Gain a little more Sprite XP while a returning Sprite is equipped."},
+        "Infinite": {
+          "bonus": "Earn Sprite Dust periodically while inside an Infinite point of interest.",
+          "finding": "Look in matches with an active Infinite Run, when Infinite variants can appear. Check Season → Sprites for the current rotation."
+        },
+        "Out of Time": {
+          "bonus": "Earn Sprite Dust periodically while inside an Infinite point of interest.",
+          "finding": "Check your Spritedeck for the special Nox form from the December 5 Out of Time event."
+        }
+      },
+      "entries": {
+        "noxoutoftime_basic": {"family": "nox", "variant": "Out of Time"},
+        "peely_basic": {"name": "Peeky Peely"}
+      },
+      "excludeFromCurrent": [
+        "water_gold", "water_candy", "water_galaxy", "water_gem", "water_holofoil", "water_quack",
+        "ghost_gold", "ghost_candy", "ghost_galaxy", "ghost_holofoil",
+        "peely_gold", "peely_candy", "peely_galaxy", "peely_holofoil",
+        "fire_basic", "fire_gold", "fire_candy", "fire_galaxy", "fire_holofoil", "fire_cube", "fire_quack"
+      ],
+      "families": {
+        "fin": {
+          "does": "At max level, Fin lets you carry two Infinite-rarity items while you are an Infinite.",
+          "levels": "Eliminate other Infinites to level Fin up. At max level, it auto-extracts and awards an Infinite-tier weapon."
+        },
+        "nox": {"does": "Shortens cooldowns and recharge times."},
+        "stitchup": {"does": "Healing consumables restore more."},
+        "fixem": {"does": "Vehicles you ride get more health and burn fuel more slowly."},
+        "dirk": {"does": "Crouch for a few seconds to cloak briefly."},
+        "maddival": {"does": "Creates a Shield Bubble Jr. when your shield breaks."},
+        "specks": {"does": "Other Sprites in your inventory share some of the Sprite XP you earn."},
+        "burdie": {"does": "Shares some of your consumable healing with nearby squadmates."},
+        "durrry": {"does": "Looted containers can yield food, and food restores more health."},
+        "cammo": {
+          "does": "Grants ammo each time Cammo levels up.",
+          "levels": "At max level, eliminations also grant ammo."
+        },
+        "air": {"reviewed":"2026-12-11","returning":true,"does":"Sprint faster and jump higher with protection from fall damage."},
+        "seven": {"reviewed":"2026-12-11","returning":true,"does":"Highlights enemy footsteps for the squad."},
+        "aura": {"reviewed":"2026-12-11","returning":true,"does":"Earn a Shock Rock charge by dealing enough damage."},
+        "zeropoint": {"reviewed":"2026-12-11","returning":true,"does":"Healing yourself creates a Shield Bubble Jr."},
+        "water": {"does": "Restores shields for you and nearby squadmates while you are in water.", "returning": true},
+        "ghost": {"does": "Cloaks you briefly after you reload a weapon.", "returning": true},
+        "peely": {"does": "Marks nearby rare Sprite variants and enemies carrying them, while also revealing your position.", "returning": true}
+      }
     }
   }
 }

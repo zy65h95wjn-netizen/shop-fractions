@@ -1,37 +1,55 @@
 {
-  "updated": "2026-11-01",
-  "source": "https://www.fortnite.com/news/fortnite-treasure-hunters-the-greatest-adventure-of-all-time",
-  "powerHours": [],
+  "updated": "2026-12-12",
+  "source": "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80?lang=en-US",
+  "powerHours": [
+    {
+      "name": "Infinite Hours",
+      "source": "https://communities.epicgames.com/thread/infinite-hours-december-12/GKKi",
+      "start": "2026-12-12T19:00:00Z",
+      "end": "2026-12-12T21:00:00Z",
+      "note": "Eliminate Infinites for double track progress in Battle Royale and First Person Battle Royale."
+    },
+    {
+      "name": "Infinite Hours",
+      "source": "https://communities.epicgames.com/thread/infinite-hours-december-12/GKKi",
+      "start": "2026-12-13T02:00:00Z",
+      "end": "2026-12-13T04:00:00Z",
+      "note": "Eliminate Infinites for double track progress in Battle Royale and First Person Battle Royale."
+    }
+  ],
   "events": [
     {
-      "name": "Captain’s Day",
-      "note": "Scheduled release window · new weapons, sprites and more",
-      "date": "2026-11-01",
-      "kind": "sprites"
-    },
-    {
-      "name": "Captain’s Day",
-      "note": "Scheduled release window · new weapons, sprites and more",
-      "date": "2026-11-07",
-      "kind": "sprites"
-    },
-    {
-      "name": "Captain’s Day",
-      "note": "Scheduled release window · new weapons, sprites and more",
-      "date": "2026-11-12",
-      "kind": "sprites"
-    },
-    {
-      "name": "Captain’s Day",
-      "note": "Scheduled release window · new weapons, sprites and more",
-      "date": "2026-11-14",
-      "kind": "sprites"
-    },
-    {
-      "name": "Captain’s Day",
-      "note": "Scheduled release window · new weapons, sprites and more",
-      "date": "2026-11-21",
+      "name": "Sprite returns",
+      "note": "Air, Seven, Aura and Zero Point return to Battle Royale. Tap a portrait in Sprite Hunt to see its ability.",
+      "date": "2026-12-12",
       "kind": "sprites"
     }
-  ]
+  ],
+  "returns": {
+    "season": 6,
+    "date": "2026-12-12",
+    "tip": "These Sprites and their variants appear more often during Infinite Hours.",
+    "forms": [
+      {
+        "family": "air",
+        "name": "Air",
+        "does": "Sprint faster, jump higher while sprinting and land without taking fall damage."
+      },
+      {
+        "family": "seven",
+        "name": "Seven",
+        "does": "Your whole squad can see nearby enemy footsteps."
+      },
+      {
+        "family": "aura",
+        "name": "Aura",
+        "does": "Dealing enough damage to opponents earns a Shock Rock charge."
+      },
+      {
+        "family": "zeropoint",
+        "name": "Zero Point",
+        "does": "Using a healing item on yourself creates a Shield Bubble Jr."
+      }
+    ]
+  }
 }

@@ -39,3 +39,32 @@ are applied to the matching groups. New families require factual review before
 this file is extended; the release feed alone does not verify their abilities.
 The review date and source URLs are included with the resulting card metadata.
 Do not replace reviewed abilities with feed placeholders during a release sync.
+
+The December 6, 2026 Infinite review uses Epic's December 5 v44.00 patch notes,
+the Fortnite.GG Spritedeck listings, and community launch checklists. The launch
+roster includes ten new families with Base and Infinite forms, the Out of Time
+Nox form, and the returning Water, Ghost, and Peeky Peely base forms. Out of
+Time Nox shares its family with Nox while keeping its own save ID. Air, Seven,
+Aura, and Zero Point are scheduled to return on December 12.
+
+The December 11 review compared the December 11 15:23:49 UTC repository feed
+snapshot with the existing collection. The same 267 IDs remain, with identical
+earlier-season records. Epic's [v44.00 notes](https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80?lang=en-US)
+establish the families and scheduled returns. The [community checklist](https://spritechecklist.org/new-sprites/)
+corroborates the 24 season forms, including the event Nox. The 24 are collectible
+records for this season, not a guarantee that every form is currently obtainable.
+The Out of Time form is optional for the constellation. In this build, 13
+season families can light the sky. The four announced December 12 families have
+reviewed details ready for when the feed marks their records released. Dates
+alone never mark a catch or insert a sprite.
+
+The release candidate requires reviewVersion 2 on Infinite Season 1 catalogs.
+This stops a cached, older-rule import from overriding the reviewed selection.
+Ship the updated sync script, details, catalog, event calendar and app together.
+The lastChecked value is from the repository release feed check. The separate
+rosterReviewed field records the classification review.
+
+The feed also imported Fire and older Water, Ghost, and Peely variants as current.
+The season's `excludeFromCurrent` list holds those rows in Past collection with
+their existing IDs. Review that list when a rotation confirms any of those forms.
+Other feed-verified releases still follow the regular update path.

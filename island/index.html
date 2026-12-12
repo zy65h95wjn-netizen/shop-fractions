@@ -7,17 +7,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Moonlit Drop">
-<meta name="theme-color" content="#0A0612">
+<meta name="theme-color" content="#060e21">
 <title>Moonlit Drop</title>
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Haunted: a violet night lit by a full moon. Moonlight for text, lilac glow for what's hers, ember for what's urgent or loved. */
 :root{
   color-scheme: dark;
   --bg:#0A0612; --text:#ECE6FF; --muted:#9B92B8; --soft:#CFC6EC;
@@ -115,7 +111,6 @@ a{color:var(--accent)}
 .hello h1 .n{color:#FFB37A;text-shadow:0 0 14px rgba(255,122,46,.75),0 0 32px rgba(255,122,46,.35)}
 .hello .sub{font-family:var(--head);font-size:14px;letter-spacing:.14em;color:var(--accent-2);opacity:.88;margin-top:3px;text-shadow:0 0 10px rgba(185,140,255,.55)}
 
-/* A quiet envelope beside the greeting: it breathes until she reads the note. */
 .header-actions{display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0}
 .letter-icon{position:relative;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;color:#FFF1D4}
 .letter-icon svg{width:34px;height:34px;transform:rotate(-5deg);filter:drop-shadow(0 0 4px rgba(255,179,100,.28))}
@@ -140,7 +135,7 @@ a{color:var(--accent)}
 
 /* the go-to skin, framed in a moonlit window */
 .hero{position:relative;height:330px;width:100%;padding:0;border-radius:200px 200px 16px 16px;overflow:hidden;border:1.5px solid rgba(185,140,255,.55);
-  background:linear-gradient(180deg, rgba(10,6,18,.18), rgba(10,6,18,.34)), url(img/cottage-bg.jpg) center top/cover no-repeat, #140D22;
+  background:linear-gradient(180deg, rgba(10,6,18,.18), rgba(10,6,18,.34)), var(--plate) center top/cover no-repeat, #140D22;
   box-shadow:0 0 0 6px rgba(185,140,255,.06), 0 0 44px rgba(185,140,255,.22), inset 0 0 50px rgba(0,0,0,.6);
   display:flex;align-items:flex-end;justify-content:center;color:var(--text)}
 .hero .sky{position:absolute;inset:0;z-index:0}
@@ -470,10 +465,7 @@ textarea.input{height:120px;padding:12px 14px;resize:vertical;line-height:1.4}
 @keyframes fromRight{from{opacity:.3;transform:translateX(60px)}to{opacity:1;transform:none}}
 @keyframes fromLeft{from{opacity:.3;transform:translateX(-60px)}to{opacity:1;transform:none}}
 
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .hero .cloud,.hero .bat,.hero .ember,.hero .lightning,.hero .moon::before,.hero .moon::after{opacity:0!important}
-}
+html.motion-reduced .hero :is(.cloud,.bat,.ember,.lightning),html.motion-reduced .hero .moon::before,html.motion-reduced .hero .moon::after{opacity:0!important}
 
 /* November candidate: same layout and controls, quieter moonlit atmosphere. */
 .hello h1{font-size:32px;line-height:1.12;margin-top:5px;max-width:330px}
@@ -487,11 +479,11 @@ textarea.input{height:120px;padding:12px 14px;resize:vertical;line-height:1.4}
 .autumn-leaves i:nth-child(2){left:70%;width:8px;height:14px;animation-delay:-14s;animation-duration:25s}
 .autumn-leaves i:nth-child(3){left:40%;width:7px;height:12px;animation-delay:-2s;animation-duration:23s}
 @keyframes novLeaf{0%{opacity:0;transform:translate(0,0) rotate(0)}12%,75%{opacity:.65}100%{opacity:0;transform:translate(75px,370px) rotate(300deg)}}
-@media(prefers-reduced-motion:reduce){.autumn-leaves i{animation:none;display:none}}
+html.motion-reduced .autumn-leaves i{display:none}
 
 /* Artwork-led November preview */
 #v-today{gap:20px}
-.garden-scene{position:relative;isolation:isolate;margin:calc(-22px - var(--sat)) -18px 0;aspect-ratio:3/4;min-height:560px;background:linear-gradient(0deg,#0a0612 0%,transparent 13%),url(img/november-empty-jar.webp) center center/cover no-repeat}
+.garden-scene{position:relative;isolation:isolate;margin:calc(-22px - var(--sat)) -18px 0;aspect-ratio:3/4;min-height:560px;background:linear-gradient(0deg,#0a0612 0%,transparent 13%),var(--plate) center center/cover no-repeat}
 .garden-scene>.sky{inset:0;height:38%;z-index:1;background:none}
 .garden-heading{position:absolute;z-index:2;left:14px;right:14px;top:calc(var(--sat) + 26px);text-align:center}
 .garden-heading .hello{align-items:center;width:100%}
@@ -508,7 +500,7 @@ textarea.input{height:120px;padding:12px 14px;resize:vertical;line-height:1.4}
 @media(max-width:375px){.garden-heading h1{font-size:38px}.garden-jar span{font-size:18px}}
 
 /* Interactive scenic jar: each collected sprite adds one real glowing orb. */
-.garden-scene{aspect-ratio:896/1752;min-height:0;background:linear-gradient(0deg,#0a0612,transparent 10%),url(img/november-empty-jar.webp) center/100% 100% no-repeat}
+.garden-scene{aspect-ratio:896/1752;min-height:0;background:linear-gradient(0deg,#0a0612,transparent 10%),var(--plate) center/100% 100% no-repeat}
 .garden-heading{top:5.5%}
 .garden-heading .who{font-family:Georgia,serif;font-size:15px;margin-bottom:14px}
 .garden-heading h1{font-size:clamp(34px,10vw,56px)}
@@ -528,18 +520,20 @@ textarea.input{height:120px;padding:12px 14px;resize:vertical;line-height:1.4}
 @keyframes wispCurl{0%{transform:rotate(-28deg) scaleX(.65);opacity:.35}50%{opacity:.85}100%{transform:rotate(32deg) scaleX(1);opacity:.55}}
 .orb-counter{position:absolute;left:15%;top:72%;width:39%;padding:8px 0;border:0;background:transparent;z-index:4;color:#fff3dc;text-shadow:0 2px 6px #000,0 0 12px #000}
 .orb-counter b{font:34px Georgia,serif}.orb-counter span{font:14px Georgia,serif}.orb-counter small{display:block;margin-top:6px;font:12px Georgia,serif;color:#ddc9ef}
-@media(prefers-reduced-motion:reduce){.collected-orb,.collected-orb::before,.collected-orb::after{animation:none}}
 
 .garden-character::before{content:"";position:absolute;z-index:-1;left:12%;bottom:-1%;width:80%;height:5%;border-radius:50%;background:radial-gradient(ellipse,rgba(5,3,12,.8),transparent 70%);filter:blur(3px);pointer-events:none}
 #jar-paint{position:absolute;z-index:2;pointer-events:none;left:16.9454%;top:51.3699%;width:31.8841%;height:19.2922%}
 #jar-paint canvas,.jar-glass{position:absolute;inset:0;width:100%;height:100%}
 .jar-glass{opacity:0;background-size:100% 100%;mix-blend-mode:screen;mask-image:linear-gradient(to bottom,transparent calc(var(--lit-y) - var(--spread)),black var(--lit-y),transparent calc(var(--lit-y) + var(--spread)))}
-.pedestal-light{position:absolute;left:-15.385%;top:91.716%;width:129.371%;height:24.26%;pointer-events:none;opacity:0;background:url(img/pedestal-light.png) center/100% 100%;mix-blend-mode:screen;mask-image:radial-gradient(ellipse var(--width,22%) 85% at var(--center,50%) 35%,#000 0%,#000b 50%,transparent 100%)}
+.pedestal-light{position:absolute;left:-15.385%;top:91.716%;width:129.371%;height:24.26%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at var(--center,50%) 60%,#7eefffbb,transparent 64%);mix-blend-mode:screen;mask-image:radial-gradient(ellipse var(--width,22%) 85% at var(--center,50%) 35%,#000 0%,#000b 50%,transparent 100%)}
 .finish-list{margin:15px 0 2px;width:100%;text-align:left;padding:12px 15px;border-block:1px solid #b7a0cd40}.finish-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--soft)}.finish-head b{font:17px Georgia,serif}.finish-head small{color:var(--muted)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.finish-list ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 12px;margin:9px 0 0;padding:0}.finish-list li{font-size:13px;color:#ffce8f}.finish-list li.caught{color:#e4e1d7}.finish-list li i{font-style:normal;margin-right:4px}
-.jar-glass.left{background-image:url(img/jar-glint-left.png)}.jar-glass.right{background-image:url(img/jar-glint-right.png)}
+.jar-glass.left{background-image:linear-gradient(90deg,#b3eaffbb,transparent 12%)}.jar-glass.right{background-image:linear-gradient(270deg,#b3eaffbb,transparent 12%)}
 .catalog-note{display:block;color:#ffcc97;margin-top:5px}
 </style>
+<link rel="stylesheet" href="garden.css">
+<link rel="stylesheet" href="starlight.css">
+<link rel="stylesheet" href="hunt.css">
 </head>
 <body>
 
@@ -549,20 +543,44 @@ textarea.input{height:120px;padding:12px 14px;resize:vertical;line-height:1.4}
 
 <nav class="tabbar" aria-label="Main">
   <button class="tab" data-tab="today" aria-current="page">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Today</button>
-  <button class="tab" data-tab="shop">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</button>
+    <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="jewel" d="M24 20A12 12 0 0 1 11.5 4a12.4 12.4 0 1 0 12.5 16Z"/><path d="m21 3 1.35 4.75L27 9l-4.65 1.25L21 15l-1.35-4.75L15 9l4.65-1.25Z" fill="currentColor" stroke="none"/><circle cx="12" cy="23" r=".7"/></svg>Today</button>
   <button class="tab" data-tab="sprites">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V11a6 6 0 0 1 12 0v9l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5z"/><circle cx="10" cy="11" r=".9" fill="currentColor"/><circle cx="14" cy="11" r=".9" fill="currentColor"/></svg>Sprites</button>
+    <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="jewel" d="M6 16a9 9 0 0 1 18 0q0 6 2 9l-5-2-3 3-3-3-3 3-3-3-5 2q2-4 2-9Z"/><path d="M12 15v2m6-2v2M4 3v5M1.5 5.5h5M25 3v3m-1.5-1.5h3" stroke-width="2"/></svg>Sprites</button>
+  <button class="tab" data-tab="shop">
+    <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="jewel" d="M6 10q9 1 18 0l1.6 14q0 2-2.6 2H7q-2.6 0-2.6-2Z"/><path d="M10 12V8a5 5 0 1 1 10 0v4m-5 3 3 3.5-3 4-3-4Z"/></svg>Shop</button>
   <button class="tab" data-tab="me">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Me</button>
+    <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="jewel" d="m4 10 6 5 5-9 5 9 6-5-3 11H7Z"/><path d="M7 24h16m-8-10 1.5 2-1.5 2-1.5-2Z"/><g fill="currentColor"><circle cx="4" cy="8" r="1"/><circle cx="15" cy="4" r="1"/><circle cx="26" cy="8" r="1"/></g></svg>Me</button>
 </nav>
 
 <div id="scrim" class="scrim hidden"></div>
 <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true"></div>
+<div id="announce" class="sr-only" role="status" aria-live="polite"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script>
+// Canvas, CSS and the catch sequence must use the same motion preference.
+window.MoonlitMotion=(()=>{
+  const device=matchMedia('(prefers-reduced-motion: reduce)');
+  const state=new EventTarget();
+  let mode='auto';
+  function refresh(){
+    const reduced=mode==='off'||(mode==='auto'&&device.matches);
+    document.documentElement.classList.toggle('motion-reduced',reduced);
+    if(state.matches===reduced)return;
+    state.matches=reduced;
+    state.dispatchEvent(new Event('change'));
+  }
+  state.set=choice=>{mode=choice;refresh();};
+  device.addEventListener('change',refresh);
+  refresh();
+  return state;
+})();
+</script>
+<script src="sky.js"></script>
+<script src="hunt.js"></script>
 <script src="jar.js"></script>
+<script src="garden.js"></script>
+<script src="chimes.js"></script>
 <script src="backup.js"></script>
 <script>
 (function(){
@@ -570,11 +588,17 @@ textarea.input{height:120px;padding:12px 14px;resize:vertical;line-height:1.4}
 
 /* ================= constants ================= */
 var API = 'https://fortnite-api.com';
-var LS = 'isl.';
+// The standalone build injects an offline demo here. Never fall through to
+// the installed profile, even if the preview is opened on the same host.
+const demo = null; /* private preview hook */
+const LS = demo ? 'moonlit.hunt.demo.' : 'isl.';
+if(!demo && (location.origin!=='https://zy65h95wjn-netizen.github.io' || !/^\/shop-fractions\/island\/(?:index\.html)?$/.test(location.pathname))){
+  document.body.textContent='Open Moonlit Drop from its regular website or Home Screen icon.';
+  return;
+}
 
 var ICON = {
   heart: '<svg viewBox="0 0 24 24" fill="FILL" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
-  letter: '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="5" y="14" width="54" height="38" rx="6" fill="#F5DAB4" stroke="#FFF2D7" stroke-width="2"/><path d="M6 18L32 38L58 18" stroke="#AD6591" stroke-width="2.5" stroke-linejoin="round"/><path d="M7 49L25 34M57 49L39 34" stroke="#C890AC" stroke-width="2"/><circle cx="32" cy="38" r="8" fill="#AE557A"/><path d="M32 43s-5-3.3-5-6.7a3 3 0 0 1 5-2 3 3 0 0 1 5 2c0 3.4-5 6.7-5 6.7Z" fill="#FFE4D6"/></svg>',
   person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
   sparkle: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.2 6.3L20.5 11l-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" opacity=".6"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
@@ -604,6 +628,44 @@ function save(k, v){ try{
   localStorage.setItem(LS+k, JSON.stringify(v)); return true; }catch(e){ return false; } }
 function drop(k){ try{ localStorage.removeItem(LS+k); }catch(e){} }
 
+function saveError(){toast('Couldn’t save on this device. Your change was not applied.');return false;}
+function commit(field,value){
+  if(!save(field,value))return saveError();
+  S[field==='sprites'?'got':field]=value;return true;
+}
+function editSettings(patch){
+  return commit('settings',Object.assign({},S.settings||{},patch));
+}
+function changeCatch(id){
+  const got={...S.got};
+  if(got[id])delete got[id];else got[id]=true;
+  const order=S.jarOrder.filter(x=>x!==id);
+  if(got[id])order.push(id);
+  // The two storage layouts from v1 both remain readable by the previous build.
+  try {
+    const p=readProfile();
+    if(p){if(!save('profile',{...p,sprites:got,jarOrder:order}))return saveError();}
+    else {
+      if(!save('sprites',got))return saveError();
+      if(!save('jarOrder',order))toast('Catch saved. The jar order could not be saved.');
+    }
+  } catch {return saveError();}
+  S.got=got;S.jarOrder=order;return true;
+}
+const prefs=load('garden',null)||{};
+// The standalone mouse demo is for previewing the animations on this PC.
+// Installed builds and touch previews follow the device until explicitly changed.
+const desktopDemo=demo&&location.protocol==='file:'&&matchMedia('(pointer:fine) and (hover:hover)').matches;
+const selectedMotion=()=>['auto','on','off'].includes(prefs.motion)?prefs.motion:(desktopDemo?'on':'auto');
+MoonlitMotion.set(selectedMotion());
+const sceneChoice=()=>prefs.season||'nocturne';
+const gardenMode=()=>sceneChoice()==='nocturne'?'nocturne':MoonlitSky.season(prefs.season);
+function prefer(patch){
+  const next={...prefs,...patch};
+  if(!save('garden',next))return saveError();
+  Object.assign(prefs,next);return true;
+}
+function chime(event){if(prefs.sound)MoonlitChimes.play(event);}
 var S = {
   tab: 'today',
   settings: load('settings', null),          // {name, epic, key, note, skin:{id,name,img}}
@@ -621,6 +683,21 @@ var S = {
   err: {}, loading: {}
 };
 
+if(demo){
+  S.settings=S.settings||demo.settings;
+  S.got=load('sprites',demo.got);
+  S.jarOrder=load('jarOrder',Object.keys(S.got));
+  S.wishlist=load('wishlist',demo.wishlist);
+}
+if(!Array.isArray(S.jarOrder))S.jarOrder=[];
+const skyFamilies=()=>MoonlitSky.families(S.spritesData,S.got,S.jarOrder,spriteFamilyKey);
+const familyOf=s=>MoonlitSky.key(s,spriteFamilyKey);
+const active=s=>!s.archived&&s.available!==false;
+function seasonCount(){
+  const list=spriteCounts().all.filter(active);
+  return {got:list.filter(s=>S.got[s.id]).length,total:list.length};
+}
+
 /* ================= helpers ================= */
 function $(s, r){ return (r||document).querySelector(s); }
 function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
@@ -634,13 +711,15 @@ function dayTime(d){ return d.toLocaleDateString([], {weekday:'short', month:'sh
 function localDate(str){ var p=str.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
 function toast(msg){ var t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(function(){ t.classList.remove('show'); }, 2200); }
 function hex(c){ return c && /^[0-9a-f]{6}/i.test(c) ? '#'+c.slice(0,6) : null; }
-function imgTag(src, alt, cls){ return src ? '<img src="'+esc(src)+'" alt="'+esc(alt||'')+'" loading="lazy" decoding="async"'+(cls?' class="'+cls+'"':'')+' onerror="this.style.visibility=\'hidden\'">' : ''; }
+function artURL(src){return demo ? (demo.art[src]||'') : src;}
+function imgTag(src, alt, cls){ src=artURL(src);return src ? '<img src="'+esc(src)+'" alt="'+esc(alt||'')+'" loading="lazy" decoding="async"'+(cls?' class="'+cls+'"':'')+' onerror="this.style.visibility=\'hidden\'">' : ''; }
 
 function getJSON(url, opts){
+  if(demo)return demo.get(url);
   opts = opts || {};
   var ctl = ('AbortController' in window) ? new AbortController() : null;
   var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, opts.timeout || 15000);
-  return fetch(url, {headers: opts.headers || {}, cache: opts.cache || 'default', signal: ctl ? ctl.signal : undefined})
+  return fetch(url, {headers: opts.headers || {}, redirect:opts.headers?'error':'follow', credentials:'omit',referrerPolicy:'no-referrer', cache: opts.cache || 'default', signal: ctl ? ctl.signal : undefined})
     .then(function(r){
       clearTimeout(timer);
       return r.json().catch(function(){ return {}; }).then(function(body){
@@ -657,9 +736,24 @@ function validSpriteCatalog(d){
     if(!s || typeof s.id!=='string' || typeof s.name!=='string' || ids[s.id]) throw new Error('Invalid sprite entry');
     ids[s.id]=true;
   });
+  if(d.currentSeason===6 && d.reviewVersion!==2)throw Error('Unreviewed catalog');
   return d;
 }
 var catalogLoadedAt=0;
+function completeCatalog(candidates){
+  const rows=candidates.filter(Boolean).sort((a,b)=>String(b.lastChecked||b.updated||'').localeCompare(String(a.lastChecked||a.updated||'')));
+  return rows.find(item=>{
+    const keys=new Set(item.sprites.map(s=>s.id));
+    return rows.every(d=>d.sprites.every(s=>keys.has(s.id)));
+  })||rows.sort((a,b)=>b.sprites.length-a.sprites.length)[0]||null;
+}
+function localDay(d=new Date()){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+let rawCatalog;
+function useCatalog(d){
+  if(!d)return;
+  rawCatalog=d;
+  S.spritesData=MoonlitHunt.catalog(d,S.eventsData,localDay());
+}
 function loadLocalData(){
   var bust = '?v=' + Math.floor(Date.now()/300000);
   var remote='https://raw.githubusercontent.com/zy65h95wjn-netizen/shop-fractions/main/island/data/sprites.json';
@@ -670,22 +764,22 @@ function loadLocalData(){
     getJSON('data/sprites.json'+bust,{cache:'no-store'}).then(validSpriteCatalog).catch(function(){return null;})
   ]).then(function(rows){
     try{rows.push(validSpriteCatalog(load('spritesData',null)));}catch(e){}
-    rows=rows.filter(Boolean).sort(function(a,b){return String(b.lastChecked||b.updated||'').localeCompare(String(a.lastChecked||a.updated||''));});
-    return rows[0]||null;
+    return completeCatalog(rows);
   });
   return Promise.all([catalog,
     getJSON('data/events.json'+bust,{cache:'no-store'}).catch(function(){return load('eventsData',null);})
   ]).then(function(r){
-    S.spritesData=r[0]; S.eventsData=r[1]; catalogLoadedAt=Date.now();
+    S.eventsData=r[1]||S.eventsData; useCatalog(r[0]||rawCatalog); catalogLoadedAt=Date.now();
     if(S.spritesData && (!Array.isArray(S.jarOrder)||!S.jarOrder.length)){
       S.jarOrder=S.spritesData.sprites.filter(function(s){return S.got[s.id];}).map(function(s){return s.id;});
       save('jarOrder',S.jarOrder);
     }
-    if(r[0]) save('spritesData',r[0]);
+    if(!demo && r[0]) save('spritesData',r[0]);
     if(r[1]) save('eventsData',r[1]);
   });
 }
 function catalogStatus(){
+  if(demo)return '<span class="fine">Preview collection · saved on this device</span>';
   var d=S.spritesData||{}, t=Date.parse(d.lastChecked||'');
   if(!isFinite(t)||Date.now()-t>24*3600000) return '<span class="fine" style="color:var(--ember)">Sprite updates delayed · showing the last saved list.</span>';
   return '<span class="fine">Catalog checked '+esc(ago(t))+' · checks every 6 hours</span>';
@@ -720,6 +814,7 @@ function normShop(d){
       out: e.outDate,
       wide: e.tileSize === 'Size_2_x_1',
       c1: hex(e.colors && e.colors.color1), c3: hex(e.colors && e.colors.color3),
+      outfit: main.type?.value==='outfit'?{id:main.id,name:main.name,img:im.featured||im.icon}:null,
       main: {id: main.id, name: main.name, img: im.icon || im.smallIcon || im.featured, type: (main.type && main.type.displayValue) || ''},
       items: items.map(function(i){ var m=i.images||{}; return {id:i.id, name:i.name, type:(i.type&&i.type.displayValue)||'', img:m.icon||m.smallIcon, set:i.set&&i.set.value, rarity:i.rarity&&i.rarity.displayValue}; }),
       desc: isFiller(main.description) ? '' : main.description,
@@ -734,12 +829,16 @@ function shopFresh(){
   return S.shop.date && S.shop.date.slice(0,10) === today && (Date.now()-S.shop.at) < 30*60000;
 }
 function fetchShop(force){
-  if(!force && shopFresh()) return Promise.resolve();
+  if(S.loading.shop)return fetchShop.pending||Promise.resolve();
+  if(!force && shopFresh() && !S.err.shop)return Promise.resolve();
   S.loading.shop = true; delete S.err.shop;
-  return getJSON(API+'/v2/shop?language=en').then(function(b){
-    S.shop = normShop(b.data || {}); save('shop', S.shop);
+  fetchShop.attempt=Date.now();
+  return fetchShop.pending=getJSON(API+'/v2/shop?language=en').then(function(b){
+    const fresh=normShop(b.data||{});
+    if(!fresh.entries.length || typeof fresh.date!=='string'||fresh.date.slice(0,10)!==new Date().toISOString().slice(0,10))throw Error('Shop rotation pending');
+    S.shop=fresh;save('shop',S.shop);
   }).catch(function(e){ S.err.shop = e; })
-    .then(function(){ S.loading.shop = false; rerender(['today','shop']); });
+    .then(function(){ S.loading.shop = false; shopMark();rerender(['shop']); });
 }
 
 /* ================= data: news ================= */
@@ -747,25 +846,27 @@ function fetchNews(force){
   if(!force && S.news && Date.now()-S.news.at < 60*60000) return Promise.resolve();
   S.loading.news = true; delete S.err.news;
   return getJSON(API+'/v2/news/br?language=en').then(function(b){
-    var m = (b.data && b.data.motds) || [];
+    if(!Array.isArray(b.data?.motds))throw Error('News unavailable');
+    var m = b.data.motds;
     var items = m.filter(function(x){ return !x.hidden; })
       .sort(function(a,c){ return (c.sortingPriority||0)-(a.sortingPriority||0); })
       .map(function(x){ return {id:x.id, title:x.title, body:x.body, img:x.tileImage||x.image}; });
     S.news = {at: Date.now(), items: items}; save('news', S.news);
   }).catch(function(e){ S.err.news = e; })
-    .then(function(){ S.loading.news = false; rerender(['today']); });
+    .then(function(){ S.loading.news = false; if($('#eventDetail'))updateSchedule(true); });
 }
 
 /* ================= data: stats ================= */
 function fetchStats(win, force){
   var st = S.settings || {};
-  if(!st.key || !st.epic) return Promise.resolve();
+  if(!demo && (!st.key || !st.epic)) return Promise.resolve();
   var c = S.stats[win];
   if(!force && c && c.v===2 && c.user === st.epic && Date.now()-c.at < 15*60000) return Promise.resolve();
   S.loading['stats'+win] = true; delete S.err['stats'+win];
   rerender(['me']);
   var url = API+'/v2/stats/br/v2?name='+encodeURIComponent(st.epic)+'&accountType=epic&timeWindow='+win+'&image=none';
-  return getJSON(url, {headers:{'Authorization': st.key}}).then(function(b){
+  return getJSON(url,demo ? {} : {headers:{'Authorization': st.key}}).then(function(b){
+    if(!demo&&(st.key!==S.settings?.key||st.epic!==S.settings?.epic))return;
     var d = b.data || {}, o = (d.stats && d.stats.all && d.stats.all.overall) || null;
     var all = (d.stats && d.stats.all) || {}, modes = {}, inputs = {};
     ['solo','duo','trio','squad','ltm'].forEach(function(m){ if(all[m]) modes[m] = all[m]; });
@@ -774,12 +875,12 @@ function fetchStats(win, force){
       bp: d.battlePass && d.battlePass.level, bpProg: d.battlePass && d.battlePass.progress,
       o: o, modes: modes, inputs: inputs};
     save('stats', S.stats);
-  }).catch(function(e){ S.err['stats'+win] = e; })
+  }).catch(function(e){ if(st.key===S.settings?.key&&st.epic===S.settings?.epic)S.err['stats'+win]=e; })
     .then(function(){ S.loading['stats'+win] = false; rerender(['me','today']); });
 }
 function statsError(e){
   if(!e) return '';
-  if(e.status===403) return 'Her stats are set to private in Fortnite, so they can\'t be read right now.';
+  if(e.status===403) return 'Your Fortnite stats are private.';
   if(e.status===404) return 'Couldn\'t find that Epic username. Double-check it in settings.';
   if(e.status===401) return 'The stats key isn\'t working. Re-enter it in Setup.';
   if(e.status===0) return 'Couldn\'t reach the stats service. Check the connection and try again.';
@@ -795,29 +896,23 @@ function searchCosmetics(q, type){
 
 /* ================= wishlist ================= */
 function inWish(id){ return S.wishlist.some(function(w){ return w.id===id; }); }
+function removeWishes(ids){
+  if(!commit('wishlist',S.wishlist.filter(item=>!ids.includes(item.id))))return false;
+  shopMark();toast('Removed from wishlist');return true;
+}
 function toggleWish(item){
-  if(inWish(item.id)){
-    S.wishlist = S.wishlist.filter(function(w){ return w.id!==item.id; });
-    toast('Removed from wishlist');
-  } else {
-    S.wishlist.push({id:item.id, name:item.name, img:item.img, type:item.type||''});
-    toast(isInShop(item.id) ? 'Added — and it\'s in the shop now!' : 'Added. You\'ll see it here when it hits the shop.');
-  }
-  save('wishlist', S.wishlist);
+  if(inWish(item.id))return removeWishes([item.id]);
+  if(!commit('wishlist',S.wishlist.concat({id:item.id,name:item.name,img:item.img,type:item.type||''})))return false;
+  shopMark();toast(isInShop(item.id)?'Added · in the shop now':'Added to your wishlist');
+  return true;
 }
-function isInShop(id){ return !!(S.shop && S.shop.entries.some(function(e){ return e.items.some(function(i){ return i.id===id; }); })); }
-function wishHits(){
-  if(!S.shop) return [];
-  var ids = {}; S.wishlist.forEach(function(w){ ids[w.id]=1; });
-  return S.shop.entries.filter(function(e){ return e.items.some(function(i){ return ids[i.id]; }); });
-}
+function isInShop(id){ return !!(shopReady() && S.shop && S.shop.entries.some(function(e){ return e.items.some(function(i){ return i.id===id; }); })); }
 function entryWished(e){ return e.items.some(function(i){ return inWish(i.id); }); }
 
 /* ================= events ================= */
 function powerHourState(){
-  var ev = S.eventsData, now = Date.now();
-  var list = ((ev && ev.powerHours) || []).map(function(p){ return {name:p.name, note:p.note, s:Date.parse(p.start), e:Date.parse(p.end)}; })
-    .filter(function(p){ return !isNaN(p.s) && !isNaN(p.e); }).sort(function(a,b){ return a.s-b.s; });
+  var now = Date.now();
+  var list = scheduleList();
   var live = list.filter(function(p){ return p.s<=now && now<p.e; })[0];
   if(live) return {mode:'live', p:live};
   var next = list.filter(function(p){ return p.s>now; })[0];
@@ -853,181 +948,339 @@ function skyHtml(){
   });
   return '<div class="sky" aria-hidden="true">'+h+'<i class="shoot"></i></div>';
 }
-function phCard(){
-  var st = powerHourState();
-  if(st.mode==='live'){
-    return '<div class="ph"><span class="lbl live"><i class="dot"></i>Power Hour is live</span>'+
-      '<div class="between"><span class="clock" data-until="'+st.p.e+'">'+hms(st.p.e-Date.now())+'</span><span class="muted small">left</span></div>'+
-      '<span style="font-size:15px;color:var(--soft)">'+esc(st.p.note||'Boosted Sprite spawns')+'</span></div>';
-  }
-  if(st.mode==='next'){
-    var ms = st.p.s-Date.now();
-    var clock = ms < 86400000 ? hms(ms) : dur(ms);
-    return '<div class="ph"><span class="lbl">Next Power Hour</span>'+
-      '<div class="between"><span class="clock" data-until="'+st.p.s+'" data-long="1">'+clock+'</span><span class="muted small">'+esc(dayTime(new Date(st.p.s)))+'</span></div>'+
-      '<span style="font-size:15px;color:var(--soft)">'+esc(st.p.note||'Boosted Sprite spawns')+'</span></div>';
-  }
-  return '<div class="ph quiet"><span class="lbl">Next Power Hour</span>'+
-    '<span style="font-size:17px;font-weight:600">Not announced yet</span>'+
-    '<span class="muted small">'+(st.last ? 'Last one was '+esc(new Date(st.last.s).toLocaleDateString([], {weekday:'long', month:'short', day:'numeric'}))+'. New ones get added as soon as they\'re announced.' : 'New ones get added as soon as they\'re announced.')+'</span></div>';
+function infinityMark(){
+  const loop='M50 20 C35 4 28 3 20 4 C0 5 0 35 20 36 C40 38 57 3 79 4 C99 5 99 35 79 36 C69 37 62 33 50 20 Z';
+  return '<svg class="infinity-mark" viewBox="0 0 100 40" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">'+
+    '<path d="'+loop+'" stroke-width="2"/><path class="twin" pathLength="100" stroke-width="5" d="'+loop+'"/>'+
+    '<path d="M50 9Q51 19 59 20Q51 21 50 31Q49 21 41 20Q49 19 50 9Z" fill="currentColor"/></svg>';
 }
-function playerStrip(){
-  var st = S.settings || {}; if(!st.epic) return '';
-  var c = null, ck = ''; ['season','lifetime'].concat(Object.keys(S.stats||{})).some(function(k){ var x = S.stats[k]; if(x && x.user===st.epic && x.bp!=null){ c = x; ck = k; return true; } return false; });
-  var crown = '<svg viewBox="0 0 16 12" aria-hidden="true"><path fill="currentColor" d="M1 3l3.5 3L8 0l3.5 6L15 3l-1.5 9h-11z"/></svg>';
-  var wins = c && c.o && c.o.wins!=null ? '<span class="wins" aria-label="'+c.o.wins+' wins'+(ck==='season'?' this season':'')+'">'+crown+esc(fmtNum(c.o.wins))+'</span>' : '';
-  var season = (S.spritesData && S.spritesData.season) || 'Battle Royale';
-  return '<button class="player" data-go="me" aria-label="Open stats"><span class="pl-l"><span class="eyebrow">Fortnite · '+esc(season)+'</span><b>'+esc((c && c.name) || st.epic)+'</b></span>'+
-    (c ? '<span class="pl-r">'+wins+'<span class="lvl"><small>LVL</small>'+esc(String(c.bp))+'</span></span>' : '')+'</button>';
-}
-/* this week's drop: the newest set of sprites (variants land as whole sets, usually Thursdays) */
-function dropSet(){
-  var d = S.spritesData, dated = ((d && d.sprites) || []).filter(function(s){ return s.added && !s.archived && s.available!==false; });
-  if(!dated.length) return null;
-  var last = dated.reduce(function(m, s){ return s.added > m ? s.added : m; }, ''), tally = {};
-  dated.forEach(function(s){ if(s.added === last) tally[s.group] = (tally[s.group]||0) + 1; });
-  var grp = Object.keys(tally).sort(function(a, b){ return tally[b]-tally[a]; })[0];
-  var mixed = Object.keys(tally).length > 1;
-  var D = localDate(last), from = D.getTime() - 6*86400000;
-  var g = (d.groups||[]).filter(function(x){ return x.id === grp; })[0] || {};
-  var ev = ((S.eventsData && S.eventsData.events) || []).filter(function(x){ return x.kind === 'sprites' && x.date === last; })[0];
-  return {group:mixed ? 'all' : grp, g:mixed ? {} : g, date:D,
-    name:mixed ? (ev ? ev.name.replace(/\s+Sprites?$/i, '') : d.season) : null,
-    sprites:mixed ? dated.filter(function(s){ return s.added === last; }) :
-      dated.filter(function(s){ return s.group === grp && localDate(s.added).getTime() >= from; })};
-}
-function dropName(s, setName){
-  var n = String(s.name||'');
-  if(setName && n.toLowerCase().indexOf(setName.toLowerCase()+' ') === 0) n = n.slice(setName.length+1);
-  return shortName(n);
-}
-function nextDropLine(){
-  var t = new Date(); t.setHours(0,0,0,0);
-  var nx = upcomingEvents().filter(function(x){ return x.kind === 'sprites' && x.d >= t; })[0];
-  if(nx){
-    var k = Math.round((nx.d - t)/86400000);
-    return 'Next scheduled event · <b>'+esc(nx.name.replace(/\s+Sprites?$/i, ''))+'</b> · '+(k <= 0 ? 'today' : k === 1 ? 'tomorrow' : 'in '+k+' days');
-  }
-  return 'No upcoming release window listed';
-}
-function dropFreshness(){
-  var t=Date.parse((S.spritesData||{}).lastChecked||'');
-  if(!Number.isFinite(t))return '<small class="catalog-note">Last catalog check unknown</small>';
-  if(Date.now()-t<86400000)return '';
-  return '<small class="catalog-note">Catalog last checked '+esc(new Date(t).toLocaleDateString([],{month:'short',day:'numeric'}))+'</small>';
-}
-function dropCard(){
-  var x = dropSet(); if(!x || !x.sprites.length) return '';
-  var t = new Date(); t.setHours(0,0,0,0);
-  var age = Math.round((t - x.date)/86400000), col = GROUP_COLOR[x.group] || '#B98CFF';
-  var title = x.name || (x.group === 'season' ? 'New sprites' : (x.g.name || 'New sprites'));
-  var n = x.sprites.length, got = x.sprites.filter(function(s){ return S.got[s.id]; }).length, done = got === n;
-  // the ones she still needs come first; the first of those gets a seeking pulse
-  var order = x.sprites.map(function(s, i){ return {s:s, i:i}; }).sort(function(a, b){ return ((S.got[a.s.id]?1:0) - (S.got[b.s.id]?1:0)) || (a.i - b.i); });
-  var marked = false;
-  var row = order.map(function(o, i){
-    var s = o.s, g = !!S.got[s.id], nx = !g && !marked; if(nx) marked = true;
-    return '<button class="sp'+(g?' got':'')+(nx?' next':'')+'" data-sprite="'+esc(s.id)+'" aria-pressed="'+g+'" aria-label="'+esc(s.name)+(g?', caught':'')+'" style="--c:'+spriteColor(s)+';--i:'+i+'">'+
-      '<span class="pod">'+spriteArt(s)+'<span class="tick">'+ICON.check+'</span></span><span class="nm">'+esc(dropName(s, x.g.name))+'</span></button>';
-  }).join('');
-  var crown = '<svg viewBox="0 0 16 12" aria-hidden="true"><path fill="currentColor" d="M1 3l3.5 3L8 0l3.5 6L15 3l-1.5 9h-11z"/></svg>';
-  var lbl = done ? crown+'Set complete' : age < 7 ? '<i class="dot"></i>New this week' : 'Latest drop';
-  var when = x.date.toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'});
-  return '<div class="drop'+(done?' done':'')+'" id="dropCard" data-title="'+esc(title)+'" style="--c:'+col+'">'+
-    '<div class="hd"><span class="lbl">'+lbl+'</span><h3>'+esc(title)+'</h3><span class="meta">'+n+' sprite'+(n===1?'':'s')+' · first seen '+esc(when)+'</span>'+dropFreshness()+'</div>'+
-    (x.g.bonus ? '<div class="bonus"><b>Set bonus</b> · '+esc(x.g.bonus)+'</div>' : '')+
-    '<div class="drop-row">'+row+'</div>'+
-    '<div class="dprog"><div class="row"><span><b id="dropGot">'+got+'</b> of '+n+' caught</span><span class="small muted" id="dropLeft">'+(done ? 'All of them' : (n-got)+' still to find')+'</span></div>'+
-      '<div class="bar"><i id="dropBar" style="width:'+(got/n*100).toFixed(1)+'%"></i></div></div>'+
-    '<div class="foot"><span>'+nextDropLine()+'</span><button class="see" data-dropgroup="'+esc(x.group)+'">'+(x.group === 'all' ? 'See all sprites' : 'See the set')+'</button></div></div>';
-}
-function updateDropCard(){
-  var card = $('#dropCard'); if(!card) return;
-  var sps = $$('.drop-row .sp', card), got = sps.filter(function(b){ return b.classList.contains('got'); }).length, n = sps.length;
-  $('#dropGot').textContent = got;
-  $('#dropLeft').textContent = got === n ? 'All of them' : (n-got)+' still to find';
-  $('#dropBar').style.width = (got/n*100).toFixed(1)+'%';
-  sps.forEach(function(b){ b.classList.remove('next'); });
-  var miss = sps.filter(function(b){ return !b.classList.contains('got'); })[0]; if(miss) miss.classList.add('next');
-  var wasDone = card.classList.contains('done');
-  if(got === n && !wasDone){ celebrateSet(card); setTimeout(function(){ rerender(['today']); }, 2100); }
-  else if(got < n && wasDone) setTimeout(function(){ rerender(['today']); }, 500);
-}
-function celebrateSet(card){
-  var title = card.dataset.title || 'Set';
-  toast(title+' set complete!');
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var vw = window.innerWidth;
-  $$('.drop-row .pod', card).forEach(function(p, i){
-    var r = p.getBoundingClientRect(); if(r.right < 0 || r.left > vw) return;
-    setTimeout(function(){ sparkBurst(r.left + r.width/2, r.top + r.height/2, '#F4C95D'); }, 260 + i*70);
+const pathIcon=(d)=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true">'+d+'</svg>';
+const symbols={
+  nocturne:pathIcon('<path d="M13 2a9.7 9.7 0 1 0 8 14c-8 3-14-7-8-14Z"/><path fill="currentColor" d="M18 3c.1 3 .9 4 3.4 4.4C19 8 18 9 18 12c-.4-3-1.2-4-3.4-4.6C17 7 17.7 6 18 3Z"/>'),
+  winter:pathIcon('<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3m-6 16 3-3 3 3M3 11l4-2-1-4m12 14-1-4 4-2M3 13l4 2-1 4m12-14-1 4 4 2"/>'),
+  spring:pathIcon('<circle cx="12" cy="12" r="2.5"/><path d="M8 8c-1-8 9-8 8 0 8-1 8 9 0 8 1 8-9 8-8 0-8 1-8-9 0-8Z"/>'),
+  summer:pathIcon('<circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>'),
+  autumn:pathIcon('<path d="M20 3C14 7 7 2 4 11c-2 8 8 11 13 5 3-4 3-8 3-13ZM3 21l12-11"/>'),
+  sky:pathIcon('<path d="m4 17 6-10 9 4-4 8-11-2"/><g fill="currentColor"><circle cx="4" cy="17" r="1.5"/><circle cx="10" cy="7" r="1.5"/><circle cx="19" cy="11" r="1.5"/><circle cx="15" cy="19" r="1.5"/></g>'),
+  sound:pathIcon('<path d="M3 9h4l5-5v16l-5-5H3Zm13-1a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/>'),
+  next:pathIcon('<path d="m9 6 6 6-6 6"/>')
+};
+const headline=title=>'<div class="top"><h2>'+title+'</h2><button class="iconbtn" data-close aria-label="Close">'+ICON.close+'</button></div>';
+function gardenSettings(){
+  const options=['nocturne','winter','spring','summer','autumn'];
+  openSheet('<div class="grab"></div>'+headline('Your garden')+
+    '<div class="season-grid">'+options.map(m=>'<button data-season="'+m+'" class="scene-option '+m+'" aria-pressed="'+(sceneChoice()===m)+'">'+symbols[m]+'<b>'+(m==='nocturne'?'Midnight roses':m)+'</b></button>').join('')+'</div>'+
+    '<button id="autoSeason" data-season="auto" class="preference" aria-pressed="'+(!options.includes(sceneChoice()))+'"><span>Follow the seasons<small>Changes in March, June, September and December</small></span><i></i></button>'+
+    '<button id="audioChoice" class="preference" aria-pressed="'+!!prefs.sound+'"><span>Glass chimes<small>Play a soft note for catches and new stars</small></span><i></i></button>'+
+    '<div class="motion-choice"><span id="motionLabel">Animations</span><div role="group" aria-labelledby="motionLabel">'+
+    [['auto','Device'],['on','On'],['off','Off']].map(([mode,label])=>'<button data-motion="'+mode+'" aria-pressed="'+(selectedMotion()===mode)+'">'+label+'</button>').join('')+'</div></div>'+
+    '<p class="small muted">Hold the jar, move the lights, then let go. '+(desktopDemo?'Click':'Tap')+' the moon to see your constellations.</p>'+
+    '<button class="btn block" data-close>Done</button>');
+  $$('[data-season]').forEach(b=>b.onclick=()=>{
+    if(!prefer({season:b.dataset.season}))return;
+    $$('[data-season]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    render();
   });
-  var cr = card.getBoundingClientRect();
-  setTimeout(function(){ magicCatch(cr.left + cr.width/2, cr.top + 40, '#F4C95D', title+' complete'); }, 700);
+  $$('[data-motion]').forEach(b=>b.onclick=()=>{
+    if(!prefer({motion:b.dataset.motion}))return;
+    MoonlitMotion.set(selectedMotion());
+    $$('[data-motion]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  });
+  $('#audioChoice').onclick=function(){
+    const on=!prefs.sound;
+    if(on&&!MoonlitChimes.wake()){toast('Sound is unavailable in this browser.');return;}
+    if(!prefer({sound:on}))return;
+    this.setAttribute('aria-pressed',on);
+    if(on)chime('catch');else MoonlitChimes.stop();
+  };
 }
-function todayMinis(){
-  var c = spriteCounts(), all = c.all, nw = all.filter(isNewSprite).length;
-  var shop = '<button class="mini" data-go="shop"><span class="k">New shop in</span><b data-reset>'+dur(nextShopReset()-Date.now())+'</b><span class="s">Resets at '+new Date(nextShopReset()).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})+'</span></button>';
-  var spr = all.length ? '<button class="mini" data-go="sprites"><span class="k">Sprites</span><b>'+c.got+'<small> / '+all.length+'</small></b><span class="bar"><i style="width:'+c.pct.toFixed(1)+'%"></i></span><span class="s">'+(c.left ? c.left+' not marked in your collection' : 'Every last one.')+'</span></button>' : '';
-  return '<div class="grid2">'+shop+spr+'</div>';
+function skyState(){
+  const all=skyFamilies(),lit=all.filter(f=>f.lit).sort((a,b)=>b.last-a.last);
+  const focus=lit.find(f=>f.id===prefs.pin)||lit[0]||null;
+  return {all,lit,focus};
+}
+function openSky(selected,archive){
+  const {all,lit,focus}=skyState();
+  let f=all.find(x=>x.id===selected)||focus||all[0];
+  if(!f){toast('Waiting for the sprite list');return;}
+  const past=archive??f.past;
+  const list=all.filter(x=>x.past===past).sort((a,b)=>b.season-a.season || b.lit-a.lit || b.last-a.last || a.label.localeCompare(b.label));
+  if(f.past!==past)f=list[0];
+  if(!f)return;
+  const count=list.filter(x=>x.lit).length;
+  const need=f.rows.filter(s=>!S.got[s.id]&&s.id!=='fn-s6-noxoutoftime_basic');
+  const caption=f.lit?(focus===f?'In your garden tonight':'Add to your garden'):(need.length===1?'Find '+shortName(need[0].name):need.length+' forms left to find');
+  const name=f.name==='The Wanderer'?f.label:f.name;
+  const detail= '<div class="sky-window'+(f.lit?'':' waiting')+'" style="--star:'+f.color+'">'+
+    MoonlitSky.map(f,f.lit)+'<span class="sky-cap">'+esc(f.label)+' · '+f.count+' / '+f.n+'</span><h3>'+esc(name)+'</h3>'+
+    '<button class="sky-pin" id="showStar" '+(f.lit&&focus===f?'disabled':'')+'>'+esc(caption)+'</button></div>';
+  const tiles=list.map(x=>'<button class="sky-tile'+(x.lit?' lit':'')+'" data-chart="'+esc(x.id)+'" aria-pressed="'+(x===f)+'">'+
+    MoonlitSky.map(x)+'<b>'+esc(x.label)+'</b><small>'+(x.lit?'Lit':x.count+' / '+x.n)+(past?' · S'+x.season:'')+'</small></button>').join('');
+  openSheet('<div class="grab"></div>'+headline('Your night sky')+detail+
+    '<div class="seg sky-eras"><button data-stars="current" aria-pressed="'+!past+'">This season</button><button data-stars="past" aria-pressed="'+past+'">Past seasons</button></div>'+
+    '<p class="sky-info">'+count+' of '+list.length+' constellations lit. Complete a family to light its stars.'+(past?'':' The event Nox is a bonus.')+'</p>'+
+    '<div class="sky-grid">'+tiles+'</div><button class="btn ghost block" data-close>Done</button>');
+  $$('[data-chart]').forEach(b=>b.onclick=()=>openSky(b.dataset.chart,past));
+  $$('[data-stars]').forEach(b=>b.onclick=()=>openSky(null,b.dataset.stars==='past'));
+  $('#showStar').onclick=()=>{
+    if(f.lit){
+      if(!prefer({pin:f.id}))return;
+      chime('sky');closeSheet();go('today');
+    }else openSprite(need[0].id);
+  };
+}
+let rewardTimer;
+function revealFamily(f){
+  document.querySelector('.star-reward')?.remove();clearTimeout(rewardTimer);
+  const el=document.createElement('button');
+  el.className='star-reward';el.style.setProperty('--star',f.color);
+  el.innerHTML=MoonlitSky.map(f,true)+'<span><small>'+esc(f.label)+' family complete</small><b>'+esc(f.name)+'</b><em>View your night sky</em></span>'+symbols.next;
+  const hide=()=>{el.classList.remove('rise');setTimeout(()=>el.remove(),380);};
+  el.onclick=()=>{hide();openSky(f.id);};
+  document.body.append(el);requestAnimationFrame(()=>el.classList.add('rise'));
+  rewardTimer=setTimeout(hide,4600);
+  const live=$('#announce');live.textContent=f.label+' family complete. '+f.name+' is lit.';
+}
+function updateNightSky(){
+  const sky=skyState(),month=seasonCount(),count=spriteCounts();
+  const live=sky.all.filter(f=>!f.past),n=live.filter(f=>f.lit).length;
+  const shown=sky.focus;
+  if($('#constellation')){
+    const el=$('#constellation');
+    if(el.dataset.shown!==(shown?.id||'')){
+      el.innerHTML=MoonlitSky.map(shown,true);
+      el.dataset.shown=shown?.id||'';
+    }
+  }
+  $$('.lit-count').forEach(el=>el.textContent=n+' / '+live.length);
+  $$('.season-total').forEach(el=>el.textContent=month.got+' / '+month.total);
+  $$('.life-total').forEach(el=>el.textContent=count.got+' / '+count.all.length);
+  const star=$('#atlasBtn');if(star)star.setAttribute('aria-label','Night sky, '+n+' of '+live.length+' constellations lit this season');
+}
+// The dressing room only affects the scene until the user chooses to keep it.
+let fitting=null;
+function gardenMarkup(){
+  const st=S.settings||{},sk=fitting?.outfit||st.skin,mode=gardenMode();
+  const artwork=sk&&sk.img&&artURL(sk.img);
+  return '<div class="garden-scene '+mode+'">'+skyHtml()+
+    '<canvas class="cloud-pass" width="480" height="192" aria-hidden="true"></canvas>'+
+    '<canvas class="garden-lights" width="336" height="657" aria-hidden="true"></canvas>'+
+    '<canvas class="garden-air" width="672" height="1314" aria-hidden="true"></canvas>'+
+    '<div class="garden-heading"><div class="hello" id="hello"><span class="who"><span class="nm">Hello Beautiful</span></span><h1>Moonlit <span class="word-end">Drop</span></h1></div></div>'+
+    '<button class="scene-btn season-btn" data-garden aria-label="Garden settings and sound">'+symbols[mode]+'</button>'+
+    levelButton()+
+    '<button data-sky class="moon-hit" aria-label="Open your night sky"><span id="constellation"></span></button>'+
+    '<div class="relic"><div id="jar-paint" aria-hidden="true"><i class="pedestal-light"></i><canvas width="286" height="338"></canvas><i class="jar-glass left"></i><i class="jar-glass right"></i></div></div>'+
+    '<button class="orb-jar" data-go="sprites" aria-label="Open sprite collection"></button>'+
+    '<button class="garden-character'+(demo&&sk?.id==='demo-elara'?' portrait':'')+'" id="changeSkin" aria-label="Change go-to skin">'+
+    (artwork?'<img src="'+esc(artwork)+'" alt="'+esc(sk.name)+'" fetchpriority="high" draggable="false" onerror="this.hidden=true;this.nextElementSibling.hidden=false">':'')+
+    '<span'+(artwork?' hidden':'')+'>'+(sk?'Change character':'Choose your character')+'</span></button>'+
+    '<i class="catch-light" aria-hidden="true"></i>'+
+    (fitting?'<div class="fitting"><span>'+esc(sk.name)+'</span><button class="btn ghost" id="backToShop">Back to shop</button><button class="btn" id="keepOutfit">Keep in garden</button></div>':
+    '<div class="garden-counts">'+
+      '<button id="openSeason"><b class="season-total"></b><small>This season</small></button>'+
+      '<button id="atlasBtn" data-sky>'+symbols.sky+'<b class="lit-count"></b><small>Night sky</small></button>'+
+      '<button class="orb-counter" id="allCatches"><b class="life-total"></b><small>All catches</small></button></div>')+'</div>';
 }
 function syncGardenJar(arrival){
-  var el=$('#jar-paint');
+  const el=$('#jar-paint');
   if(!el){MoonlitJar.sync(null,[],0);return;}
-  var catalog=(S.spritesData||{}).sprites||[];
-  var caught=new Set(catalog.filter(s=>S.got[s.id]).map(s=>s.id));
-  var order=Array.isArray(S.jarOrder)?S.jarOrder:[];
-  var ids=Array.from(new Set(order.concat(Array.from(caught)))).filter(id=>caught.has(id));
-  MoonlitJar.sync(el,ids,catalog.length,arrival);
-  $('.orb-counter b').textContent=ids.length;
-  $('.jar-denom').textContent=' / '+catalog.length;
-  $('.orb-jar').setAttribute('aria-label','Open sprite collection, '+ids.length+' of '+catalog.length+' collected');
+  const catalog=S.spritesData?.sprites||[];
+  const colors=new Map(catalog.filter(s=>S.got[s.id]).map(s=>[s.id,spriteColor(s)]));
+  const ids=Array.from(new Set([...S.jarOrder,...colors.keys()])).filter(id=>colors.has(id));
+  MoonlitJar.sync(el,ids,catalog.length,arrival,colors,(sound='touch')=>chime(sound));
+  $('.orb-jar').setAttribute('aria-label','Tap for sprites. Hold to gather lights. '+ids.length+' of '+catalog.length+' collected');
+}
+function shopReady(){return !S.err.shop && shopFresh();}
+function wishMatches(){
+  if(!shopReady())return [];
+  return S.wishlist.filter(x=>isInShop(x.id));
+}
+ function shopMark(){
+  const n=wishMatches().length,tab=$('[data-tab="shop"]');
+  tab.classList.toggle('has-match',!!n&&S.tab==='shop');
+  tab.setAttribute('aria-label',n?'Shop, '+n+' wishlist matches':'Shop');
+}
+function rotationMarkup(){
+  const wave=S.eventsData?.returns;
+  if(!wave || wave.season!==S.spritesData?.currentSeason || !Array.isArray(wave.forms))return '';
+  if(localDay()!==wave.date && !scheduleList().some(p=>p.s<=Date.now()&&Date.now()<p.e&&localDay(new Date(p.s))===wave.date))return '';
+  const available=(S.spritesData?.sprites||[]).filter(active);
+  const rows=wave.forms.map(f=>available.find(s=>s.sourceId===f.family+'_basic')).filter(Boolean);
+  if(!rows.length)return '';
+  const portraits=rows.map((s,i)=>{
+    const got=!!S.got[s.id];
+    return '<button class="hunt-item" data-id="'+esc(s.id)+'" style="--tint:'+MoonlitSky.chart(familyOf(s))[1]+';--i:'+i+'">'+
+      '<span class="hunt-orb">'+spriteArt(s)+(got?'<b class="return-check" aria-label="Caught">✓</b>':'')+'</span><span class="hunt-name">'+esc(shortName(s.name))+'</span></button>';
+  }).join('');
+  return '<div class="rotation"><h2 class="rule">Returning Sprites</h2><div class="returning-row">'+
+    portraits+'</div>'+(wave.tip?'<p>'+esc(wave.tip)+'</p>':'')+'</div>';
+}
+function otherEvents(){
+  const rotation=rotationMarkup();
+  const events=upcomingEvents().filter(x=>!(rotation&&x.kind==='sprites'&&localDay(x.d)===S.eventsData.returns.date));
+  const calendar=events.length?'<div class="list"><h2 class="rule">Coming up</h2>'+events.map(x=>
+    '<div class="ev"><div class="date"><b>'+x.d.getDate()+'</b><span>'+esc(x.d.toLocaleDateString([],{month:'short'}))+'</span></div>'+
+    '<div class="what"><b>'+esc(x.name)+'</b><span>'+esc(x.note||'')+'</span>'+countdown(x)+'</div></div>').join('')+'</div>':'';
+  const news=S.news?.items?.length?'<div class="list"><h2 class="rule">'+(S.err.news?'Saved news':'In the game now')+'</h2><div class="news">'+S.news.items.map((n,i)=>
+    '<button class="newscard" data-news="'+i+'">'+imgTag(n.img,'')+'<div><b>'+esc(n.title)+'</b><span>'+esc(n.body)+'</span></div></button>').join('')+'</div></div>':'';
+  return rotation+calendar+news;
+}
+
+function levelButton(){
+  const c=Object.values(S.stats||{}).filter(c=>c?.user===S.settings?.epic && c.bp!=null)
+    .sort((a,b)=>b.at-a.at)[0];
+  const progress=Math.max(0,Math.min(100,Number(c?.bpProg)||0));
+  const level=c?esc(fmtNum(c.bp)):'—';
+  return '<button class="level-medal" data-go="me" aria-label="'+(demo?'Sample ':'')+
+    (c?'Level '+level+(c.bpProg!=null?', '+Math.round(progress)+' percent to next level':''):'Level unavailable')+
+    '. View stats" style="--level:'+progress+'%"><span>LVL</span><b>'+level+'</b></button>';
+}
+function eventTime(ms){
+  return new Date(ms).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(':00 ',' ');
+}
+function whenLabel(ms){
+  const d=new Date(ms);
+  return localDay(d)===localDay()?'Today':d.toLocaleDateString([],{month:'short',day:'numeric'});
+}
+function scheduleList(){
+  return (S.eventsData?.powerHours||[]).map(p=>({name:p.name,note:p.note,s:Date.parse(p.start),e:Date.parse(p.end)}))
+    .filter(p=>isFinite(p.s)&&p.e>p.s).sort((a,b)=>a.s-b.s);
+}
+function eventRange(p){
+  const next=localDay(new Date(p.s))!==localDay(new Date(p.e));
+  return whenLabel(p.s)+' · '+eventTime(p.s)+' – '+(next?whenLabel(p.e)+' ':'')+eventTime(p.e);
+}
+function eventRibbon(){
+  const {p,mode}=powerHourState(),live=mode==='live';
+  const next=upcomingEvents()[0],until=p&&(live?p.e:p.s),ms=until-Date.now();
+  const label=p?.name||next?.name||'Events';
+  const line=p?eventRange(p):next?whenLabel(next.d):S.eventsData?'No upcoming times listed':'Schedule unavailable';
+  const timer=p?'<span class="hour-count"><small>'+(live?'Live · ends in':'Starts in')+'</small>'+
+    '<strong data-long="1" data-until="'+until+'">'+(ms<86400000?hms(ms):dur(ms))+'</strong></span>':'';
+  return '<button id="eventRibbon" class="hour-ribbon '+mode+'" aria-haspopup="dialog">'+infinityMark()+
+    '<span class="hour-title"><b>'+esc(label)+'</b><small>'+esc(line)+'</small></span>'+timer+symbols.next+'</button>';
+}
+function eventDetails(){
+  const now=Date.now(),all=scheduleList().filter(p=>p.e>now||localDay(new Date(p.e))===localDay());
+  const next=all.find(p=>p.e>now);
+  const title=next?.name||all[0]?.name||'Events';
+  const slots=all.map(p=>{
+    const ended=p.e<=now,live=!ended&&p.s<=now;
+    return '<div class="slot '+(ended?'past':live?'now':'')+'"><span>'+
+      (p.name===title?'':esc(p.name)+'<br>')+esc(eventRange(p))+'</span><b>'+
+      (ended?'Ended':live?'Live':p===next?'Up next':'Later')+'</b></div>';
+  }).join('');
+  const more=otherEvents(),stamp=S.eventsData?.updated;
+  return '<div class="event-detail" id="eventDetail">'+headline(esc(title))+
+    (slots?'<div class="slot-list">'+slots+'</div>':'')+
+    (next?.note?'<p>'+esc(next.note)+'</p>':'')+
+    (!next&&!upcomingEvents().length?'<p>No upcoming event times are listed.</p>':'')+more+
+    '<div class="schedule-foot"><span>'+(demo?'Private preview · Saved schedule':'Event schedule')+
+      (stamp?' · '+esc(localDate(stamp).toLocaleDateString([],{month:'short',day:'numeric'})):'')+
+      '<br>Times shown in your local time zone.</span>'+
+      (!demo?'<button id="refreshAll" class="iconbtn" aria-label="Refresh events and Sprites">'+ICON.refresh+'</button>':'')+'</div></div>';
+}
+function bindEvents(){
+  const frame=$('#eventDetail');
+  $('[data-close]',frame).onclick=closeSheet;
+  $$('.hunt-item',frame).forEach(btn=>btn.onclick=()=>{
+    openSprite(btn.dataset.id);
+    const back=$('#sheet [data-close]');
+    if(back){back.textContent='Back to events';back.onclick=openEvents;}
+  });
+  $$('[data-news]',frame).forEach(b=>b.onclick=()=>openNews(+b.dataset.news));
+  const refresh=$('#refreshAll');
+  if(refresh)refresh.onclick=async()=>{
+    refresh.disabled=true;
+    await Promise.all([loadLocalData(),fetchNews(true)]);
+    if(S.tab==='today')render();
+    updateSchedule(true);
+    toast(S.err.news?'News unavailable · showing saved schedule':'Schedule checked');
+  };
+}
+function openEvents(){
+  openSheet('<div class="grab"></div>'+eventDetails());
+  bindEvents();
+}
+let scheduleDay=localDay();
+function updateSchedule(force){
+  const today=localDay();
+  if(scheduleDay!==today){
+    scheduleDay=today;useCatalog(rawCatalog);
+    if(S.tab==='today')render();
+    force=true;
+  }
+  if(!force)return;
+  const ribbon=$('#eventRibbon');
+  if(ribbon){ribbon.outerHTML=eventRibbon();$('#eventRibbon').onclick=openEvents;}
+  if($('#eventDetail')){$('#eventDetail').outerHTML=eventDetails();bindEvents();}
+}
+function huntPanel(){
+  const rows=MoonlitHunt.missing(S.spritesData,S.got,spriteFamilyKey,localDay());
+  const total=rows.length;
+  const items=rows.map((s,i)=>{
+    const family=MoonlitSky.chart(familyOf(s)),name=shortName(s.name);
+    const label=name.replace(/^Infinite /,'∞ ');
+    return '<button class="hunt-item" data-id="'+esc(s.id)+'" aria-label="View '+esc(s.name)+
+      (s.returning?', returning':'')+'" style="--tint:'+family[1]+';--i:'+i+'"><span class="hunt-orb">'+
+      spriteArt(s)+'</span><span class="hunt-name">'+esc(label)+'</span></button>';
+  }).join('');
+  const status=total+' to find';
+  return '<div class="hunt-head"><h2>Sprite Hunt</h2><i></i><button id="allHunts">'+
+    (total?status:'Collection')+symbols.next+'</button></div>'+
+    (total?'<div class="hunt-rail" aria-label="Missing Sprites">'+items+'</div>':
+      !S.spritesData?'<button class="empty-hunt" data-retry="local">Check for Sprites</button>':
+      '<button class="empty-hunt" data-go="sprites">'+symbols.sky+' All caught up · View collection</button>');
+}
+function bindHunt(){
+  if(!$('#hunt'))return;
+  $('#hunt').onclick=ev=>{
+    const item=ev.target.closest('.hunt-item');
+    if(item)openSprite(item.dataset.id);
+    if(ev.target.closest('#allHunts')){
+      if(!S.spritesData){loadLocalData().then(render);return;}
+      S.spriteEra='current';S.spriteGroup=$('.hunt-rail')?'hunt':'all';go('sprites');
+    }
+  };
+}
+function refreshHunt(){
+  const el=$('#hunt');if(!el)return;
+  const x=$('.hunt-rail')?.scrollLeft||0;
+  el.innerHTML=huntPanel();
+  const rail=$('.hunt-rail');if(rail)rail.scrollLeft=x;
+  updateNightSky();
+}
+let undoExpiry;
+function catchFromHunt(sprite){
+  const item=$('.hunt-item[data-id="'+CSS.escape(sprite.id)+'"]');
+  if(!item||S.got[sprite.id]||!changeCatch(sprite.id))return;
+  const orb=$('.hunt-orb',item);
+  const track=item.parentNode;
+  const rect=orb.getBoundingClientRect(),bounds=track.getBoundingClientRect();
+  if(rect.left<bounds.left||rect.right>bounds.right)track.scrollLeft+=rect.left-bounds.left-5;
+  flySpriteToJar(orb,sprite);
+  refreshHunt();
+  const finish=()=>{
+    if(!S.got[sprite.id] || S.tab!=='today')return;
+    syncGardenJar(sprite.id);rewardFor(sprite.id);
+  };
+  if(MoonlitMotion.matches)finish();else setTimeout(finish,890);
+  clearTimeout(undoExpiry);
+  $('.hunt-undo')?.remove();
+  const undo=document.createElement('button');
+  undo.className='hunt-undo';
+  undo.innerHTML='<span>'+esc(shortName(sprite.name))+' caught</span><strong>Undo</strong>';
+  undo.onclick=()=>{
+    if(S.got[sprite.id]&&!changeCatch(sprite.id))return;
+    undo.remove();rewardFor(sprite.id);refreshHunt();syncGardenJar();
+  };
+  $('#v-today').append(undo);
+  undoExpiry=setTimeout(()=>undo.remove(),5700);
 }
 function renderToday(){
-  var st = S.settings || {}, sk = st.skin;
-  var noteHtml = '';
-  if(st.note && st.note.trim()){
-    var noteRead = load('noteOpened', false);
-    noteHtml = '<button type="button" id="openLetter" class="letter-icon '+(noteRead?'read':'unread')+'" aria-label="Open your personal letter" title="A little letter for you">'+ICON.letter+'</button>';
-  }
-  var hero = sk && sk.img
-    ? '<div class="list" style="gap:14px"><button class="hero" id="heroBtn" aria-label="Awaken lightning around '+esc(sk.name)+'">'+heroAtmosphere()+'<span class="autumn-leaves" aria-hidden="true"><i></i><i></i><i></i></span>'+imgTag(sk.img, sk.name)+'</button>'+
-      '<div class="hero-cap"><div><b>'+esc(sk.name)+'</b><span>go-to look</span></div><button class="hero-change" id="changeSkin" aria-label="Change go-to skin">Change</button></div></div>'
-    : '<button class="hero empty" id="heroBtn" aria-label="Pick your go-to skin">'+heroAtmosphere()+'<span class="autumn-leaves" aria-hidden="true"><i></i><i></i><i></i></span>'+'<span class="hero-prompt">Tap to pick your go-to skin</span></button>';
-
-  var hits = wishHits(), wishHtml;
-  if(S.loading.shop && !S.shop) wishHtml = '<div class="grid2"><div class="skel" style="height:200px"></div><div class="skel" style="height:200px"></div></div>';
-  else if(!S.wishlist.length) wishHtml = '<div class="empty">Heart skins in the Shop (or search for any skin) and they\'ll show up here the day they\'re for sale.<button class="btn ghost" data-go="shop">Open the shop</button></div>';
-  else if(hits.length) wishHtml = '<div class="grid2">'+hits.map(tileHtml).join('')+'</div>';
-  else wishHtml = '<div class="empty">Nothing from your wishlist today.<span class="small">Watching '+S.wishlist.length+' item'+(S.wishlist.length>1?'s':'')+'.</span></div>';
-
-  var ups = upcomingEvents();
-  var evHtml = ups.length ? '<div class="list">'+ups.map(function(x){
-    return '<div class="ev"><div class="date"><b>'+x.d.getDate()+'</b><span>'+x.d.toLocaleDateString([], {month:'short'})+'</span></div>'+
-      '<div class="what"><b>'+esc(x.name)+'</b><span>'+esc(x.note||'')+'</span>'+countdown(x)+'</div></div>';
-  }).join('')+'</div>' : '';
-
-  var newsHtml = '';
-  if(S.news && S.news.items.length){
-    newsHtml = '<div class="news">'+S.news.items.map(function(n,i){
-      return '<button class="newscard" data-news="'+i+'">'+imgTag(n.img, '')+'<div><b>'+esc(n.title)+'</b><span>'+esc(n.body)+'</span></div></button>';
-    }).join('')+'</div>';
-  } else if(S.loading.news){ newsHtml = '<div class="skel" style="height:220px"></div>'; }
-
-  var caught = ((S.spritesData && S.spritesData.sprites)||[]).filter(function(x){return S.got[x.id];}).length;
-  var total = ((S.spritesData && S.spritesData.sprites)||[]).length;
-  return '<section class="view" id="v-today"><div class="garden-scene">'+skyHtml()+
-    '<div class="garden-heading"><div class="hello" id="hello"><span class="who"><span class="nm">Hello Beautiful</span></span><h1>Moonlit Drop</h1><span class="sub">A little magic after dark</span></div></div>'+
-    '<div class="garden-actions"><button class="iconbtn" id="refreshAll" aria-label="Refresh">'+ICON.refresh+'</button>'+noteHtml+'</div>'+
-    '<div id="jar-paint" aria-hidden="true"><i class="pedestal-light"></i><canvas width="286" height="338"></canvas><i class="jar-glass left"></i><i class="jar-glass right"></i></div>'+
-    '<button class="orb-jar" data-go="sprites" aria-label="Open sprite collection"></button>'+
-    '<button class="orb-counter" data-go="sprites"><b>'+caught+'</b><span class="jar-denom"> / '+total+'</span><small>Tap to view your sprites</small></button>'+
-    '<button class="garden-character" id="changeSkin" aria-label="Change go-to skin">'+(sk && sk.img ? imgTag(sk.img,sk.name) : '<span>Choose your character</span>')+'</button></div>'+
-    playerStrip() + (powerHourState().mode === 'none' ? '' : phCard()) + dropCard() + todayMinis() +
-    (evHtml ? '<div class="list" style="gap:12px"><h2 class="rule">Coming up</h2>'+evHtml+'</div>' : '')+
-    (newsHtml ? '<div class="list" style="gap:12px"><h2 class="rule">In the game now</h2>'+newsHtml+'</div>' : '')+
-    '<div class="list" style="gap:12px"><div class="between" style="align-items:center"><h2 class="rule" style="flex:1">Wishlist in the shop</h2><button class="chip" data-go="shop" style="height:32px">See shop</button></div>'+wishHtml+'</div>'+
-  '</section>';
+  return '<section class="view" id="v-today">'+gardenMarkup()+
+    '<div class="today-content">'+eventRibbon()+'<section id="hunt" aria-label="Sprite Hunt">'+huntPanel()+'</section></div></section>';
 }
 
 /* ================= render: shop ================= */
@@ -1049,8 +1302,17 @@ function shopFiltered(){
   if(f==='bundle') return es.filter(function(e){ return e.typeVal==='bundle'; });
   return es;
 }
+function spotlight(){
+  if(!S.shop||S.shopFilter!=='all')return '';
+  const wearable=S.shop.entries.filter(e=>e.outfit?.img && e.typeVal==='outfit');
+  const e=wearable.find(entryWished)||wearable[0];
+  if(!e)return '';
+  return '<button class="spotlight" data-entry="'+esc(e.key)+'"><span class="caption">'+(entryWished(e)?'On your wishlist':'In the spotlight')+'</span><strong>'+esc(e.name)+'</strong>'+
+    '<span class="cost">'+fmtNum(e.price)+' V-Bucks</span><span class="view-look">View outfit '+symbols.next+'</span>'+
+    '<span class="model">'+imgTag(e.outfit.img,'')+'</span></button>';
+}
 function renderShop(){
-  var head = '<div class="between" style="align-items:flex-end"><h1>Item Shop</h1><span class="muted small" style="padding-bottom:6px">Resets in <span id="shopReset">'+dur(nextShopReset()-Date.now())+'</span></span></div>';
+  var head = '<div class="between" style="align-items:center"><h1>Item Shop</h1><span class="muted small">Resets in <span id="shopReset">'+dur(nextShopReset()-Date.now())+'</span></span>'+(!demo?'<button class="iconbtn" data-retry="shop" aria-label="Refresh shop">'+ICON.refresh+'</button>':'')+'</div>';
   var chips = '<div class="chips">'+[['all','All'],['wish','Wishlist'],['outfit','Outfits'],['emote','Emotes'],['bundle','Bundles']].map(function(c){
     return '<button class="chip" data-filter="'+c[0]+'" aria-pressed="'+(S.shopFilter===c[0])+'">'+c[1]+'</button>';
   }).join('')+'</div>';
@@ -1065,7 +1327,7 @@ function renderShop(){
   } else {
     var list = shopFiltered();
     if(!list.length){
-      body = '<div class="empty">'+(S.shopFilter==='wish' ? 'None of your wishlist is in today\'s shop.' : 'Nothing here today.')+'</div>';
+      body='<div class="empty">'+(!shopReady()?'Shop update unavailable. Try again shortly.':S.shopFilter==='wish' ? (S.wishlist.length?'No wishlist matches today.':'Your wishlist is empty.') : 'Nothing here today.')+'</div>';
     } else if(S.shopFilter==='all'){
       var secs = {}, order = [];
       list.forEach(function(e){ if(!secs[e.section]){ secs[e.section] = {name:e.section, rank:e.rank, es:[]}; order.push(secs[e.section]); } secs[e.section].es.push(e); });
@@ -1078,19 +1340,21 @@ function renderShop(){
       body = '<div class="grid2">'+list.map(tileHtml).join('')+'</div>';
     }
   }
-  var stale = (S.err.shop && S.shop) ? '<div class="stale">Offline · showing the shop from '+ago(S.shop.at)+'</div>' : '';
-  return '<section class="view" id="v-shop">'+head+stale+tools+chips+body+'</section>';
+  var stale = !shopReady()&&S.shop?'<button class="banner" data-retry="shop">Saved shop from '+ago(S.shop.at)+' · Tap to check again</button>':'';
+  if(demo)stale='<div class="preview-note">Dec 12 shop sample · Purchases disabled</div>'+stale;
+  return '<section class="view" id="v-shop">'+head+spotlight()+stale+tools+chips+body+'</section>';
 }
 
 /* ================= render: sprites ================= */
 var GROUP_COLOR = {season:'#B98CFF', gold:'#F4C95D', cheat:'#E08BFF', hacker:'#7BE3A6', bounty:'#FF7A7A', tot:'#FF9446'};
-function spriteColor(s){ return GROUP_COLOR[s.group] || '#B98CFF'; }
-function isNewSprite(s){ var age=s.added ? Date.now()-localDate(s.added).getTime() : -1; return !s.archived && s.available!==false && age>=0 && age<7*86400000; }
+function spriteColor(s){return GROUP_COLOR[s.group]||MoonlitSky.chart(familyOf(s))[1];}
+function isNewSprite(s){ var age=s.added ? Date.now()-localDate(s.added).getTime() : -1; return !s.archived && s.available!==false && !s.returning && age>=0 && age<7*86400000; }
 function shortName(n){ return String(n||'').replace(/\s+Sprite$/,''); }
 function spriteArt(s){
-  return (s.img ? '<img src="'+esc(s.img)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" onload="this.classList.add(\'ok\')" onerror="this.remove()">' : '')+ICON.wisp;
+  const src=artURL(s.img);
+  return (src ? '<img src="'+esc(src)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" onload="this.classList.add(\'ok\')" onerror="this.remove()">' : '')+ICON.wisp;
 }
-var JAR_SPOTS = [[46,71],[29,91],[65,53],[30,55],[63,92],[49,45],[45,99],[66,76]];
+var JAR_SPOTS = [[46,74],[29,92],[66,57],[29,58],[64,94],[49,55],[46,99],[66,76]];
 function jarVisibleSprites(){
   var all = (S.spritesData && S.spritesData.sprites)||[], byId = {};
   all.forEach(function(s){ byId[s.id]=s; });
@@ -1104,28 +1368,16 @@ function jarSoulMarkup(){
     return '<g class="jar-soul" data-jar-sprite="'+esc(s.id)+'" style="--glow-color:'+color+';--dur:'+(3.4+i*.27)+'s;--wait:'+(-i*.43)+'s">'+
       '<circle cx="'+x+'" cy="'+y+'" r="13" fill="'+color+'" opacity=".12" class="jar-aura"/>'+
       '<path class="little-ghost" d="'+d+'" fill="'+color+'"/><circle cx="'+(x-3)+'" cy="'+(y-1)+'" r="1.2" fill="#10091B"/><circle cx="'+(x+3)+'" cy="'+(y-1)+'" r="1.2" fill="#10091B"/>'+
-      (s.img?'<image href="'+esc(s.img)+'" x="'+(x-12)+'" y="'+(y-13)+'" width="24" height="25" preserveAspectRatio="xMidYMid meet"/>':'')+'</g>';
+      (artURL(s.img)?'<image href="'+esc(artURL(s.img))+'" x="'+(x-10.4)+'" y="'+(y-10.7)+'" width="20.8" height="21.4" preserveAspectRatio="xMidYMid meet"/>':'')+'</g>';
   }).join('');
 }
 function jarSvg(pct){
-  var h=74*pct/100;
-  return '<svg class="jar" viewBox="0 0 96 120" aria-hidden="true">'+
-    '<defs><clipPath id="jarClip"><path d="M22 34 C14 40 12 50 12 60 V96 C12 104 18 110 26 110 H70 C78 110 84 104 84 96 V60 C84 50 82 40 74 34 Z"/></clipPath>'+
-    '<linearGradient id="jarFillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4CFFF" stop-opacity=".44"/><stop offset="1" stop-color="#794BC0" stop-opacity=".63"/></linearGradient>'+
-    '<linearGradient id="jarGlassG" x1="0" y1="0" x2="1" y2=".1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".21"/><stop offset=".24" stop-color="#D9C2FF" stop-opacity=".02"/><stop offset=".8" stop-color="#C2A5FF" stop-opacity=".07"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".17"/></linearGradient>'+
-    '<linearGradient id="jarLidG" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#FFF1D1"/><stop offset=".26" stop-color="#94719C"/><stop offset=".7" stop-color="#2A173A"/><stop offset="1" stop-color="#DCC5F0"/></linearGradient></defs>'+
-    '<ellipse cx="48" cy="114" rx="30" ry="4" fill="#B98CFF" opacity=".2"/>'+
-    '<path d="M22 34 C14 40 12 50 12 60 V96 C12 104 18 110 26 110 H70 C78 110 84 104 84 96 V60 C84 50 82 40 74 34 Z" fill="#120B27" fill-opacity=".78"/>'+
-    '<g clip-path="url(#jarClip)"><rect class="jar-liquid" id="jarFill" x="0" y="'+(104-h).toFixed(1)+'" width="96" height="'+(h+20).toFixed(1)+'" fill="url(#jarFillG)"/>'+
-    '<circle class="jar-spark" style="--wait:-1s" cx="34" cy="39" r="1.2" fill="#FFD89E"/><circle class="jar-spark" style="--wait:-.6s" cx="70" cy="65" r="1.5" fill="#FCF4FF"/><circle class="jar-spark" style="--wait:-2s" cx="20" cy="95" r="1" fill="#DEB9FF"/>'+
-    '<g id="jarSouls">'+jarSoulMarkup()+'</g></g>'+
-    '<path d="M22 34 C14 40 12 50 12 60 V96 C12 104 18 110 26 110 H70 C78 110 84 104 84 96 V60 C84 50 82 40 74 34 Z" fill="url(#jarGlassG)" stroke="#E2D3FF" stroke-width="1.9" style="filter:drop-shadow(0 0 5px rgba(185,140,255,.52))"/>'+
-    '<path d="M22 49 C17 59 18 88 20 96" fill="none" stroke="#FFF9FF" stroke-width="2.1" stroke-linecap="round" opacity=".47"/>'+
-    '<path d="M77 53 C81 69 79 89 76 96" fill="none" stroke="#DAC7FF" stroke-width="1.3" stroke-linecap="round" opacity=".26"/>'+
-    '<rect x="20" y="17" width="56" height="18" rx="4" fill="url(#jarLidG)" stroke="#EDDEFF" stroke-width="1.6"/>'+
-    '<path d="M26 22 H70 M26 28 H70" stroke="#271432" stroke-opacity=".48" stroke-width="1"/>'+
-    '<path d="M37 13 L39 10 L41 13 L44 14 L41 16 L39 19 L37 16 L34 14 Z" fill="#FFE3AD" opacity=".8"/>'+
-    '</svg>';
+  const h=74*pct/100;
+  return '<svg class="jar" viewBox="0 0 96 128" aria-hidden="true">'+
+    '<defs><clipPath id="jarClip"><path d="M24 43H72 Q83 43 83 57V97 Q83 111 69 111 H27 Q13 111 13 97V57 Q13 43 24 43Z"/></clipPath>'+
+    '<linearGradient id="jarFillG" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e1f5ff" stop-opacity=".02"/><stop offset="1" stop-color="#b189ff" stop-opacity=".40"/></linearGradient></defs>'+
+    '<g clip-path="url(#jarClip)"><rect id="jarFill" x="0" y="'+(104-h).toFixed(1)+'" width="96" height="'+(h+20).toFixed(1)+'" fill="url(#jarFillG)"/>'+
+    '<g id="jarSouls">'+jarSoulMarkup()+'</g></g></svg>';
 }
 function spriteCounts(){
   var all = (S.spritesData && S.spritesData.sprites) || [], got = all.filter(function(s){ return S.got[s.id]; }).length;
@@ -1133,26 +1385,28 @@ function spriteCounts(){
 }
 function scopedSprites(){
   return ((S.spritesData&&S.spritesData.sprites)||[]).filter(function(s){
-    return S.spriteEra==='archive' ? !!s.archived || s.available===false : !s.archived && s.available!==false;
+    return S.spriteEra==='lifetime' ? !!S.got[s.id] : S.spriteEra==='archive' ? !active(s) : active(s);
   });
 }
 function renderSprites(){
   var d = S.spritesData;
   if(!d) return '<section class="view"><h1>Sprites</h1><div class="empty">Couldn\'t load the sprite list.<button class="btn" data-retry="local">Try again</button></div></section>';
   var groups = (d.groups || []).filter(function(g){return scopedSprites().some(function(s){return s.group===g.id;});});
-  if(!S.spriteGroup) S.spriteGroup = 'all';
+  const hunting=MoonlitHunt.missing(d,S.got,spriteFamilyKey,localDay());
+  if(!S.spriteGroup || (!['all','todo','got','hunt'].includes(S.spriteGroup)&&!groups.some(g=>g.id===S.spriteGroup)))S.spriteGroup='all';
   var c = spriteCounts(), all = scopedSprites(), scopedGot=all.filter(function(s){return S.got[s.id];}).length;
   var newCount = all.filter(isNewSprite).length;
-  var list = S.spriteGroup==='all' ? all : S.spriteGroup==='todo' ? all.filter(function(s){ return !S.got[s.id]; }) : S.spriteGroup==='got' ? all.filter(function(s){ return S.got[s.id]; }) : all.filter(function(s){ return s.group===S.spriteGroup; });
+  var list = S.spriteGroup==='hunt' ? hunting : S.spriteGroup==='all' ? all : S.spriteGroup==='todo' ? all.filter(function(s){ return !S.got[s.id]; }) : S.spriteGroup==='got' ? all.filter(function(s){ return S.got[s.id]; }) : all.filter(function(s){ return s.group===S.spriteGroup; });
   var chipDefs = [['todo','Still need',all.length-scopedGot],['all','All',all.length]].concat(groups.map(function(g){ return [g.id, g.name, all.filter(function(s){return s.group===g.id;}).length]; })).concat([['got','Caught',scopedGot]]);
+  if(S.spriteEra==='current'&&S.spriteGroup==='hunt')chipDefs.unshift(['hunt','Sprite Hunt',hunting.length]);
+  if(S.spriteEra==='lifetime')chipDefs=chipDefs.filter(c=>!['todo','got'].includes(c[0]));
   var upd = d.updated ? localDate(d.updated).toLocaleDateString([], {month:'short', day:'numeric'}) : '';
   var hintOn = !load('holdHintSeen', false);
-  return '<section class="view" id="v-sprites"><div style="display:flex;flex-direction:column;gap:2px"><span class="muted" style="font-size:15px">'+esc(d.season||'')+'</span><h1>Sprites</h1></div>'+
-    '<div class="jar-row"><button class="jar-btn" id="jarBtn" aria-pressed="'+(S.spriteGroup==='got')+'" aria-label="Show the sprites I\'ve caught">'+jarSvg(c.pct)+'</button>'+'<div class="jar-txt"><span class="big" id="spCount">'+c.got+'<small> / '+c.all.length+'</small></span>'+
-      '<span class="sub" id="spLeft">'+(c.left ? c.left+' not marked in your collection' : 'Every last one.')+'</span>'+
-      '<span class="fine">Your jar keeps catches from every season.</span><span class="fine">Tap to catch. Hold for its card. Tap the jar to see your catch.</span>'+
-      '<span class="fine">'+(upd?'List updated '+esc(upd):'')+(newCount?(upd?', ':'')+newCount+' new this week':'')+'</span></div></div>'+
-    catalogStatus()+'<div class="chips"><button class="chip" data-era="current" aria-pressed="'+(S.spriteEra==='current')+'">'+esc(d.season||'Current season')+'</button><button class="chip" data-era="archive" aria-pressed="'+(S.spriteEra==='archive')+'">Past collection</button></div>'+
+  return '<section class="view" id="v-sprites"><div class="jar-row"><button class="jar-btn" id="jarBtn" aria-pressed="'+(S.spriteEra==='lifetime')+'" aria-label="Show the sprites I\'ve caught">'+jarSvg(c.pct)+'</button>'+'<div class="jar-txt"><span class="caption">'+(d.season?'Fortnite '+esc(d.season).replace(' Season ',' · S'):'Your collection')+'</span><h1>Sprites</h1><span class="big" id="spCount">'+c.got+'<small> / '+c.all.length+'</small></span>'+
+      '<span class="sub" id="spLeft">'+(c.left?'Across all seasons':'Every last one.')+'</span>'+
+      '<span class="fine">Tap the jar to see them</span></div></div>'+
+    '<button data-sky class="sky-summary">'+symbols.sky+'<span>Night sky <small class="lit-count"></small></span><span>This season <small class="season-total"></small></span>'+symbols.next+'</button>'+
+    '<div class="field-guide">Tap to catch <i>✦</i> Hold for details</div><div class="chips era"><button class="chip" data-era="current" aria-pressed="'+(S.spriteEra==='current')+'">'+esc(d.season||'Current season')+'</button><button class="chip" data-era="archive" aria-pressed="'+(S.spriteEra==='archive')+'">Past collection</button><button class="chip" data-era="lifetime" aria-pressed="'+(S.spriteEra==='lifetime')+'">All catches</button></div>'+
     '<div class="chips">'+chipDefs.map(function(cd){ return '<button class="chip" data-sgroup="'+cd[0]+'" aria-pressed="'+(S.spriteGroup===cd[0])+'">'+esc(cd[1])+'<span class="n">'+cd[2]+'</span></button>'; }).join('')+'</div>'+
     (list.length ? '<div class="sgrid">'+list.map(function(s, i){
       var g = !!S.got[s.id];
@@ -1160,8 +1414,8 @@ function renderSprites(){
         (isNewSprite(s)?'<span class="new">New</span>':'')+
         '<span class="pod">'+spriteArt(s)+'<span class="tick">'+ICON.check+'</span></span>'+
         '<span class="nm">'+esc(shortName(s.name))+'</span></button>';
-    }).join('')+'</div>' : '<div class="empty">You\'ve caught every one in this group.</div>')+
-  '</section>';
+    }).join('')+'</div>' : '<div class="empty">'+(['todo','hunt'].includes(S.spriteGroup)?'You’ve caught every one in this group.':'No catches here yet.')+'</div>')+
+    '<div class="catalog-foot">'+catalogStatus()+'<br>'+(upd?'List updated '+esc(upd):'')+(newCount?(upd?' · ':'')+newCount+' new this week':'')+'</div></section>';
 }
 function syncJarSouls(){
   var x=$('#jarSouls'); if(x) x.innerHTML=jarSoulMarkup();
@@ -1172,49 +1426,102 @@ function updateSpriteCount(deferJar){
   var c = spriteCounts(), x;
   syncGardenJar(deferJar ? S.jarOrder[S.jarOrder.length-1] : null);
   if((x=$('.mini[data-go="sprites"] b'))) x.innerHTML=c.got+'<small> / '+c.all.length+'</small>';
-  if((x=$('.mini[data-go="sprites"] .s'))) x.textContent=c.left+' not marked in your collection';
+  if((x=$('.mini[data-go="sprites"] .s'))) x.textContent=c.left+' left to catch';
   if((x=$('.mini[data-go="sprites"] .bar i'))) x.style.width=c.pct.toFixed(1)+'%';
   if((x=$('#spCount'))) x.innerHTML = c.got+'<small> / '+c.all.length+'</small>';
-  if((x=$('#spLeft'))) x.textContent = c.left ? c.left+' not marked in your collection' : 'Every last one.';
+  if((x=$('#spLeft'))) x.textContent = c.left?'Across all seasons':'Every last one.';
   if((x=$('#jarFill'))){ var h = 74*c.pct/100; x.setAttribute('y', (104-h).toFixed(1)); x.setAttribute('height', (h+20).toFixed(1)); }
+  updateNightSky();
   if(!deferJar) syncJarSouls();
   $$('.chip[data-sgroup]').forEach(function(b){
     var k=b.dataset.sgroup, n=$('.n',b);
     if(n && k==='got') n.textContent=String(scopedSprites().filter(function(s){return S.got[s.id];}).length);
+    if(n && k==='hunt')n.textContent=String(MoonlitHunt.missing(S.spritesData,S.got,spriteFamilyKey,localDay()).length);
     if(n && k==='todo') n.textContent=String(scopedSprites().filter(function(s){return !S.got[s.id];}).length);
   });
 }
-function rememberCatch(id){
-  S.jarOrder=(Array.isArray(S.jarOrder)?S.jarOrder:[]).filter(function(x){ return x!==id; });
-  if(S.got[id]) S.jarOrder.push(id);
-  save('jarOrder',S.jarOrder);
+// If the full jar has scrolled out of view, bring a small copy to the
+// opposite side of the viewport. It cannot intercept taps or move the grid.
+function landingJar(dest,fx,x,y){
+  const b=dest.getBoundingClientRect();
+  if(b.top+b.height*.42>0 && b.top+b.height*.8<innerHeight)return dest;
+  let pocket=$('.landing-jar',fx);
+  if(!pocket){
+    pocket=document.createElement('div');
+    pocket.className='landing-jar';
+    const jar=$('.jar',dest).cloneNode(true);
+    // Use the original SVG gradients and clip path without duplicating IDs.
+    $('defs',jar).remove();
+    $('#jarSouls',jar).classList.add('passengers');
+    $$('[id]',jar).forEach(node=>node.removeAttribute('id'));
+    pocket.appendChild(jar);
+    const left=x>innerWidth/2;
+    const margin=Math.max(14,Math.round((innerWidth-560)/2));
+    pocket.style[left?'left':'right']=margin+'px';
+    const banner=$('.star-reward');
+    const top=(banner?banner.offsetHeight+24:12);
+    if(y<innerHeight*.44)pocket.style.bottom='calc(var(--sab) + 88px)';
+    else pocket.style.top='calc(var(--sat) + '+top+'px)';
+    fx.appendChild(pocket);
+  }
+  clearTimeout(pocket.retire);
+  clearTimeout(pocket.dismiss);
+  pocket.classList.remove('leaving');
+  return pocket;
 }
 function flySpriteToJar(source,s){
-  var dest=$('#jarBtn'), fx=$('#fx');
+  var dest=$('#jarBtn')||$('.relic'), fx=$('#fx');
   if(!source || !dest || !fx || !s){ syncJarSouls(); return; }
-  var a=source.getBoundingClientRect(), b=dest.getBoundingClientRect();
-  var visible=a.bottom>0 && a.top<innerHeight && b.bottom>0 && b.top<innerHeight;
-  var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!visible || reduce || !Element.prototype.animate){ syncJarSouls(); return; }
-  var startX=a.left+a.width/2, startY=a.top+a.height/2, endX=b.left+b.width/2, endY=b.top+b.height*.60;
+  var a=source.getBoundingClientRect();
+  if(a.bottom<=0 || a.top>=innerHeight || MoonlitMotion.matches || !Element.prototype.animate){ syncJarSouls(); return; }
+  var startX=a.left+a.width/2, startY=a.top+a.height/2;
+  const target=dest.matches('.relic')?dest:landingJar(dest,fx,startX,startY);
+  var b=target.getBoundingClientRect(), endX=b.left+b.width/2, endY=b.top+b.height*.60;
   var ghost=document.createElement('div'); ghost.className='jar-flyin'; ghost.style.left=(startX-20)+'px'; ghost.style.top=(startY-20)+'px';
   ghost.style.setProperty('--c',spriteColor(s));
-  ghost.innerHTML=s.img?'<img src="'+esc(s.img)+'" alt="" onerror="this.style.display=\'none\'">':ICON.wisp;
+  ghost.innerHTML=artURL(s.img)?'<img src="'+esc(artURL(s.img))+'" alt="" onerror="this.style.display=\'none\'">':ICON.wisp;
   fx.appendChild(ghost);
-  var animation=ghost.animate([
-    {transform:'translate(0px,0px) scale(.72)',opacity:0.45,offset:0},
-    {transform:'translate('+((endX-startX)*.32)+'px,'+((endY-startY)*.22-34)+'px) scale(1.6)',opacity:1,offset:.45},
-    {transform:'translate('+(endX-startX)+'px,'+(endY-startY)+'px) scale(.28)',opacity:.85,offset:1}
-  ],{duration:870,easing:'cubic-bezier(.25,.7,.25,1)',fill:'forwards'});
+  // Leave the card in an arc and stay large until the sprite meets the glass.
+  // Reserve the slowdown for the landing, even when the jar is across the grid.
+  const dx=endX-startX,dy=endY-startY;
+  const lift=Math.min(52,Math.hypot(dx,dy)*.14,Math.min(startY,endY)*.65);
+  const bow=(dx<0?1:-1)*Math.min(lift,Math.min(startX,innerWidth-startX)*.55);
+  const route=Array.from({length:25},(_,i)=>{
+    const u=i/24,bend=Math.sin(u*Math.PI);
+    const x=u*dx+bow*bend,y=u*dy-lift*bend;
+    const size=.85+.64*bend**.7-.46*u**4;
+    return {transform:'translate('+x+'px,'+y+'px) scale('+size+')',opacity:Math.min(1,.68+2*bend),offset:u};
+  });
+  const animation=ghost.animate(route,{duration:900,easing:'cubic-bezier(.27,.17,.5,.97)',fill:'forwards'});
   var done=false;
-  function finish(){ if(done)return; done=true; ghost.remove(); syncJarSouls();
-    var active=$('#jarBtn'); if(active){ var r=active.getBoundingClientRect(); sparkBurst(r.left+r.width/2,r.top+r.height*.6,spriteColor(s)); } }
+  function finish(){
+    if(done)return;
+    done=true;
+    if(!ghost.isConnected)return;
+    ghost.remove();
+    syncJarSouls();
+    const pocket=target!==dest;
+    if(pocket&&target.isConnected){
+      $('.passengers',target).innerHTML=jarSoulMarkup();
+      target.classList.remove('jar-pulse');void target.offsetWidth;target.classList.add('jar-pulse');
+      clearTimeout(target.retire);
+      target.retire=setTimeout(()=>{
+        target.classList.add('leaving');
+        target.dismiss=setTimeout(()=>target.remove(),300);
+      },940);
+    }
+    const active=pocket?target:dest;
+    if(active?.isConnected&&S.got[s.id]){
+      const r=active.getBoundingClientRect();
+      sparkBurst(r.left+r.width/2,r.top+r.height*.6,spriteColor(s));
+    }
+  }
   animation.onfinish=finish;
   animation.oncancel=finish;
   setTimeout(finish,1020);
 }
 function sparkBurst(x, y, color){
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(MoonlitMotion.matches) return;
   var fx = $('#fx'), cols = [color, '#ECE6FF', '#FFD08A'];
   for(var i=0;i<16;i++){
     var p = document.createElement('span'), a = Math.random()*Math.PI*2, d = 30+Math.random()*60, sz = 4+Math.random()*7;
@@ -1228,7 +1535,7 @@ function sparkBurst(x, y, color){
   }
 }
 function magicCatch(x, y, color, name){
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(MoonlitMotion.matches) return;
   var fx = $('#fx'), cols = [color, '#ECE6FF', '#FFD08A', color];
   function add(cls, life, delay){ var e = document.createElement('span'); e.className = cls; e.style.left = x+'px'; e.style.top = y+'px'; e.style.color = color; if(delay) e.style.animationDelay = delay; fx.appendChild(e); setTimeout(function(){ e.remove(); }, life); return e; }
   add('bloom', 900);
@@ -1247,8 +1554,20 @@ function magicCatch(x, y, color, name){
   }
   if(name){ var t = add('caught', 1800); t.textContent = name; t.style.top = (y-52)+'px'; t.style.textShadow = '0 0 12px '+color+', 0 0 2px #000'; }
 }
+function rewardFor(id){
+  const s=S.spritesData.sprites.find(x=>x.id===id);
+  if(!s)return;
+  const f=skyFamilies().find(x=>x.id===familyOf(s));
+  if(S.got[id]){
+    if(f?.lit&&s.id!=='fn-s6-noxoutoftime_basic'&&s.available!==false){
+      chime('sky');revealFamily(f);
+    }else chime('catch');
+  }else document.querySelector('.star-reward')?.remove();
+}
 function toggleSprite(b){
-  var id = b.dataset.sprite; if(S.got[id]) delete S.got[id]; else S.got[id] = true; save('sprites', S.got); rememberCatch(id);
+  const id=b.dataset.sprite;
+  if(!changeCatch(id))return;
+  rewardFor(id);
   var g = !!S.got[id]; b.classList.toggle('got', g); b.setAttribute('aria-pressed', g);
   if(g){
     b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
@@ -1261,8 +1580,7 @@ function toggleSprite(b){
     var sprite=(S.spritesData && S.spritesData.sprites||[]).filter(function(s){ return s.id===id; })[0];
     flySpriteToJar($('.pod',b)||b, sprite);
   }
-  if(b.closest('.drop-row')) updateDropCard();
-  if((S.spriteGroup==='todo' && g) || (S.spriteGroup==='got' && !g)) setTimeout(function(){ if(S.tab==='sprites') rerender(['sprites']); }, 600);
+  if((['todo','hunt'].includes(S.spriteGroup) && g) || ((S.spriteGroup==='got'||S.spriteEra==='lifetime') && !g)) setTimeout(function(){ if(S.tab==='sprites') rerender(['sprites']); }, 600);
 }
 /* tap = catch, press and hold = sprite card */
 function bindSpriteGrid(grid){
@@ -1293,6 +1611,7 @@ function bindSpriteGrid(grid){
   });
 }
 function spriteFamilyKey(s){
+  if(s.family) return s.family;
   if(s.sourceId){
     var end=s.sourceId.lastIndexOf('_');
     return end>0?s.sourceId.slice(0,end):s.sourceId;
@@ -1305,14 +1624,16 @@ function finishLine(sprite,d,catches){
   var family=spriteFamilyKey(sprite);
   var rows=d.sprites.filter(v=>v.sourceSeason===sprite.sourceSeason &&
     spriteFamilyKey(v)===family && (v.available!==false || v.id===sprite.id || catches[v.id]));
-  var count=rows.filter(v=>catches[v.id]).length;
+  const required=rows.filter(v=>v.id!=='fn-s6-noxoutoftime_basic');
+  var count=required.filter(v=>catches[v.id]).length;
   var chips=rows.map(v=>{
     var group=d.groups.find(g=>g.id===v.group);
     var label=group?.name==='Basic'?'Base':group?.name||v.group;
+    if(v.id==='fn-s6-noxoutoftime_basic')label+=' (bonus)';
     var got=!!catches[v.id];
     return '<li class="'+(got?'caught':'missing')+'"><i aria-hidden="true">'+(got?'✓':'○')+'</i>'+esc(label)+(got?' <span class="sr-only">caught</span>':' missing')+'</li>';
   }).join('');
-  return '<div class="finish-list"><div class="finish-head"><b>'+(count===rows.length?'Family complete':sprite.archived?'Past collection':'Still hunting')+'</b><small>'+count+' of '+rows.length+' caught</small></div><ul>'+chips+'</ul></div>';
+  return '<div class="finish-list"><div class="finish-head"><b>'+(count===required.length?'Family complete':sprite.archived?'Past collection':'Still hunting')+'</b><small>'+count+' of '+required.length+' caught</small></div><ul>'+chips+'</ul></div>';
 }
 function openSprite(id){
   var d = S.spritesData, s = d && (d.sprites||[]).filter(function(x){ return x.id===id; })[0]; if(!s) return;
@@ -1321,11 +1642,13 @@ function openSprite(id){
   var col = spriteColor(s), got = !!S.got[id];
   var meta = [grp ? '<span class="pill" style="color:'+col+'">'+esc(grp)+'</span>' : '',
     s.rarity ? '<span class="pill" style="color:'+(RARITY[s.rarity]||'var(--muted)')+'">'+esc(RARITY_NAME[s.rarity]||s.rarity)+'</span>' : '',
+    s.returning && !s.archived && s.available!==false ? '<span class="pill">Returning</span>' : '',
     isNewSprite(s) ? '<span class="pill" style="color:var(--ember)">New this week</span>' : ''].filter(Boolean).join('');
   openSheet('<div class="grab"></div><div class="sp-card">'+
-    '<div class="orb'+(got?'':' dim')+'" style="--c:'+col+'">'+spriteArt(s)+'</div>'+
+    '<div class="orb'+(got||S.tab==='today'?'':' dim')+'" style="--c:'+col+'">'+spriteArt(s)+'</div>'+
     '<h2>'+esc(s.name)+'</h2>'+(meta?'<div class="meta">'+meta+'</div>':'')+
     finishLine(s,d,S.got)+
+    (s.id==='fn-s6-noxoutoftime_basic'?'<p class="small">Event bonus · optional for the Nox constellation</p>':'')+
     (s.does ? '<div class="how"><span>What it does</span><p>'+esc(s.does)+'</p>'+(s.levels ? '<p class="lv">'+esc(s.levels)+'</p>' : '')+'</div>' : (!s.archived ? '<div class="how"><span>What it does</span><p>Ability awaiting verification.</p></div>' : ''))+
     (bonus ? '<div class="how"><span>'+esc(grp)+' bonus</span><p>'+esc(bonus)+'</p></div>' : '')+
     (s.how || s.where ? '<div class="how"><span>Finding it</span>'+(s.how ? '<p>'+esc(s.how)+'</p>' : '')+(s.where ? '<p class="lv">Spotted: '+esc(s.where)+'</p>' : '')+'</div>' : '')+
@@ -1335,8 +1658,10 @@ function openSprite(id){
   $('#spToggle').onclick = function(){
     var b = $('.sp[data-sprite="'+(window.CSS && CSS.escape ? CSS.escape(id) : id)+'"]');
     closeSheet();
-    if(b) setTimeout(function(){ toggleSprite(b); }, 280);
-    else { if(S.got[id]) delete S.got[id]; else S.got[id] = true; save('sprites', S.got); rememberCatch(id); rerender(['sprites']); }
+    if(S.tab==='today' && !got && $('.hunt-item[data-id="'+CSS.escape(id)+'"]'))catchFromHunt(s);
+    else if(b && b.isConnected)toggleSprite(b);
+    else if(changeCatch(id)){rewardFor(id);rerender(['today','sprites']);}
+
   };
 }
 
@@ -1390,13 +1715,16 @@ function statsBody(c, e){
 }
 function renderMe(){
   var st = S.settings || {}, sk = st.skin, win = S.statWin, c = S.stats[win], e = S.err['stats'+win], loading = S.loading['stats'+win];
-  var head = '<div class="between" style="align-items:center"><div class="row" style="gap:14px;min-width:0">'+
-    '<div class="avatar">'+(sk&&sk.img ? imgTag(sk.img, '') : '<span style="color:var(--accent)">'+ICON.person.replace('<svg','<svg width="26" height="26"')+'</span>')+'</div>'+
-    '<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><h1 style="font-size:28px">'+esc(st.name||'You')+'</h1><span class="small muted">'+esc(st.epic||'No Epic username yet')+'</span></div></div>'+
+  const chart=skyState(), featured=chart.focus;
+  var head = '<div class="portrait-hall '+gardenMode()+'">'+
+    '<div class="portrait-title"><span class="caption">Player profile</span><h1>'+esc(st.name||'You')+'</h1>'+
+    ((st.epic && st.epic!==st.name)?'<span class="handle">'+esc(st.epic)+'</span>':'')+
+    '<button data-sky class="pinned">'+(featured?MoonlitSky.map(featured,true):symbols.sky)+'<span>'+esc(featured?.name||'Night sky')+'</span></button></div>'+
+    '<div class="cameo'+(demo&&sk?.id==='demo-elara'?' tall':'')+'">'+(sk?.img?imgTag(sk.img,sk.name):ICON.person)+'</div>'+
     '<button class="iconbtn" id="openSettings" aria-label="Settings">'+ICON.gear+'</button></div>';
   var seg = '<div class="seg"><button data-win="season" aria-pressed="'+(win==='season')+'">This season</button><button data-win="lifetime" aria-pressed="'+(win==='lifetime')+'">Lifetime</button></div>';
   var body;
-  if(!st.key || !st.epic){
+  if(!demo && (!st.key || !st.epic)){
     body = '<div class="empty">Stats need an Epic username and a stats key.<button class="btn" id="openSetup2">Open setup</button></div>';
   } else if(loading && !(c && c.user===st.epic)){
     body = '<div class="grid2">'+Array(5).join('<div class="skel" style="height:92px"></div>')+'</div>';
@@ -1409,7 +1737,7 @@ function renderMe(){
   } else {
     body = '<div class="empty">No stats yet.</div>';
   }
-  return '<section class="view" id="v-me">'+head+seg+body+'</section>';
+  return '<section class="view" id="v-me">'+head+(demo?'<div class="preview-note">Simulated stats · Private preview</div>':'')+seg+body+'</section>';
 }
 
 /* ================= render core ================= */
@@ -1417,15 +1745,19 @@ var RENDER = {today:renderToday, shop:renderShop, sprites:renderSprites, me:rend
 function render(){
   var y = window.scrollY;
   if(heroScene){ heroScene.destroy(); heroScene=null; }
+  document.documentElement.classList.toggle('roses',gardenMode()==='nocturne');
   $('#views').innerHTML = RENDER[S.tab]();
   $$('.tab').forEach(function(t){ if(t.dataset.tab===S.tab) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); });
-  bindView(); syncGardenJar();
+  bindView(); syncGardenJar();updateNightSky();shopMark();
+  MoonlitGarden.sync($('.garden-scene'),gardenMode());
   return y;
 }
 function rerender(tabs){ if(tabs.indexOf(S.tab)>=0 && !rerender.busy){ var y=window.scrollY; render(); window.scrollTo(0,y); } }
-var TABS = ['today','shop','sprites','me'];
+const TABS = $$('.tabbar [data-tab]').map(button=>button.dataset.tab);
 function go(tab){
+  if(tab!=='today')fitting=null;
   var dir = TABS.indexOf(tab) - TABS.indexOf(S.tab);
+  if(dir)$$('#fx .landing-jar,#fx .jar-flyin').forEach(el=>el.remove());
   S.tab = tab; render(); window.scrollTo(0,0);
   var v = $('#views .view');
   if(v && dir){ v.classList.add(dir>0 ? 'from-right' : 'from-left'); }
@@ -1435,7 +1767,23 @@ function go(tab){
 
 /* ================= view bindings ================= */
 function bindView(){
-  $$('[data-go]').forEach(function(b){ b.onclick = function(){ go(b.dataset.go); }; });
+  if($('#keepOutfit')){
+    $('#keepOutfit').onclick=()=>{
+      if(!fitting||!editSettings({skin:fitting.outfit}))return;
+      fitting=null;render();chime('sky');toast('Your garden has a new look');
+    };
+    $('#backToShop').onclick=()=>{
+      const {scroll,key}=fitting;go('shop');window.scrollTo(0,scroll);openEntry(key);
+    };
+  }
+  $$('[data-garden]').forEach(b=>b.onclick=gardenSettings);
+  $$('[data-sky]').forEach(b=>b.onclick=()=>openSky());
+  const season=$('#openSeason'),all=$('#allCatches');
+  if(season)season.onclick=()=>{S.spriteGroup='all';S.spriteEra='current';go('sprites');};
+  if(all)all.onclick=()=>{S.spriteGroup='all';S.spriteEra='lifetime';go('sprites');};
+  if($('#eventRibbon'))$('#eventRibbon').onclick=openEvents;
+  bindHunt();
+  $$('[data-go]').forEach(function(b){ b.onclick = function(){ if(b.dataset.go==='sprites'){S.spriteGroup='all';S.spriteEra='current';}go(b.dataset.go); }; });
   $$('[data-retry]').forEach(function(b){ b.onclick = function(){
     var k=b.dataset.retry;
     if(k==='shop') fetchShop(true);
@@ -1445,44 +1793,35 @@ function bindView(){
   $$('[data-heart]').forEach(function(b){ b.onclick = function(ev){
     ev.stopPropagation();
     var e = S.shop.entries.filter(function(x){ return x.key===b.dataset.heart; })[0]; if(!e) return;
-    if(entryWished(e)){
-      e.items.forEach(function(i){ if(inWish(i.id)) S.wishlist = S.wishlist.filter(function(w){ return w.id!==i.id; }); });
-      save('wishlist', S.wishlist); toast('Removed from wishlist');
-    } else toggleWish(e.main);
+    if(entryWished(e)){if(!removeWishes(e.items.map(x=>x.id)))return;}
+    else if(!toggleWish(e.main))return;
     var on = entryWished(e);
     b.classList.toggle('on', on); b.classList.add('pop'); b.setAttribute('aria-pressed', on);
     b.innerHTML = ICON.heart.replace('FILL', on?'currentColor':'none');
     setTimeout(function(){ b.classList.remove('pop'); }, 320);
-    if(S.tab==='today' || S.shopFilter==='wish') setTimeout(function(){ rerender([S.tab]); }, 350);
+    if(S.tab==='today' || S.shopFilter==='wish' || S.shopFilter==='all') setTimeout(function(){ rerender([S.tab]); }, 350);
   }; });
   $$('[data-entry]').forEach(function(t){ t.onclick = function(){ openEntry(t.dataset.entry); }; });
   $$('[data-filter]').forEach(function(b){ b.onclick = function(){ S.shopFilter=b.dataset.filter; render(); }; });
   $$('[data-era]').forEach(function(b){b.onclick=function(){S.spriteEra=b.dataset.era;S.spriteGroup='all';render();};});
   $$('[data-sgroup]').forEach(function(b){ b.onclick = function(){ S.spriteGroup=b.dataset.sgroup; render(); }; });
-  var jb = $('#jarBtn'); if(jb) jb.onclick = function(){ S.spriteGroup = S.spriteGroup==='got' ? 'all' : 'got'; render(); };
+  var jb = $('#jarBtn'); if(jb) jb.onclick = function(){S.spriteEra=S.spriteEra==='lifetime'?'current':'lifetime';S.spriteGroup='all';render();};
   bindSpriteGrid();
-  var dr = $('.drop-row'); if(dr) bindSpriteGrid(dr);
-  $$('[data-dropgroup]').forEach(function(b){ b.onclick = function(){ S.spriteEra='current'; S.spriteGroup = b.dataset.dropgroup; go('sprites'); }; });
   $$('[data-win]').forEach(function(b){ b.onclick = function(){ S.statWin=b.dataset.win; render(); fetchStats(S.statWin); }; });
   $$('[data-news]').forEach(function(b){ b.onclick = function(){ openNews(+b.dataset.news); }; });
   var x;
   if((x=$('#heroBtn'))) bindHeroScene(x);
-  if((x=$('#changeSkin'))) x.onclick = function(){ openSearch('skin'); };
+  if((x=$('#changeSkin'))) x.onclick = function(){ if(fitting)$('#backToShop').click();else openSearch('skin'); };
   if((x=$('#findSkin'))) x.onclick = function(){ openSearch('wish'); };
   if((x=$('#openWish'))) x.onclick = openWishlist;
   if((x=$('#openSettings'))) x.onclick = openSettings;
   if((x=$('#openSetup2'))) x.onclick = function(){ openSetup(false); };
-  if((x=$('#refreshAll'))) x.onclick = function(){
-    x.style.transition='transform .6s'; x.style.transform='rotate(360deg)';
-    Promise.all([loadLocalData(), fetchShop(true), fetchNews(true)]).then(function(){ render(); toast(S.spritesData && S.spritesData.lastChecked && Date.now()-Date.parse(S.spritesData.lastChecked)<86400000 ? 'Refreshed' : 'Refreshed · sprite updates delayed'); });
-  };
-  if((x=$('#openLetter'))) x.onclick = openNote;
-  if((x=$('#hello'))) bindLongPress(x);
+
 }
 
 /* ---- a quiet storm inside the arch ---- */
 var heroScene = null, heroStormUntil = 0;
-var heroMotion = matchMedia('(prefers-reduced-motion: reduce)');
+var heroMotion = MoonlitMotion;
 function heroAtmosphere(){
   var bat = '<svg class="bat" viewBox="0 0 40 20" aria-hidden="true" focusable="false"><path d="M0 2Q8 4 15 10L17 5L20 8L23 5L25 10Q32 4 40 2L35 13Q30 9 27 16Q23 13 20 20Q17 13 13 16Q10 9 5 13Z"/></svg>';
   var branches = '<svg class="haunt-branches" viewBox="0 0 560 330" preserveAspectRatio="none" aria-hidden="true" focusable="false">'+
@@ -1556,55 +1895,9 @@ function bindHeroScene(el){
 }
 heroMotion.addEventListener('change', function(){ if(heroScene) heroScene.sync(); });
 
-/* ---- the hidden note ---- */
-function bindLongPress(el){
-  var t = null, sx = 0, sy = 0;
-  function cancel(){ clearTimeout(t); t=null; el.classList.remove('pressing'); }
-  el.addEventListener('touchstart', function(e){ start(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
-  el.addEventListener('mousedown', function(e){ start(e.clientX, e.clientY); });
-  function start(x,y){
-    if(!(S.settings && S.settings.note)) return;
-    sx=x; sy=y; el.classList.add('pressing');
-    t = setTimeout(function(){ cancel(); if(navigator.vibrate) navigator.vibrate(30); openNote(); }, 700);
-  }
-  el.addEventListener('touchmove', function(e){ var p=e.touches[0]; if(Math.abs(p.clientX-sx)>10||Math.abs(p.clientY-sy)>10) cancel(); }, {passive:true});
-  ['touchend','touchcancel','mouseup','mouseleave'].forEach(function(n){ el.addEventListener(n, cancel); });
-  el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-}
-function openNote(){
-  if(!(S.settings && S.settings.note) || $('.reveal')) return;
-  save('noteOpened', true);
-  var lines = String(S.settings.note).split('\n');
-  var el = document.createElement('div');
-  el.className = 'reveal'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','A note for you');
-  var sparks = '';
-  for(var i=0;i<28;i++){
-    var a = Math.random()*Math.PI*2, d = 120 + Math.random()*220;
-    sparks += '<span class="spark" style="--dx:'+Math.round(Math.cos(a)*d)+'px;--dy:'+Math.round(Math.sin(a)*d)+'px;--s:'+(0.8+Math.random()*1.8).toFixed(2)+';--r:'+Math.round(Math.random()*180)+'deg;animation-delay:'+(Math.random()*0.25).toFixed(2)+'s;'+(i%3===0?'color:#FFD08A;':(i%3===1?'color:#ECE6FF;':''))+'">'+ICON.sparkle+'</span>';
-  }
-  el.innerHTML = sparks + '<div class="letter"><div class="seal">'+ICON.heart.replace('FILL','currentColor')+'</div>'+
-    '<div class="kicker">You found it</div>'+
-    lines.map(function(l){ return '<p class="line">'+(esc(l)||'&nbsp;')+'</p>'; }).join('')+
-    '<div class="tapclose">Tap anywhere to close</div></div>';
-  document.body.appendChild(el);
-  document.body.style.overflow = 'hidden';
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){
-    el.classList.add('show');
-    $$('.spark', el).forEach(function(s){ s.classList.add('go'); });
-    var ps = $$('.line', el);
-    ps.forEach(function(p, i){ setTimeout(function(){ p.classList.add('in'); }, 900 + i*550); });
-    setTimeout(function(){ var t=$('.tapclose', el); if(t) t.classList.add('in'); }, 900 + ps.length*550 + 600);
-  }); });
-  var ready = false; setTimeout(function(){ ready = true; }, 900);
-  el.addEventListener('click', function(){
-    if(!ready) return;
-    el.classList.remove('show'); document.body.style.overflow = '';
-    setTimeout(function(){ el.remove(); rerender(['today']); }, 420);
-  });
-}
-
 /* ================= sheets ================= */
 function openSheet(html, full){
+  clearTimeout(closeSheet.timer);MoonlitGarden.pause(true);
   var sh=$('#sheet'), sc=$('#scrim');
   sh.innerHTML = html; sh.classList.toggle('full', !!full);
   sh.classList.remove('hidden'); sc.classList.remove('hidden');
@@ -1618,9 +1911,10 @@ function closeSheet(){
   if(sh.dataset.locked) return;
   sh.classList.remove('show'); sc.classList.remove('show');
   document.body.style.overflow='';
-  setTimeout(function(){ sh.classList.add('hidden'); sc.classList.add('hidden'); sh.innerHTML=''; }, 260);
+  closeSheet.timer=setTimeout(function(){ sh.classList.add('hidden'); sc.classList.add('hidden'); sh.innerHTML='';MoonlitGarden.pause(false); }, 260);
 }
 $('#scrim').onclick = closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('show'))closeSheet();});
 
 /* swipe a popup down to close it */
 (function(){
@@ -1712,8 +2006,9 @@ function openEntry(key){
   var html = '<div class="grab"></div><div class="detail-art" style="'+bg+'">'+imgTag(e.img, e.name)+'</div>'+
     '<h2 style="font-size:24px">'+esc(e.name)+'</h2><div class="muted small" style="margin:4px 0 12px">'+esc(e.kind)+(e.set?' · '+esc(e.set):'')+'</div>'+
     (e.desc && !isFiller(e.desc) ? '<p style="margin:0 0 12px;color:var(--soft)">'+esc(e.desc)+'</p>' : '')+
+    (e.outfit?.img&&e.typeVal==='outfit'?'<button id="tryOutfit" class="btn ghost block">Preview in garden</button>':'')+
     '<div class="kv"><span>Price</span><span class="price">'+price+'</span></div>'+
-    (!isNaN(leaves) ? '<div class="kv"><span>Leaves the shop</span><span>'+(leaves-Date.now() < 86400000 ? 'in '+dur(leaves-Date.now()) : esc(new Date(leaves).toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'})))+'</span></div>' : '')+
+    (shopReady()&&!isNaN(leaves)&&leaves>Date.now() ? '<div class="kv"><span>Leaves the shop</span><span>'+(leaves-Date.now() < 86400000 ? 'in '+dur(leaves-Date.now()) : esc(new Date(leaves).toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'})))+'</span></div>' : '')+
     '<div class="kv" data-hist="'+esc(histId)+'"><span>Last time before this</span><span class="muted">Checking…</span></div>'+
     (e.items.length>1 ? '<div style="margin:16px 0 8px" class="section-h">Includes</div><div class="list">'+e.items.map(function(i){
       var on = inWish(i.id);
@@ -1722,14 +2017,17 @@ function openEntry(key){
     }).join('')+'</div>' : '')+
     '<div style="height:18px"></div>'+
     '<button class="btn block" id="entryWish">'+(entryWished(e)?'On your wishlist ✓':'Add to wishlist')+'</button>'+
-    '<div style="height:10px"></div><a class="btn ghost block buy" href="https://www.fortnite.com/item-shop" target="_blank" rel="noopener">Buy on fortnite.com</a>'+
-    '<p class="buy-note">Opens Epic\'s web shop. '+(e.section && e.section!=='Item Shop' ? 'It should be under <b>'+esc(e.section)+'</b>. Tap it there, then sign in to buy.' : 'Find it in today\'s shop, tap it, then sign in to buy.')+'</p>'+
+    (demo?'<p class="buy-note">Sample item · shopping is disabled in the preview.</p>':'<div style="height:10px"></div><a class="btn ghost block buy" href="https://www.fortnite.com/item-shop" target="_blank" rel="noopener noreferrer">Buy on fortnite.com</a><p class="buy-note">Check availability and price in Epic’s shop.</p>')+
     '<button class="btn ghost block" data-close>Close</button>';
   openSheet(html);
   fillHist(histId);
+  if($('#tryOutfit'))$('#tryOutfit').onclick=()=>{
+    fitting={outfit:e.outfit,key,scroll:window.scrollY};
+    closeSheet();go('today');
+  };
   $('#entryWish').onclick = function(){
-    if(entryWished(e)){ e.items.forEach(function(i){ S.wishlist = S.wishlist.filter(function(w){ return w.id!==i.id; }); }); save('wishlist', S.wishlist); toast('Removed from wishlist'); }
-    else toggleWish(e.main);
+    if(entryWished(e)){if(!removeWishes(e.items.map(x=>x.id)))return;}
+    else if(!toggleWish(e.main))return;
     closeSheet(); rerender([S.tab]);
   };
   $$('[data-wid]').forEach(function(b){ b.onclick = function(){
@@ -1750,6 +2048,7 @@ function openNews(i){
 
 function openWishlist(){
   var html = '<div class="grab"></div><div class="top"><h2 style="font-size:22px">Wishlist</h2><button class="iconbtn" data-close aria-label="Close">'+ICON.close+'</button></div>';
+  if(!shopReady()&&S.wishlist.length)html+='<p class="banner">Shop availability could not be verified.</p>';
   if(!S.wishlist.length) html += '<div class="empty">Nothing yet. Heart something in the shop, or search for any skin.</div>';
   else html += '<div class="list">'+S.wishlist.map(function(w){
     var hit = isInShop(w.id);
@@ -1759,12 +2058,12 @@ function openWishlist(){
   html += '<div style="height:14px"></div><button class="btn block" id="wishAdd">Watch for another skin</button>';
   openSheet(html);
   $$('[data-unwish]').forEach(function(b){ b.onclick = function(){
-    S.wishlist = S.wishlist.filter(function(w){ return w.id!==b.dataset.unwish; }); save('wishlist', S.wishlist);
-    b.closest('.res').remove(); rerender([S.tab]);
+    if(!removeWishes([b.dataset.unwish]))return;
+    openWishlist();rerender([S.tab]);
   }; });
   $('#wishAdd').onclick = function(){ openSearch('wish'); };
   S.wishlist.forEach(function(w){
-    if(isInShop(w.id)) return;
+    if(!shopReady()||isInShop(w.id)) return;
     histFor(w.id).then(function(d){
       var el = $('#sheet [data-whist="'+w.id+'"]'); if(!el) return;
       var day = lastSeen(d, false);
@@ -1801,8 +2100,8 @@ function openSearch(mode){
         $$('[data-pick]', res).forEach(function(b){ b.onclick = function(){
           var c = list[+b.dataset.pick], im = c.images||{};
           if(isSkin){
-            S.settings = S.settings || {}; S.settings.skin = {id:c.id, name:c.name, img: im.featured||im.icon};
-            save('settings', S.settings); closeSheet(); render(); toast('Looking good');
+            if(!editSettings({skin:{id:c.id,name:c.name,img:im.featured||im.icon}}))return;
+            closeSheet();render();toast('Looking good');
           } else {
             toggleWish({id:c.id, name:c.name, img:im.icon||im.smallIcon, type:(c.type&&c.type.displayValue)||''});
             var on = inWish(c.id), h = $('.heart', b); h.classList.toggle('on', on); h.innerHTML = ICON.heart.replace('FILL', on?'currentColor':'none');
@@ -1812,36 +2111,88 @@ function openSearch(mode){
       }).catch(function(){ if(my===seq) res.innerHTML = '<div class="empty">Search isn\'t reachable right now. Check the connection.</div>'; });
     }, 350);
   };
-  var cs = $('#clearSkin'); if(cs) cs.onclick = function(){ delete S.settings.skin; save('settings', S.settings); closeSheet(); render(); };
+  var cs = $('#clearSkin'); if(cs) cs.onclick = function(){ if(editSettings({skin:null})){closeSheet();render();} };
 }
 
-/* ---- settings (what she sees) ---- */
+/* ---- settings ---- */
+async function offlineOption(){
+  const option=$('#offlineChoice');
+  if(!option||demo||!window.isSecureContext||!navigator.serviceWorker||!window.caches)return;
+  const scope=new URL('./',location.href).href;
+  const script=scope+'garden-offline.js';
+  try{
+    let current=await navigator.serviceWorker.getRegistration(scope);
+    if(current?.scope!==scope)current=null;
+    const currentScript=(current?.active||current?.waiting||current?.installing)?.scriptURL;
+    if(currentScript&&currentScript!==script)return;
+    const title=option.querySelector('span');
+    const status=on=>{
+      option.disabled=false;
+      option.setAttribute('aria-pressed',String(on));
+      title.textContent=on?'Remove offline copy':'Keep an offline copy';
+    };
+    status(!!current?.active);option.hidden=false;
+    option.onclick=async()=>{
+      option.disabled=true;
+      const removing=!!current?.active;
+      try{
+        if(removing){
+          if(!await current.unregister())throw Error();
+          current=null;
+          for(const key of await caches.keys())if(key.startsWith('moonlit-drop-island-shell-'))await caches.delete(key);
+          status(false);toast('Offline copy removed. Your saves are unchanged.');
+        }else{
+          title.textContent='Saving the garden…';
+          const r=await navigator.serviceWorker.register(script,{scope,updateViaCache:'none'});
+          const worker=r.installing||r.waiting||r.active;
+          if(!worker)throw Error();
+          await new Promise((ok,fail)=>{
+            const check=()=>{if(worker.state==='activated')ok();else if(worker.state==='redundant')fail();};
+            worker.addEventListener('statechange',check);check();
+          });
+          current=r;status(true);toast('Garden saved for your next visit.');
+        }
+      }catch{status(!!current?.active);toast('Couldn’t change the offline copy. Your saves are unchanged.');}
+    };
+  }catch{}
+}
 function openSettings(){
   var st = S.settings || {};
   openSheet('<div class="grab"></div><div class="top"><h2 style="font-size:22px">Settings</h2><button class="iconbtn" data-close aria-label="Close">'+ICON.close+'</button></div>'+
     '<div class="field"><label for="sName">Your name</label><input class="input" id="sName" value="'+esc(st.name||'')+'" autocomplete="off"></div>'+
     '<div class="field"><label for="sEpic">Epic username</label><input class="input" id="sEpic" value="'+esc(st.epic||'')+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>'+
+    '<button class="btn ghost block" style="margin-bottom:16px" id="gardenPrefs">Garden &amp; sound</button>'+
     '<div class="field"><label>Go-to skin</label><button class="btn ghost block" id="sSkin">'+(st.skin?esc(st.skin.name)+' · change':'Pick one')+'</button></div>'+
     '<button class="btn block" id="sSave">Save</button>'+
     '<div style="height:28px"></div><div class="section-h" style="margin:0 0 10px">Backup</div>'+
-    '<div class="small muted" style="margin-bottom:10px">Copies your sprites and wishlist as a code. Paste it back if you ever switch phones.</div>'+
+    '<div class="small muted" style="margin-bottom:10px">Includes catches, jar order, wishlist, name, Epic username and skin. Your stats key stays out of the code. Keep it private.</div>'+
     '<div class="row"><button class="btn ghost" style="flex:1" id="bCopy">Copy backup</button><button class="btn ghost" style="flex:1" id="bRestore">Restore</button></div>'+
+    '<button class="preference" id="offlineChoice" hidden aria-pressed="false"><span>Keep an offline copy</span><i></i></button>'+
+    (demo?'':'<div class="small muted" style="margin-top:8px">The garden and checklist can open offline after saving. Live feeds and online artwork still need a connection.</div>')+
     '<div style="height:36px"></div><button id="sSetup" style="background:none;border:0;color:#5E6A6C;font-size:13px;width:100%;padding:12px">Setup</button>');
   $('#sSave').onclick = function(){
-    var s = S.settings || {}, epicChanged = s.epic !== $('#sEpic').value.trim();
-    s.name = $('#sName').value.trim(); s.epic = $('#sEpic').value.trim();
-    S.settings = s; save('settings', s); closeSheet(); render(); toast('Saved');
+    const epic=$('#sEpic').value.trim(),epicChanged=S.settings?.epic!==epic;
+    const name=$('#sName').value.trim();
+    if(!name)return toast('Enter a name first');
+    const patch={name,epic};
+    if(!editSettings(patch))return;
+    closeSheet();render();toast('Saved');
     if(epicChanged){ S.stats = {}; save('stats', {}); if(S.tab==='me') fetchStats(S.statWin, true); }
   };
+  offlineOption();
+  $('#gardenPrefs').onclick=gardenSettings;
   $('#sSkin').onclick = function(){ openSearch('skin'); };
   $('#bCopy').onclick = copyBackup;
   $('#bRestore').onclick = openRestore;
-  $('#sSetup').onclick = function(){ openSetup(false); };
+  if(demo)$('#sSetup').remove();
+  else $('#sSetup').onclick = function(){openSetup(false);};
 }
 function copyBackup(){
   var st = S.settings || {};
-  var data = {v:1, sprites:S.got, wishlist:S.wishlist, name:st.name, epic:st.epic, skin:st.skin};
-  var code = 'ISL1.' + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  function cosmetic(x){return {id:x.id,name:x.name,img:x.img||'',type:x.type||''};}
+  var data={v:1,sprites:S.got,jarOrder:S.jarOrder,wishlist:S.wishlist.map(cosmetic),name:st.name,epic:st.epic,skin:st.skin?cosmetic(st.skin):null};
+  if(demo)data.demo=true;
+  var code = (demo?'MD2-DEMO.':'ISL1.') + btoa(unescape(encodeURIComponent(JSON.stringify(data))));
   var ok = function(){ toast('Backup copied. Paste it in Notes to keep it.'); };
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok, function(){ showCode(code); });
   else showCode(code);
@@ -1851,54 +2202,66 @@ function showCode(code){
 }
 function openRestore(){
   openSheet('<div class="grab"></div><h2 style="margin-bottom:10px">Restore from backup</h2><textarea class="input" id="rCode" placeholder="Paste your backup code" style="height:140px;font-size:13px"></textarea><div style="height:12px"></div><button class="btn block" id="rGo">Restore</button><div style="height:10px"></div><button class="btn ghost block" data-close>Cancel</button>');
+  if(demo)$('#rCode').placeholder='Only preview backups work here';
   $('#rGo').textContent='Review backup';
   $('#rGo').onclick = function(){
     var d;
     try{
-      var raw=$('#rCode').value.trim().replace(/^ISL1\./,'');
+      var raw=$('#rCode').value.trim().replace(demo?/^MD2-DEMO\./:/^ISL1\./,'');
       d=JSON.parse(decodeURIComponent(escape(atob(raw))));
       if(!MoonlitBackup.validate(d))throw new Error('Invalid backup');
+      if(!!d.demo!==!!demo){toast('Preview and personal backups stay separate.');return;}
     }catch(e){toast('Incomplete or invalid backup. Your collection is safe.');return;}
     var caught=Object.keys(d.sprites).filter(id=>d.sprites[id]);
+    const jarOrder=[...new Set([...(d.jarOrder||[]),...caught])].filter(id=>Object.hasOwn(d.sprites,id)&&d.sprites[id]);
     var current=Object.values(S.got).filter(Boolean).length;
     openSheet('<div class="grab"></div><h2>Replace collection?</h2><p>On this device: '+current+' catches and '+S.wishlist.length+' wishlist items.</p><p>From backup: '+caught.length+' catches and '+d.wishlist.length+' wishlist items.</p><button class="btn block" id="confirmRestore">Replace collection</button><button class="btn ghost block" data-close>Cancel</button>');
     $('#confirmRestore').onclick=function(){
       var settings=Object.assign({},S.settings||{});
       ['name','epic','skin'].forEach(k=>{if(d[k])settings[k]=d[k];});
-      var profile={settings:settings,sprites:d.sprites,wishlist:d.wishlist,jarOrder:caught};
+      var profile={settings:settings,sprites:d.sprites,wishlist:d.wishlist,jarOrder};
       if(!save('profile',profile)){toast('Could not save. Your collection is safe.');return;}
-      S.settings=settings; S.got=d.sprites; S.wishlist=d.wishlist; S.jarOrder=caught;
+      S.settings=settings; S.got=d.sprites; S.wishlist=d.wishlist; S.jarOrder=jarOrder;
       closeSheet();render();toast('Collection restored');
     };
   };
 }
 
-/* ---- setup (Lance does this once on her phone) ---- */
+/* ---- setup ---- */
 function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1); }
 function isStandalone(){ return window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches); }
 function openSetup(first){
+  if(demo)return;
   var st = S.settings || {};
   var warn = (isIOS() && !isStandalone()) ? '<div class="banner" style="margin-bottom:18px"><b>Heads up:</b> on iPhone, Safari and the home-screen app keep separate data. Add this to the Home Screen first (Share → Add to Home Screen), then open it from there and do this setup.</div>' : '';
   var sh = $('#sheet');
   openSheet((first?'':'<div class="top"><span></span><button class="iconbtn" data-close aria-label="Close">'+ICON.close+'</button></div>')+
-    '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:22px"><span style="color:var(--accent)">'+ICON.sparkle.replace('<svg','<svg width="34" height="34"')+'</span><h1 style="font-size:30px">'+(first?'Let\'s set this up':'Setup')+'</h1><span class="muted">One time. Everything here stays on this phone.</span></div>'+
+    '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:22px"><span style="color:var(--accent)">'+ICON.sparkle.replace('<svg','<svg width="34" height="34"')+'</span><h1 style="font-size:30px">'+(first?'Let\'s set this up':'Setup')+'</h1><span class="muted">Saved on this device. Stats requests use your Epic username and key at fortnite-api.com.</span></div>'+
     warn+
-    '<div class="field"><label for="uName">Her name</label><input class="input" id="uName" value="'+esc(st.name||'')+'" autocomplete="off"></div>'+
-    '<div class="field"><label for="uEpic">Her Epic username</label><input class="input" id="uEpic" value="'+esc(st.epic||'')+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><span class="help">Exactly as it shows in Fortnite.</span></div>'+
-    '<div class="field"><label for="uKey">Stats key</label><input class="input secret" id="uKey" value="'+esc(st.key||'')+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><span class="help">From fortnite-api.com. Only the Me tab uses it.</span></div>'+
-    '<div class="field"><label for="uNote">Hidden note</label><textarea class="input" id="uNote" placeholder="Write her something…">'+esc(st.note||'')+'</textarea><span class="help">She finds it by pressing and holding “Hello Beautiful” on the Today screen.</span></div>'+
+    '<div class="field"><label for="uName">Your name</label><input class="input" id="uName" value="'+esc(st.name||'')+'" autocomplete="off"></div>'+
+    '<div class="field"><label for="uEpic">Epic username</label><input class="input" id="uEpic" value="'+esc(st.epic||'')+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><span class="help">Exactly as it shows in Fortnite.</span></div>'+
+    '<div class="field"><label for="uKey">Stats key</label><input class="input secret" type="password" id="uKey" placeholder="'+(st.key?'Saved · leave blank to keep':'Stats key')+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><span class="help">Only sent to fortnite-api.com for stats.</span>'+(st.key?'<label class="clear-key"><input type="checkbox" id="removeKey"> Remove the saved key</label>':'')+'<span></span></div>'+
     '<button class="btn block" id="uSave">'+(first?'Done — let\'s go':'Save')+'</button>', true);
   if(first) sh.dataset.locked = '1';
   $('#uSave').onclick = function(){
     var name = $('#uName').value.trim();
-    if(!name){ toast('Add her name first'); $('#uName').focus(); return; }
-    var s = S.settings || {}, epicChanged = s.epic !== $('#uEpic').value.trim() || s.key !== $('#uKey').value.trim();
-    var nextNote = $('#uNote').value.replace(/\s+$/,'');
-    if(s.note !== nextNote) drop('noteOpened');
-    s.name = name; s.epic = $('#uEpic').value.trim(); s.key = $('#uKey').value.trim(); s.note = nextNote;
-    S.settings = s; save('settings', s);
+    if(!name){ toast('Enter a name first'); $('#uName').focus(); return; }
+    const key=$('#removeKey')?.checked?'':($('#uKey').value.trim()||st.key||'');
+    const epic=$('#uEpic').value.trim();
+    const epicChanged=st.epic!==epic||st.key!==key;
+    if(!editSettings({name,epic,key}))return;
+    // A v1 restore could leave an earlier settings block under the legacy key.
+    // Scrub only that superseded credential when the user explicitly changes it.
+    if(st.key!==key||$('#removeKey')?.checked){
+      try{
+        if(readProfile()){
+          const legacy=JSON.parse(localStorage.getItem(LS+'settings')||'null');
+          if(legacy?.key){delete legacy.key;localStorage.setItem(LS+'settings',JSON.stringify(legacy));}
+        }
+      }catch{toast('Saved, but an old settings copy could not be cleared.');return;}
+    }
     if(epicChanged){ S.stats = {}; save('stats', {}); }
-    delete sh.dataset.locked; closeSheet(); render(); toast(first ? 'All set' : 'Saved');
+    delete sh.dataset.locked;closeSheet();render();if(epicChanged)fetchStats(S.statWin,true);toast(first ? 'All set' : 'Saved');
   };
 }
 
@@ -1906,19 +2269,24 @@ function openSetup(first){
 setInterval(function(){
   $$('[data-until]').forEach(function(el){
     var ms = +el.dataset.until - Date.now();
-    if(ms <= 0){ rerender(['today']); return; }
+    if(ms <= 0){ updateSchedule(true);return; }
     el.textContent = (el.dataset.long && ms >= 86400000) ? dur(ms) : hms(ms);
   });
+  if(S.tab==='today')updateSchedule(false);
   var r = $('#shopReset'); if(r) r.textContent = dur(nextShopReset()-Date.now());
   $$('[data-reset]').forEach(function(x){ x.textContent = dur(nextShopReset()-Date.now()); });
-  if(S.shop && S.shop.date && S.shop.date.slice(0,10) !== new Date().toISOString().slice(0,10) && !S.loading.shop && !S.err.shop) fetchShop(true);
+  if(!document.hidden && !S.loading.shop && !shopFresh() && Date.now()-(fetchShop.attempt||0)>=60000){
+    shopMark();fetchShop(true);
+  }
+  if(!document.hidden && $('.garden-scene')&&!$('.garden-scene').classList.contains(gardenMode()))rerender(['today']);
 }, 1000);
 
-/* refresh when she comes back to the app */
+/* Refresh on return. */
 document.addEventListener('visibilitychange', function(){
   if(heroScene) heroScene.sync();
-  if(document.visibilityState !== 'visible') return;
+  if(document.visibilityState !== 'visible')return;
   delete S.err.shop;
+  if(S.tab==='today')updateSchedule(true);
   fetchShop(); fetchNews();
   fetchStats(S.statWin);
 });
@@ -1927,9 +2295,9 @@ document.addEventListener('visibilitychange', function(){
 (function(){
   var area = $('#views'), sx=0, sy=0, st=0, track=false, decided=false, horiz=false, v=null;
   area.addEventListener('touchstart', function(e){
-    if(e.touches.length!==1 || !$('#sheet').classList.contains('hidden') || $('.reveal')) { track=false; return; }
+    if(e.touches.length!==1 || !$('#sheet').classList.contains('hidden') ) { track=false; return; }
     // let carousels and chip rows scroll sideways on their own
-    if(e.target.closest('.chips, .news, .drop-row, input, textarea')) { track=false; return; }
+    if(e.target.closest('.chips, .news, .hunt-rail, .orb-jar, input, textarea')) { track=false; return; }
     var p=e.touches[0]; sx=p.clientX; sy=p.clientY; st=Date.now(); track=true; decided=false; horiz=false; v=$('#views .view');
   }, {passive:true});
   area.addEventListener('touchmove', function(e){
@@ -1961,7 +2329,7 @@ document.addEventListener('visibilitychange', function(){
 })();
 /* a shooting star over Today: first one soon after opening, then every 45-90s */
 (function shootingStars(){
-  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
+  var rm = MoonlitMotion;
   function later(ms){ setTimeout(fire, ms); }
   function fire(){
     var el = $('#v-today .shoot');
@@ -1979,10 +2347,12 @@ document.addEventListener('visibilitychange', function(){
   later(6000 + Math.random()*6000);
 })();
 $$('.tab').forEach(function(t){ t.onclick = function(){ go(t.dataset.tab); }; });
+S.eventsData=load('eventsData',null);
+try{if(!demo)useCatalog(validSpriteCatalog(load('spritesData',null)));}catch{}
 render();
 loadLocalData().then(function(){ rerender(['today','sprites']); });
 fetchShop(); fetchNews(); fetchStats(S.statWin);
-if(!S.settings || !S.settings.name) openSetup(true);
+if(!demo && (!S.settings || !S.settings.name)) openSetup(true);
 
 })();
 </script>
