@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-12T17:11:07Z",
+  "checkedAt": "2026-12-13T06:53:37Z",
   "checks": {
-    "news": "2026-12-12T17:11:07Z",
-    "calendar": "2026-12-12T17:11:07Z",
-    "sprites": "2026-12-12T17:11:07Z"
+    "news": "2026-12-13T06:53:37Z",
+    "calendar": "2026-12-13T06:53:37Z",
+    "sprites": "2026-12-13T06:53:37Z"
   },
   "slots": [
     {
@@ -32,7 +32,7 @@
     {
       "kind": "return",
       "name": "Returning Sprites",
-      "start": "2026-12-12T19:00:00Z",
+      "start": "2026-12-12T19:00:09Z",
       "end": "2027-01-08T07:00:00Z",
       "note": "Seven, Aura, Air, Zero Point"
     },
