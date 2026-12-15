@@ -1,13 +1,20 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-14T10:49:07Z",
+  "checkedAt": "2026-12-15T08:43:37Z",
   "checks": {
-    "news": "2026-12-14T10:49:07Z",
-    "calendar": "2026-12-14T10:49:07Z",
-    "sprites": "2026-12-14T10:49:07Z"
+    "news": "2026-12-15T08:43:37Z",
+    "calendar": "2026-12-15T08:43:37Z",
+    "sprites": "2026-12-15T08:43:37Z"
   },
   "slots": [],
-  "notices": [],
+  "notices": [
+    {
+      "name": "Winterfest Begins December 17",
+      "date": "2026-12-17",
+      "note": "Announced · time awaiting confirmation",
+      "expires": "2026-12-17"
+    }
+  ],
   "drops": [
     {
       "kind": "return",
@@ -59,6 +66,17 @@
       "start": "2027-02-18T07:00:00Z"
     }
   ],
-  "news": [],
+  "news": [
+    {
+      "id": "9d060c2e6f7d73d43c51",
+      "name": "Winterfest Begins December 17",
+      "anchor": "2026-12-15",
+      "date": "2026-12-17",
+      "until": "2026-12-17",
+      "weekday": -1,
+      "status": "announced",
+      "times": []
+    }
+  ],
   "calendar": []
 }
