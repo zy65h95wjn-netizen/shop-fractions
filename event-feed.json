@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-17T17:14:20Z",
+  "checkedAt": "2026-12-17T21:19:22Z",
   "checks": {
-    "news": "2026-12-17T17:14:20Z",
-    "calendar": "2026-12-17T17:14:20Z",
-    "sprites": "2026-12-17T17:14:20Z"
+    "news": "2026-12-17T21:19:22Z",
+    "calendar": "2026-12-17T21:19:22Z",
+    "sprites": "2026-12-17T21:19:22Z"
   },
   "slots": [],
   "notices": [
@@ -35,11 +35,6 @@
       "start": "2026-12-12T19:00:09Z",
       "end": "2027-01-08T09:00:00Z",
       "note": "Seven, Aura, Air, Zero Point"
-    },
-    {
-      "kind": "variant",
-      "name": "New Sprite variant",
-      "start": "2026-12-24T15:00:00Z"
     },
     {
       "kind": "sprite",
