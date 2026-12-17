@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-17",
  "season": "Infinite Season 1",
  "groups": [
   {
@@ -4270,10 +4270,114 @@
     "https://spritewiki.com/",
     "https://spritechecklist.org/new-sprites/"
    ]
+  },
+  {
+   "id": "fn-s6-pepp_basic",
+   "name": "Pepp Sprite",
+   "group": "fn-s6-basic",
+   "rarity": "rare",
+   "added": "2026-12-17",
+   "sourceId": "pepp_basic",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/pepp_basic.png",
+   "how": "Finding instructions are awaiting verification.",
+   "archived": false,
+   "available": true
+  },
+  {
+   "id": "fn-s6-pepp_infinite",
+   "name": "Infinite Pepp Sprite",
+   "group": "fn-s6-infinite",
+   "rarity": "special",
+   "added": "2026-12-17",
+   "sourceId": "pepp_infinite",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/pepp_infinite.png",
+   "how": "Finding instructions are awaiting verification.",
+   "archived": false,
+   "available": true
+  },
+  {
+   "id": "fn-s6-chiri_basic",
+   "name": "Chiri Sprite",
+   "group": "fn-s6-basic",
+   "rarity": "epic",
+   "added": "2026-12-17",
+   "sourceId": "chiri_basic",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/chiri_basic.png",
+   "how": "Finding instructions are awaiting verification.",
+   "archived": false,
+   "available": true
+  },
+  {
+   "id": "fn-s6-chiri_infinite",
+   "name": "Infinite Chiri Sprite",
+   "group": "fn-s6-infinite",
+   "rarity": "special",
+   "added": "2026-12-17",
+   "sourceId": "chiri_infinite",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/chiri_infinite.png",
+   "how": "Finding instructions are awaiting verification.",
+   "archived": false,
+   "available": true
+  },
+  {
+   "id": "fn-s6-glitch_basic",
+   "name": "Glitch Sprite",
+   "group": "fn-s6-basic",
+   "rarity": "mythic",
+   "added": "2026-12-17",
+   "sourceId": "glitch_basic",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/glitch_basic.png",
+   "how": "Finding instructions are awaiting verification.",
+   "archived": false,
+   "available": true
+  },
+  {
+   "id": "fn-s6-glitch_infinite",
+   "name": "Infinite Glitch Sprite",
+   "group": "fn-s6-infinite",
+   "rarity": "special",
+   "added": "2026-12-17",
+   "sourceId": "glitch_infinite",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/glitch_infinite.png",
+   "how": "Finding instructions are awaiting verification.",
+   "archived": false,
+   "available": true
+  },
+  {
+   "id": "fn-s6-snowbud_basic",
+   "name": "Snowbud Sprite",
+   "group": "fn-s6-basic",
+   "rarity": "legendary",
+   "added": "2026-12-17",
+   "sourceId": "snowbud_basic",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/snowbud_basic.png",
+   "how": "Finding instructions are awaiting verification.",
+   "archived": false,
+   "available": true
+  },
+  {
+   "id": "fn-s6-snowbud_infinite",
+   "name": "Infinite Snowbud Sprite",
+   "group": "fn-s6-infinite",
+   "rarity": "special",
+   "added": "2026-12-17",
+   "sourceId": "snowbud_infinite",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/snowbud_infinite.png",
+   "how": "Finding instructions are awaiting verification.",
+   "archived": false,
+   "available": true
   }
  ],
  "currentSeason": 6,
- "lastChecked": "2026-12-17T13:27:40+00:00",
+ "lastChecked": "2026-12-17T22:15:01+00:00",
  "reviewVersion": 2,
  "rosterReviewed": "2026-12-11",
  "source": "https://www.fnsprites.info/",
