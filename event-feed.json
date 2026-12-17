@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-17T10:59:59Z",
+  "checkedAt": "2026-12-17T17:14:20Z",
   "checks": {
-    "news": "2026-12-17T10:59:59Z",
-    "calendar": "2026-12-17T10:59:59Z",
-    "sprites": "2026-12-17T10:59:59Z"
+    "news": "2026-12-17T17:14:20Z",
+    "calendar": "2026-12-17T17:14:20Z",
+    "sprites": "2026-12-17T17:14:20Z"
   },
   "slots": [],
   "notices": [
@@ -26,14 +26,14 @@
       "kind": "return",
       "name": "Returning Sprites",
       "start": "2026-12-05T20:00:00Z",
-      "end": "2027-01-08T07:00:00Z",
+      "end": "2027-01-08T09:00:00Z",
       "note": "Ghost, Water, Peeky Peely"
     },
     {
       "kind": "return",
       "name": "Returning Sprites",
       "start": "2026-12-12T19:00:09Z",
-      "end": "2027-01-08T07:00:00Z",
+      "end": "2027-01-08T09:00:00Z",
       "note": "Seven, Aura, Air, Zero Point"
     },
     {
@@ -44,7 +44,7 @@
     {
       "kind": "sprite",
       "name": "3 mystery Sprites",
-      "start": "2027-01-08T07:00:00Z"
+      "start": "2027-01-08T09:00:00Z"
     },
     {
       "kind": "variant",
