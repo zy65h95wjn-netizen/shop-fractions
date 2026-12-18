@@ -1,13 +1,30 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-18T08:22:50Z",
+  "checkedAt": "2026-12-18T15:48:28Z",
   "checks": {
-    "news": "2026-12-18T08:22:50Z",
-    "calendar": "2026-12-18T08:22:50Z",
-    "sprites": "2026-12-18T08:22:50Z"
+    "news": "2026-12-18T15:48:28Z",
+    "calendar": "2026-12-18T15:48:28Z",
+    "sprites": "2026-12-18T15:48:28Z"
   },
-  "slots": [],
+  "slots": [
+    {
+      "name": "Infinite Hours",
+      "start": "2026-12-19T19:00:00Z",
+      "end": "2026-12-19T21:00:00Z"
+    },
+    {
+      "name": "Infinite Hours",
+      "start": "2026-12-20T02:00:00Z",
+      "end": "2026-12-20T04:00:00Z"
+    }
+  ],
   "notices": [
+    {
+      "name": "Winterfest Double XP (24h)",
+      "date": "2026-12-19",
+      "note": "Announced · time awaiting confirmation",
+      "expires": "2026-12-19"
+    },
     {
       "name": "Winterfest Begins December 17",
       "date": "2026-12-17",
@@ -82,7 +99,45 @@
       "weekday": -1,
       "status": "announced",
       "times": []
+    },
+    {
+      "id": "f06cc96025d71d2bbcdc",
+      "name": "Infinite Hours",
+      "anchor": "2026-12-18",
+      "date": null,
+      "until": "2026-12-19",
+      "weekday": 6,
+      "status": "announced",
+      "times": [
+        [
+          "14:00",
+          "16:00"
+        ],
+        [
+          "21:00",
+          "23:00"
+        ]
+      ]
     }
   ],
-  "calendar": []
+  "calendar": [
+    {
+      "name": "Winterfest Double XP (24h)",
+      "start": "2026-12-19T14:00:00Z",
+      "end": "2026-12-20T14:00:00Z",
+      "status": "CONFIRMED"
+    },
+    {
+      "name": "Infinite Hours",
+      "start": "2026-12-19T19:00:00Z",
+      "end": "2026-12-19T21:00:00Z",
+      "status": "CONFIRMED"
+    },
+    {
+      "name": "Infinite Hours",
+      "start": "2026-12-20T02:00:00Z",
+      "end": "2026-12-20T04:00:00Z",
+      "status": "CONFIRMED"
+    }
+  ]
 }
