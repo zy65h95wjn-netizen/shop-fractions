@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-19T00:35:22Z",
+  "checkedAt": "2026-12-19T06:20:02Z",
   "checks": {
-    "news": "2026-12-19T00:35:22Z",
-    "calendar": "2026-12-19T00:35:22Z",
-    "sprites": "2026-12-19T00:35:22Z"
+    "news": "2026-12-19T06:20:02Z",
+    "calendar": "2026-12-19T06:20:02Z",
+    "sprites": "2026-12-19T06:20:02Z"
   },
   "slots": [
     {
@@ -24,18 +24,6 @@
       "date": "2026-12-19",
       "note": "Announced · time awaiting confirmation",
       "expires": "2026-12-19"
-    },
-    {
-      "name": "Winterfest Begins December 17",
-      "date": "2026-12-17",
-      "note": "Announced · time awaiting confirmation",
-      "expires": "2026-12-17"
-    },
-    {
-      "name": "Winterfest Returns December 17",
-      "date": "2026-12-17",
-      "note": "Announced · time awaiting confirmation",
-      "expires": "2026-12-17"
     }
   ],
   "drops": [
@@ -80,26 +68,6 @@
     }
   ],
   "news": [
-    {
-      "id": "9d060c2e6f7d73d43c51",
-      "name": "Winterfest Begins December 17",
-      "anchor": "2026-12-15",
-      "date": "2026-12-17",
-      "until": "2026-12-17",
-      "weekday": -1,
-      "status": "announced",
-      "times": []
-    },
-    {
-      "id": "3575198e3690dd9b7ae8",
-      "name": "Winterfest Returns December 17",
-      "anchor": "2026-12-16",
-      "date": "2026-12-17",
-      "until": "2026-12-17",
-      "weekday": -1,
-      "status": "announced",
-      "times": []
-    },
     {
       "id": "f06cc96025d71d2bbcdc",
       "name": "Infinite Hours",
