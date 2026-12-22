@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-21T19:04:40Z",
+  "checkedAt": "2026-12-22T01:30:28Z",
   "checks": {
-    "news": "2026-12-21T19:04:40Z",
-    "calendar": "2026-12-21T19:04:40Z",
-    "sprites": "2026-12-21T19:04:40Z"
+    "news": "2026-12-22T01:30:28Z",
+    "calendar": "2026-12-22T01:30:28Z",
+    "sprites": "2026-12-22T01:30:28Z"
   },
   "slots": [],
   "notices": [
@@ -64,12 +64,6 @@
   ],
   "news": [],
   "calendar": [
-    {
-      "name": "Winterfest Double XP (24h)",
-      "start": "2026-12-19T14:00:00Z",
-      "end": "2026-12-20T14:00:00Z",
-      "status": "CONFIRMED"
-    },
     {
       "name": "Mastery",
       "start": "2026-12-21T14:00:00Z",
