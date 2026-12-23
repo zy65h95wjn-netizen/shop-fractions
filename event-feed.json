@@ -1,19 +1,13 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-23T02:28:07Z",
+  "checkedAt": "2026-12-23T10:13:41Z",
   "checks": {
-    "news": "2026-12-23T02:28:07Z",
-    "calendar": "2026-12-23T02:28:07Z",
-    "sprites": "2026-12-23T02:28:07Z"
+    "news": "2026-12-23T10:13:41Z",
+    "calendar": "2026-12-23T10:13:41Z",
+    "sprites": "2026-12-23T10:13:41Z"
   },
   "slots": [],
   "notices": [
-    {
-      "name": "Mastery",
-      "date": "2026-12-21",
-      "note": "Announced · time awaiting confirmation",
-      "expires": "2026-12-21"
-    },
     {
       "name": "Mastery",
       "date": "2026-12-28",
