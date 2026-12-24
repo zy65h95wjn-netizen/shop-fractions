@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-24",
  "season": "Infinite Season 1",
  "groups": [
   {
@@ -108,6 +108,11 @@
    "name": "Out of Time",
    "sourceSeason": 6,
    "bonus": "Earn Sprite Dust periodically while inside an Infinite point of interest."
+  },
+  {
+   "id": "fn-s6-frozen",
+   "name": "Frozen",
+   "sourceSeason": 6
   }
  ],
  "sprites": [
@@ -4374,10 +4379,274 @@
    "how": "Finding instructions are awaiting verification.",
    "archived": false,
    "available": true
+  },
+  {
+   "id": "fn-s6-cammo_frozen",
+   "name": "Frozen Cammo Sprite",
+   "group": "fn-s6-frozen",
+   "rarity": "special",
+   "added": "2026-12-24",
+   "sourceId": "cammo_frozen",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/cammo_frozen.png",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
+   "archived": false,
+   "available": true,
+   "does": "Grants ammo each time Cammo levels up.",
+   "levels": "At max level, eliminations also grant ammo.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
+  },
+  {
+   "id": "fn-s6-dirk_frozen",
+   "name": "Frozen Dirk Sprite",
+   "group": "fn-s6-frozen",
+   "rarity": "special",
+   "added": "2026-12-24",
+   "sourceId": "dirk_frozen",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/dirk_frozen.png",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
+   "archived": false,
+   "available": true,
+   "does": "Crouch for a few seconds to cloak briefly.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
+  },
+  {
+   "id": "fn-s6-durrry_frozen",
+   "name": "Frozen Durrry Sprite",
+   "group": "fn-s6-frozen",
+   "rarity": "special",
+   "added": "2026-12-24",
+   "sourceId": "durrry_frozen",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/durrry_frozen.png",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
+   "archived": false,
+   "available": true,
+   "does": "Looted containers can yield food, and food restores more health.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
+  },
+  {
+   "id": "fn-s6-nox_frozen",
+   "name": "Frozen Nox Sprite",
+   "group": "fn-s6-frozen",
+   "rarity": "special",
+   "added": "2026-12-24",
+   "sourceId": "nox_frozen",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/nox_frozen.png",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
+   "archived": false,
+   "available": true,
+   "does": "Shortens cooldowns and recharge times.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
+  },
+  {
+   "id": "fn-s6-snowbud_frozen",
+   "name": "Frozen Snowbud Sprite",
+   "group": "fn-s6-frozen",
+   "rarity": "special",
+   "added": "2026-12-24",
+   "sourceId": "snowbud_frozen",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/snowbud_frozen.png",
+   "how": "Finding instructions are awaiting verification.",
+   "archived": false,
+   "available": true
+  },
+  {
+   "id": "fn-s6-fin_frozen",
+   "name": "Frozen Fin Sprite",
+   "group": "fn-s6-frozen",
+   "rarity": "special",
+   "added": "2026-12-24",
+   "sourceId": "fin_frozen",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/fin_frozen.png",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
+   "archived": false,
+   "available": true,
+   "does": "At max level, Fin lets you carry two Infinite-rarity items while you are an Infinite.",
+   "levels": "Eliminate other Infinites to level Fin up. At max level, it auto-extracts and awards an Infinite-tier weapon.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
+  },
+  {
+   "id": "fn-s6-glitch_frozen",
+   "name": "Frozen Glitch Sprite",
+   "group": "fn-s6-frozen",
+   "rarity": "special",
+   "added": "2026-12-24",
+   "sourceId": "glitch_frozen",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/glitch_frozen.png",
+   "how": "Finding instructions are awaiting verification.",
+   "archived": false,
+   "available": true
+  },
+  {
+   "id": "fn-s6-burdie_frozen",
+   "name": "Frozen Burdie Sprite",
+   "group": "fn-s6-frozen",
+   "rarity": "special",
+   "added": "2026-12-24",
+   "sourceId": "burdie_frozen",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/burdie_frozen.png",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
+   "archived": false,
+   "available": true,
+   "does": "Shares some of your consumable healing with nearby squadmates.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
+  },
+  {
+   "id": "fn-s6-chiri_frozen",
+   "name": "Frozen Chiri Sprite",
+   "group": "fn-s6-frozen",
+   "rarity": "special",
+   "added": "2026-12-24",
+   "sourceId": "chiri_frozen",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/chiri_frozen.png",
+   "how": "Finding instructions are awaiting verification.",
+   "archived": false,
+   "available": true
+  },
+  {
+   "id": "fn-s6-maddival_frozen",
+   "name": "Frozen Maddival Sprite",
+   "group": "fn-s6-frozen",
+   "rarity": "special",
+   "added": "2026-12-24",
+   "sourceId": "maddival_frozen",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/maddival_frozen.png",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
+   "archived": false,
+   "available": true,
+   "does": "Creates a Shield Bubble Jr. when your shield breaks.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
+  },
+  {
+   "id": "fn-s6-fixem_frozen",
+   "name": "Frozen Fixem Sprite",
+   "group": "fn-s6-frozen",
+   "rarity": "special",
+   "added": "2026-12-24",
+   "sourceId": "fixem_frozen",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/fixem_frozen.png",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
+   "archived": false,
+   "available": true,
+   "does": "Vehicles you ride get more health and burn fuel more slowly.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
+  },
+  {
+   "id": "fn-s6-pepp_frozen",
+   "name": "Frozen Pepp Sprite",
+   "group": "fn-s6-frozen",
+   "rarity": "special",
+   "added": "2026-12-24",
+   "sourceId": "pepp_frozen",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/pepp_frozen.png",
+   "how": "Finding instructions are awaiting verification.",
+   "archived": false,
+   "available": true
+  },
+  {
+   "id": "fn-s6-specks_frozen",
+   "name": "Frozen Specks Sprite",
+   "group": "fn-s6-frozen",
+   "rarity": "special",
+   "added": "2026-12-24",
+   "sourceId": "specks_frozen",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/specks_frozen.png",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
+   "archived": false,
+   "available": true,
+   "does": "Other Sprites in your inventory share some of the Sprite XP you earn.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
+  },
+  {
+   "id": "fn-s6-stitchup_frozen",
+   "name": "Frozen Stitchup Sprite",
+   "group": "fn-s6-frozen",
+   "rarity": "special",
+   "added": "2026-12-24",
+   "sourceId": "stitchup_frozen",
+   "sourceSeason": 6,
+   "img": "https://www.fnsprites.info/spriteimg/stitchup_frozen.png",
+   "how": "Look in Battle Royale on Barrier Bay. The Sprite Locator Gizmo reveals a buried chest with a random Sprite. Extract a Sprite to keep it in your Fortnite collection.",
+   "archived": false,
+   "available": true,
+   "does": "Healing consumables restore more.",
+   "infoReviewed": "2026-12-06",
+   "infoSources": [
+    "https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/",
+    "https://fortnite.gg/sprites",
+    "https://spritewiki.com/",
+    "https://spritechecklist.org/new-sprites/"
+   ]
   }
  ],
  "currentSeason": 6,
- "lastChecked": "2026-12-24T06:23:32+00:00",
+ "lastChecked": "2026-12-24T18:56:15+00:00",
  "reviewVersion": 2,
  "rosterReviewed": "2026-12-11",
  "source": "https://www.fnsprites.info/",
