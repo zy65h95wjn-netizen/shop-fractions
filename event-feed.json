@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-24T11:35:27Z",
+  "checkedAt": "2026-12-24T18:49:22Z",
   "checks": {
-    "news": "2026-12-24T11:35:27Z",
-    "calendar": "2026-12-24T11:35:27Z",
-    "sprites": "2026-12-24T11:35:27Z"
+    "news": "2026-12-24T18:49:22Z",
+    "calendar": "2026-12-24T18:49:22Z",
+    "sprites": "2026-12-24T18:49:22Z"
   },
   "slots": [],
   "notices": [
@@ -19,6 +19,12 @@
       "date": "2027-01-04",
       "note": "Announced · time awaiting confirmation",
       "expires": "2027-01-04"
+    },
+    {
+      "name": "Find Frozen Sprite Variants",
+      "date": null,
+      "note": "Announced · date and time pending",
+      "expires": "2026-12-30"
     }
   ],
   "drops": [
@@ -62,7 +68,18 @@
       "start": "2027-02-18T07:00:00Z"
     }
   ],
-  "news": [],
+  "news": [
+    {
+      "id": "fe02c178d806e59f63e9",
+      "name": "Find Frozen Sprite Variants",
+      "anchor": "2026-12-24",
+      "date": null,
+      "until": "2026-12-30",
+      "weekday": -1,
+      "status": "announced",
+      "times": []
+    }
+  ],
   "calendar": [
     {
       "name": "Mastery",
