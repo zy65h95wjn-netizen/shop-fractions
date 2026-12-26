@@ -1,13 +1,30 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-26T13:15:17Z",
+  "checkedAt": "2026-12-26T18:12:21Z",
   "checks": {
-    "news": "2026-12-26T13:15:17Z",
-    "calendar": "2026-12-26T13:15:17Z",
-    "sprites": "2026-12-26T13:15:17Z"
+    "news": "2026-12-26T18:12:21Z",
+    "calendar": "2026-12-26T18:12:21Z",
+    "sprites": "2026-12-26T18:12:21Z"
   },
-  "slots": [],
+  "slots": [
+    {
+      "name": "Infinite Hours",
+      "start": "2026-12-26T19:00:00Z",
+      "end": "2026-12-26T21:00:00Z"
+    },
+    {
+      "name": "Infinite Hours",
+      "start": "2026-12-27T02:00:00Z",
+      "end": "2026-12-27T04:00:00Z"
+    }
+  ],
   "notices": [
+    {
+      "name": "Winterfest Double XP Day (24h)",
+      "date": "2026-12-26",
+      "note": "Announced · time awaiting confirmation",
+      "expires": "2026-12-26"
+    },
     {
       "name": "Mastery",
       "date": "2026-12-28",
@@ -25,12 +42,6 @@
       "date": null,
       "note": "Announced · date and time pending",
       "expires": "2026-12-30"
-    },
-    {
-      "name": "Infinite Hours",
-      "date": null,
-      "note": "Announced · date and time pending",
-      "expires": "2026-12-26"
     }
   ],
   "drops": [
@@ -106,6 +117,24 @@
     }
   ],
   "calendar": [
+    {
+      "name": "Winterfest Double XP Day (24h)",
+      "start": "2026-12-26T14:00:00Z",
+      "end": "2026-12-27T14:00:00Z",
+      "status": "CONFIRMED"
+    },
+    {
+      "name": "Infinite Hours",
+      "start": "2026-12-26T19:00:00Z",
+      "end": "2026-12-26T21:00:00Z",
+      "status": "CONFIRMED"
+    },
+    {
+      "name": "Infinite Hours",
+      "start": "2026-12-27T02:00:00Z",
+      "end": "2026-12-27T04:00:00Z",
+      "status": "CONFIRMED"
+    },
     {
       "name": "Mastery",
       "start": "2026-12-28T14:00:00Z",
