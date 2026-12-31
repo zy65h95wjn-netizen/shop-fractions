@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-30T23:40:32Z",
+  "checkedAt": "2026-12-31T06:34:01Z",
   "checks": {
-    "news": "2026-12-30T23:40:32Z",
-    "calendar": "2026-12-30T23:40:32Z",
-    "sprites": "2026-12-30T23:40:32Z"
+    "news": "2026-12-31T06:34:01Z",
+    "calendar": "2026-12-31T06:34:01Z",
+    "sprites": "2026-12-31T06:34:01Z"
   },
   "slots": [],
   "notices": [
@@ -19,12 +19,6 @@
       "date": "2027-01-11",
       "note": "Announced · time awaiting confirmation",
       "expires": "2027-01-11"
-    },
-    {
-      "name": "Find Frozen Sprite Variants",
-      "date": null,
-      "note": "Announced · date and time pending",
-      "expires": "2026-12-30"
     }
   ],
   "drops": [
