@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "checkedAt": "2027-01-01T11:14:06Z",
+  "checkedAt": "2027-01-01T18:54:03Z",
   "checks": {
-    "news": "2027-01-01T11:14:06Z",
+    "news": "2027-01-01T18:54:03Z",
     "calendar": "2026-12-31T06:34:01Z",
-    "sprites": "2027-01-01T11:14:06Z"
+    "sprites": "2027-01-01T18:54:03Z"
   },
   "slots": [],
   "notices": [
@@ -19,6 +19,12 @@
       "date": "2027-01-11",
       "note": "Announced · time awaiting confirmation",
       "expires": "2027-01-11"
+    },
+    {
+      "name": "Infinite Hours",
+      "date": null,
+      "note": "Announced · date and time pending",
+      "expires": "2027-01-02"
     }
   ],
   "drops": [
@@ -62,7 +68,27 @@
       "start": "2027-02-18T07:00:00Z"
     }
   ],
-  "news": [],
+  "news": [
+    {
+      "id": "4acebe3180f032f8d88c",
+      "name": "Infinite Hours",
+      "anchor": "2027-01-01",
+      "date": null,
+      "until": "2027-01-02",
+      "weekday": 6,
+      "status": "announced",
+      "times": [
+        [
+          "14:00",
+          "16:00"
+        ],
+        [
+          "21:00",
+          "23:00"
+        ]
+      ]
+    }
+  ],
   "calendar": [
     {
       "name": "Mastery",
