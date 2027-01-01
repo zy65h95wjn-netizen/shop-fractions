@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "checkedAt": "2027-01-01T02:46:24Z",
+  "checkedAt": "2027-01-01T11:14:06Z",
   "checks": {
-    "news": "2027-01-01T02:46:24Z",
+    "news": "2027-01-01T11:14:06Z",
     "calendar": "2026-12-31T06:34:01Z",
-    "sprites": "2027-01-01T02:46:24Z"
+    "sprites": "2027-01-01T11:14:06Z"
   },
   "slots": [],
   "notices": [
@@ -62,18 +62,7 @@
       "start": "2027-02-18T07:00:00Z"
     }
   ],
-  "news": [
-    {
-      "id": "fe02c178d806e59f63e9",
-      "name": "Find Frozen Sprite Variants",
-      "anchor": "2026-12-24",
-      "date": null,
-      "until": "2026-12-30",
-      "weekday": -1,
-      "status": "announced",
-      "times": []
-    }
-  ],
+  "news": [],
   "calendar": [
     {
       "name": "Mastery",
